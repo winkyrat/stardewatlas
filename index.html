@@ -74,8 +74,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261127h">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261127d">
 </head>
 <body>
 <div class="paper">
@@ -88,6 +88,7 @@
         <div class="lang-picker">
           <label for="langSelect" data-i18n="label.lang">Idioma</label>
           <div class="lang-select-wrap">
+            <span class="lang-spark" aria-hidden="true">✧</span>
             <select id="langSelect" aria-label="Idioma" data-i18n-aria="aria.lang">
               <option value="es">Español</option>
               <option value="en">English</option>
@@ -174,18 +175,19 @@
   <main>
 
     <nav class="section-nav" id="sectionNav" aria-label="Secciones" data-i18n-aria="aria.sections">
-      <button class="section-tab is-active" type="button" data-tab="verdict" aria-current="page" title="El veredicto de hoy" data-i18n-title="nav.verdictTitle"><span data-i18n="nav.verdict">Veredicto</span></button>
-      <button class="section-tab" type="button" data-tab="charts" title="Las cuentas, en dibujo" data-i18n-title="nav.chartsTitle"><span data-i18n="nav.charts">Cuentas</span></button>
-      <button class="section-tab" type="button" data-tab="optimizer" title="La parcela óptima" data-i18n-title="nav.optimizerTitle"><span data-i18n="nav.optimizer">Parcela</span></button>
-      <button class="section-tab" type="button" data-tab="money" title="Sólo con oro" data-i18n-title="nav.moneyTitle"><span data-i18n="nav.money">Sólo oro</span></button>
-      <button class="section-tab" type="button" data-tab="planting" title="Mi plantación" data-i18n-title="nav.plantingTitle"><span data-i18n="nav.planting">Mi plantación</span></button>
-      <button class="section-tab" type="button" data-tab="xp" title="Rumbo a tu nivel objetivo" data-i18n-title="nav.xpTitle"><span data-i18n="nav.xp">Nivel</span></button>
-      <button class="section-tab" type="button" data-tab="ledger" title="Todos los números" data-i18n-title="nav.ledgerTitle"><span data-i18n="nav.ledger">Números</span></button>
-      <button class="section-tab" type="button" data-tab="notes" title="Cómo se calcula" data-i18n-title="nav.notesTitle"><span data-i18n="nav.notes">Cálculo</span></button>
+      <button class="section-tab is-active" type="button" data-tab="verdict" aria-current="page" title="El veredicto de hoy" data-i18n-title="nav.verdictTitle"><span class="tab-num">01</span> <span data-i18n="nav.verdict">Veredicto</span></button>
+      <button class="section-tab" type="button" data-tab="charts" title="Las cuentas, en dibujo" data-i18n-title="nav.chartsTitle"><span class="tab-num">02</span> <span data-i18n="nav.charts">Cuentas</span></button>
+      <button class="section-tab" type="button" data-tab="optimizer" title="La parcela óptima" data-i18n-title="nav.optimizerTitle"><span class="tab-num">03</span> <span data-i18n="nav.optimizer">Parcela</span></button>
+      <button class="section-tab" type="button" data-tab="money" title="Sólo con oro" data-i18n-title="nav.moneyTitle"><span class="tab-num">04</span> <span data-i18n="nav.money">Sólo oro</span></button>
+      <button class="section-tab" type="button" data-tab="planting" title="Mi plantación" data-i18n-title="nav.plantingTitle"><span class="tab-num">05</span> <span data-i18n="nav.planting">Mi plantación</span></button>
+      <button class="section-tab" type="button" data-tab="xp" title="Rumbo a tu nivel objetivo" data-i18n-title="nav.xpTitle"><span class="tab-num">06</span> <span data-i18n="nav.xp">Nivel</span></button>
+      <button class="section-tab" type="button" data-tab="ledger" title="Todos los números" data-i18n-title="nav.ledgerTitle"><span class="tab-num">07</span> <span data-i18n="nav.ledger">Números</span></button>
+      <button class="section-tab" type="button" data-tab="notes" title="Cómo se calcula" data-i18n-title="nav.notesTitle"><span class="tab-num">08</span> <span data-i18n="nav.notes">Cálculo</span></button>
     </nav>
 
     <section class="section" id="verdict">
       <div class="section-head">
+        <span class="section-num">01</span>
         <h2 data-i18n="sec.verdict.title">El veredicto de hoy</h2>
         <span class="section-hint" data-i18n="sec.verdict.hint">clic en una tarjeta para ver su calendario</span>
       </div>
@@ -194,6 +196,7 @@
 
     <section class="section" id="charts" hidden>
       <div class="section-head">
+        <span class="section-num">02</span>
         <h2 data-i18n="sec.charts.title">Las cuentas, en dibujo</h2>
         <div class="metric-tabs" id="metricTabs" role="tablist" aria-label="Métrica" data-i18n-aria="aria.metric">
           <button class="metric is-active" data-metric="seasonGold" role="tab" data-i18n="metric.seasonGold">Oro / temporada</button>
@@ -226,6 +229,7 @@
 
     <section class="section" id="optimizer" hidden>
       <div class="section-head">
+        <span class="section-num">03</span>
         <h2 data-i18n="sec.optimizer.title">La parcela óptima</h2>
         <span class="section-hint" data-i18n="sec.optimizer.hint">programación lineal, con tabla simplex</span>
       </div>
@@ -253,6 +257,7 @@
 
     <section class="section" id="money" hidden>
       <div class="section-head">
+        <span class="section-num">04</span>
         <h2 data-i18n="sec.money.title">Sólo con oro</h2>
         <span class="section-hint" data-i18n="sec.money.hint">sin límite de parcelas · se puede mezclar</span>
       </div>
@@ -277,6 +282,7 @@
 
     <section class="section" id="planting" hidden>
       <div class="section-head">
+        <span class="section-num">05</span>
         <h2 data-i18n="sec.planting.title">Mi plantación</h2>
         <span class="section-hint" data-i18n="sec.planting.hint">oro, XP y mejor destino</span>
       </div>
@@ -318,6 +324,7 @@
 
     <section class="section" id="xp" hidden>
       <div class="section-head">
+        <span class="section-num">06</span>
         <h2 data-i18n="sec.xp.title">Rumbo a tu nivel objetivo</h2>
         <span class="section-hint" data-i18n="sec.xp.hint">según Mi plantación · procesar no da XP</span>
       </div>
@@ -360,6 +367,7 @@
 
     <section class="section" id="ledger" hidden>
       <div class="section-head">
+        <span class="section-num">07</span>
         <h2 data-i18n="sec.ledger.title">Todos los números</h2>
         <span class="section-hint" data-i18n="sec.ledger.hint">la letra chica, a la vista</span>
       </div>
@@ -379,6 +387,7 @@
 
     <section class="section" id="notes" hidden>
       <div class="section-head">
+        <span class="section-num">08</span>
         <h2 data-i18n="sec.notes.title">Cómo se calcula</h2>
         <span class="section-hint" data-i18n="sec.notes.hint">y qué no se calcula</span>
       </div>
@@ -501,10 +510,10 @@ s.a. Σ xᵢ ≤ parcelas<br>
 
 <noscript data-i18n-html="noscript">Esta página necesita JavaScript para calcular las cosechas y dibujar los gráficos. Igual podés leer la <a href="privacidad.html">política de privacidad</a>.</noscript>
 
-<script src="assets/i18n.js?v=20261127h"></script>
-<script src="assets/data.js?v=20261127h"></script>
-<script src="assets/calc.js?v=20261127h"></script>
-<script src="assets/analytics.js?v=20261127h"></script>
-<script src="assets/app.js?v=20261127h"></script>
+<script src="assets/i18n.js?v=20261127d"></script>
+<script src="assets/data.js?v=20261127d"></script>
+<script src="assets/calc.js?v=20261127d"></script>
+<script src="assets/analytics.js?v=20261127d"></script>
+<script src="assets/app.js?v=20261127d"></script>
 </body>
 </html>

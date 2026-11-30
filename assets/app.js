@@ -683,7 +683,7 @@
     });
 
     if (!state.planting.length) {
-      el.innerHTML = `<div class="empty-note"><span class="empty-doodle"><img src="assets/crops/parsnip.png" alt=""></span>
+      el.innerHTML = `<div class="empty-note"><span class="empty-doodle">+</span>
         <p><b>${T('plant.emptyTitle')}</b> ${T('plant.emptyBody')}</p>
         <p class="small">${T('plant.emptySmall')}</p></div>`;
       return;
@@ -1710,6 +1710,11 @@
       revealActiveTab();
     }
     const sec = document.getElementById(tab);
+    if (sec) {
+      sec.classList.remove('is-entering');
+      void sec.offsetWidth;
+      sec.classList.add('is-entering');
+    }
     /* Las pestañas se dibujan al entrar para reflejar cambios de Mi plantación. */
     if (tab === 'xp') renderXP(buildRows());
     else if (tab === 'planting') renderPlanting(buildRows());

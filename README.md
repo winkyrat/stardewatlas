@@ -24,7 +24,6 @@ npx serve .
 - **Ver tráfico**: GA4 → Tiempo real, o `https://github.com/winkyrat/stardew-crops/graphs/traffic` (14 días, sin configurar nada).
 - **SEO**: title/description por idioma, canonical, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt` y navegación crawlable. Detalle y pasos pendientes en [`docs/seo.md`](docs/seo.md).
 - **Skill de SEO**: instalada desde [`AgriciDaniel/claude-seo`](https://github.com/AgriciDaniel/claude-seo) con `npx skills add AgriciDaniel/claude-seo`; queda registrada en `skills-lock.json`.
-- **Diseño**: revisado con `anthropics/skills@frontend-design`. Tipografía Baloo 2 + Nunito, mantel de cuadros, fichas de semillas y nada de versalitas ni numeración decorativa.
 - **Privacidad**: `privacidad.html`, con consentimiento previo y opción de revocarlo.
 
 ## Estructura
