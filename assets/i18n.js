@@ -773,7 +773,7 @@ const I18N = (() => {
     '1 lúpulo → 300g': ['1 hop → 300g', '1 luppolo → 300g', '1 houblon → 300g', '1 Hopfen → 300g'],
   };
 
-  let lang = 'es';
+  let lang = 'en';
   const cache = new Map();
   const idx = () => Math.max(0, LANGS.indexOf(lang));
   const pick = (arr) => arr[idx()] ?? arr[0];
@@ -814,7 +814,7 @@ const I18N = (() => {
   }
 
   function setLang(next) {
-    lang = LANGS.includes(next) ? next : 'es';
+    lang = LANGS.includes(next) ? next : 'en';
     document.documentElement.lang = lang;
     return lang;
   }

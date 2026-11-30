@@ -60,7 +60,15 @@
      ?season=fall&day=1&process=keg&fert=deluxe&farmLevel=10&target=4&crop=pumpkin&xp=2150&land=60&tab=xp */
   const q = new URLSearchParams(location.search);
   const savedLang = (() => { try { return localStorage.getItem('sdv-lang'); } catch (e) { return null; } })();
-  I18N.setLang(q.get('lang') || savedLang || 'es');
+  const browserLang = (() => {
+    const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    for (const code of list) {
+      const base = String(code).toLowerCase().split('-')[0];
+      if (I18N.LANGS.includes(base)) return base;
+    }
+    return 'en';
+  })();
+  I18N.setLang(q.get('lang') || savedLang || browserLang);
   if (q.get('process') && Calc.PROCESS[q.get('process')]) state.process = q.get('process');
   if (q.get('fert') && Calc.FERT[q.get('fert')]) state.fertilizer = q.get('fert');
   if (q.get('season') && SEASONS[q.get('season')]) state.season = q.get('season');

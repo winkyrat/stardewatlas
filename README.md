@@ -6,7 +6,7 @@ Calculadora de cultivos de Stardew Valley 1.6 con estética de cuaderno pastel.
 - Programación lineal visible (oro y XP) con precios sombra y tabla simplex.
 - Mi plantación: plantas, día de siembra, destino crudo / barril / encurtidora y calendario combinado.
 - Calidad y fertilizantes (básico, calidad, delujo), nivel de Farming y XP hacia un nivel objetivo.
-- Interfaz en español, inglés, italiano, francés y alemán.
+- Interfaz base en inglés, se adapta al idioma del navegador; también español, italiano, francés y alemán.
 
 Datos contrastados con la wiki de Stardew Valley. Los verificadores de `tools/` comprueban oro/día, XP, procesado y calidad.
 
