@@ -20,7 +20,7 @@ npx serve .
 
 ## Analítica y SEO
 
-- **Google Analytics 4**: el código está en `assets/analytics.js` y espera tu ID `G-...`. Mientras esté vacío no se carga nada. Guía completa en [`docs/analytics.md`](docs/analytics.md).
+- **Google Analytics 4**: activo con `G-FBY9Z80VX9` en `assets/analytics.js`. Solo carga después de aceptar el consentimiento. Guía completa en [`docs/analytics.md`](docs/analytics.md).
 - **Ver tráfico**: GA4 → Tiempo real, o `https://github.com/winkyrat/stardew-crops/graphs/traffic` (14 días, sin configurar nada).
 - **SEO**: title/description por idioma, canonical, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt` y navegación crawlable. Detalle y pasos pendientes en [`docs/seo.md`](docs/seo.md).
 - **Skill de SEO**: instalada desde [`AgriciDaniel/claude-seo`](https://github.com/AgriciDaniel/claude-seo) con `npx skills add AgriciDaniel/claude-seo`; queda registrada en `skills-lock.json`.

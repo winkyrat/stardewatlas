@@ -2,7 +2,7 @@
    Pegá tu ID de medición en GA_ID (Admin → Flujo de datos → tu web).
    Si GA_ID queda vacío, el banner no aparece y no se hace ninguna petición. */
 (() => {
-  const GA_ID = ''; // ejemplo: 'G-ABC123DEF4'
+  const GA_ID = 'G-FBY9Z80VX9'; // ejemplo: 'G-ABC123DEF4'
   const KEY = 'sdv-consent';
   const host = location.hostname;
   const isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(host);

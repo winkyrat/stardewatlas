@@ -1,6 +1,6 @@
 # Analítica: Google Analytics 4
 
-La página ya trae el código. Falta conectar tu propiedad de GA4: hoy `GA_ID` está vacío, así que **no se carga nada** y el banner de consentimiento no aparece.
+La página ya trae el código y el ID está activo (`G-FBY9Z80VX9`). El banner de consentimiento aparece en la primera visita; sin aceptar, no se carga Google Analytics.
 
 ## 1. Crear la propiedad (2 minutos, una sola vez)
 
