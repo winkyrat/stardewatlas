@@ -1544,3 +1544,86 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .lang-picker-label { font-size: 9px; }
   .lang-list { min-width: 168px; }
 }
+
+/* ---------- selector de secciones en mobile ---------- */
+.section-picker { display: none; }
+
+@media (max-width: 900px) {
+  .section-nav { display: none; }
+  .section-picker {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--paper);
+    padding: 10px 0 9px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-menu { position: relative; }
+  .section-picker-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--paper-2);
+    border: 1.5px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 2px 2px 0 rgba(51, 48, 43, .12);
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+  }
+  .section-picker-btn[aria-expanded="true"] { background: #FDF0EA; }
+  .section-picker-num {
+    font-family: var(--hand);
+    font-size: 19px;
+    line-height: 1;
+    color: var(--blush-ink);
+  }
+  .section-picker-name { flex: 1; }
+  .section-picker-caret {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    transform: rotate(45deg) translateY(-2px);
+  }
+  .section-picker-list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 80;
+    max-height: 70vh;
+    overflow: auto;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    background: var(--paper-2);
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 var(--line);
+  }
+  .section-picker-list[hidden] { display: none; }
+  .section-picker-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .section-picker-list li:hover, .section-picker-list li:focus-visible {
+    background: #F6EFE2;
+    outline: none;
+  }
+  .section-picker-list li[aria-selected="true"] { background: #DCE8D2; color: var(--sage-ink); }
+  .section-picker-list li[aria-selected="true"] .section-picker-num { color: var(--sage-ink); }
+  .section { scroll-margin-top: 64px; }
+}
