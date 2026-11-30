@@ -584,20 +584,20 @@ h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.015em; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .08em;
+  font-family: var(--hand);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
   text-transform: uppercase;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
   color: var(--blush-ink);
-  transform: none;
+  transform: rotate(9deg);
   opacity: .9;
 }
 
-.podium.xp .podium-stamp { border-color: var(--sage-ink); color: var(--sage-ink); transform: none; }
+.podium.xp .podium-stamp { border-color: var(--sage-ink); color: var(--sage-ink); transform: rotate(-8deg); }
 
 /* ---------- gráficos ---------- */
 .metric-tabs { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
