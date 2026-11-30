@@ -215,18 +215,13 @@ h1 em {
 
 .title-doodle span {
   position: absolute;
-  bottom: -9px;
-  right: -9px;
+  bottom: 8px;
+  right: 8px;
   font-family: var(--hand);
-  font-size: 16px;
-  line-height: 1.1;
-  color: var(--blush-ink);
-  background: var(--paper-2);
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  padding: 1px 7px 2px;
-  box-shadow: 2px 2px 0 rgba(51, 48, 43, .12);
-  transform: rotate(-6deg);
+  font-size: 19px;
+  line-height: 1;
+  color: #B23A48;
+  transform: rotate(-8deg);
 }
 
 .controls {
