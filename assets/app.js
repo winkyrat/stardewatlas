@@ -1793,9 +1793,7 @@
       list.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
       const rect = btn.getBoundingClientRect();
-      const roomBelow = window.innerHeight - rect.bottom;
-      const roomAbove = rect.top;
-      list.classList.toggle('is-up', roomBelow < Math.min(list.offsetHeight, 240) && roomAbove > roomBelow);
+      list.classList.toggle('is-up', rect.bottom + 320 > window.innerHeight && rect.top > 320);
       const options = [...list.children];
       if (!options.length) return;
       const index = Math.max(0, options.findIndex((li) => li.dataset.value === select.value));
