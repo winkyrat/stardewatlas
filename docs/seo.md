@@ -13,7 +13,7 @@ Aplicado con la skill [`AgriciDaniel/claude-seo`](https://github.com/AgriciDanie
 - **`robots.txt`** con el sitemap declarado.
 - **`sitemap.xml`** con la home y la página de privacidad.
 - **`llms.txt`** para que los asistentes de IA (ChatGPT, Claude, Perplexity) entiendan y citen la página.
-- **Navegación crawlable en el footer**: enlaces a las 8 secciones, a los 5 idiomas y a privacidad.
+- **Navegación crawlable en el footer**: enlaces a las 7 secciones, a los 5 idiomas y a privacidad.
 - **`privacidad.html`** con política de cookies/analítica y botón para revocar el consentimiento.
 - **Metadatos sincronizados con el idioma**: `<html lang>`, `document.title`, description, `og:title` y `og:description` cambian al elegir idioma.
 - **Performance**: sin frameworks, fuentes con `preconnect`, sprites locales, gráficos en SVG.
