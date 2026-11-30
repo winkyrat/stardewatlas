@@ -43,6 +43,7 @@
     farmLevel: 0,
     targetLevel: 10,
     money: 5000,
+    moneyLand: 100,
     planting: [],
     plantDay: 1,
     plantSeq: 0,
@@ -74,6 +75,7 @@
   else if (q.has('farmLevel')) state.currentXp = state.farmLevel > 0 ? Calc.FARMING_XP[state.farmLevel - 1] : 0;
   if (q.has('target') && Number.isFinite(Number(q.get('target')))) state.targetLevel = Math.max(1, Math.min(10, Number(q.get('target'))));
   if (q.has('money') && Number.isFinite(Number(q.get('money')))) state.money = Math.max(0, Math.min(200000, Number(q.get('money'))));
+  if (q.has('moneyLand') && Number.isFinite(Number(q.get('moneyLand')))) state.moneyLand = Math.max(1, Math.min(500, Number(q.get('moneyLand'))));
   if (q.get('plant')) {
     q.get('plant').split(',').forEach((part) => {
       const [id, n, pd] = part.split(':');
@@ -1377,14 +1379,28 @@
       id: r.crop.id, name: cropName(r.crop), sprite: r.crop.sprite, crop: r.crop,
       profit: r.plan.profit, xp: r.plan.xpTotal, cost: r.plan.cost, plan: r.plan,
     }));
-    const lp = Calc.solveBudgetLP(items, budget, 'gold');
-    const ip = Calc.integerBudgetPlan(items, budget);
+    const plots = Math.max(1, Math.min(500, Math.floor(Number(state.moneyLand) || 100)));
+    const lp = Calc.solveLP(items, plots, budget, 'gold');
+    const ip = Calc.integerPlan(items, lp, plots, budget, 'gold');
+    const ranked = items
+      .filter((it) => it.cost > 0 && it.profit > 0)
+      .map((it) => ({ it, ratio: it.profit / it.cost }))
+      .sort((a, b) => b.ratio - a.ratio || b.it.profit - a.it.profit);
     if (!ip.alloc.length) {
       el.innerHTML = `<div class="empty-note"><p>${T('money.notEnough', { budget: fmtG(budget) })}</p></div>`;
       return;
     }
-    const ratioTop = lp.ranked[0];
+    const ratioTop = ranked[0];
     const roi = ip.usedBudget > 0 ? ip.value / ip.usedBudget : 0;
+    const leftover = Math.max(0, budget - ip.usedBudget);
+    const capped = ip.usedLand >= plots - 1e-9 && leftover > 0.5;
+    const topCost = ratioTop ? ratioTop.it.cost : 0;
+    const neededPlots = topCost > 0 ? Math.ceil(budget / topCost) : 0;
+    const leftoverNote = leftover > 0.5
+      ? `<p class="lp-cota money-left">${capped
+        ? T('money.leftCap', { plots: fmt(plots), gold: fmtG(leftover), crop: ratioTop ? ratioTop.it.name : '—', n: fmt(neededPlots) })
+        : T('money.leftSeed', { gold: fmtG(leftover) })}</p>`
+      : '';
     const costLabel = state.fertilizer === 'none' ? T('money.seeds') : T('money.seedsFert');
     const bar = ip.alloc.slice(0, 10).map((o) => {
       const pct = ip.usedBudget > 0 ? (o.tiles * o.it.cost / ip.usedBudget) * 100 : 0;
@@ -1401,44 +1417,48 @@
       </li>`).join('');
     const extraCount = ip.alloc.length - 9;
     const extra = extraCount > 0 ? `<p class="lp-cota">${T(extraCount === 1 ? 'money.moreCropsOne' : 'money.moreCropsMany', { n: extraCount })}</p>` : '';
-    const ranking = lp.ranked.slice(0, 7).map((o, i) => `
+    const ranking = ranked.slice(0, 7).map((o, i) => `
       <li data-crop="${o.it.id}">
         <span class="ratio-rank">${i + 1}</span>
         <img src="${o.it.sprite}" alt="">
         <span class="ratio-name">${o.it.name}<small>${T('money.ratioSmall', { profit: fmtG(o.it.profit), cost: fmtG(o.it.cost) })}</small></span>
         <b>${fmt(o.ratio, 2)}×</b>
       </li>`).join('');
-    const chosen = lp.ranked[0];
-    const lpX = chosen ? lp.x[chosen.i] : 0;
+    const lpTop = lp.x.map((v, i) => ({ it: items[i], x: v })).sort((a, b) => b.x - a.x)[0];
+    const lpItem = lpTop && lpTop.x > 1e-9 ? lpTop.it : (ranked[0] ? ranked[0].it : null);
+    const lpX = lpItem ? lp.x[items.indexOf(lpItem)] : 0;
+    const lpUsed = lp.x.reduce((a, v, i) => a + v * items[i].cost, 0);
     el.innerHTML = `
       <article class="lp-col money-col">
         <div class="lp-col-head">
           <span class="podium-kicker">${T('money.kicker')}</span>
           <h3>${T('money.mix')}</h3>
           <div class="lp-big">${fmtG(ip.value)}</div>
-          <p class="money-sub">${T('money.sub', { budget: fmtG(budget), n: fmt(ip.usedLand) })}</p>
+          <p class="money-sub">${T('money.sub', { budget: fmtG(budget), n: fmt(ip.usedLand), plots: fmt(plots) })}</p>
         </div>
         <div class="alloc-bar">${bar}</div>
         <ul class="alloc-list money-list">${list}</ul>
         ${extra}
+        ${leftoverNote}
         <div class="lp-metrics">
           <span>${T('money.invested')} <b>${fmtG(ip.usedBudget)} / ${fmtG(budget)}</b></span>
-          <span>${T('money.plots')} <b>${fmt(ip.usedLand)}</b></span>
+          <span>${T('money.plots')} <b>${fmt(ip.usedLand)} / ${fmt(plots)}</b></span>
           <span>${T('money.roi')} <b>${fmt(roi, 2)}×</b></span>
         </div>
         <div class="lp-math">
           <div>max Σ π<sub>i</sub> · x<sub>i</sub></div>
-          <div>s.a. Σ c<sub>i</sub> · x<sub>i</sub> ≤ ${fmtG(budget)}</div>
+          <div>s.a. Σ x<sub>i</sub> ≤ ${fmt(plots)}</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;Σ c<sub>i</sub> · x<sub>i</sub> ≤ ${fmtG(budget)}</div>
           <div>${ip.alloc.slice(0, 6).map((o) => `${fmtG(o.it.profit)}×${fmt(o.tiles)}`).join(' + ')}${ip.alloc.length > 6 ? ' + …' : ''} = <b>${fmtG(ip.value)}</b></div>
           <div>${T('money.invested')}: ${ip.alloc.slice(0, 6).map((o) => `${fmtG(o.it.cost)}×${fmt(o.tiles)}`).join(' + ')}${ip.alloc.length > 6 ? ' + …' : ''} = <b>${fmtG(ip.usedBudget)}</b></div>
         </div>
         <p class="lp-cota">${T('money.lpNote', {
-          crop: chosen ? chosen.it.name : '—',
+          crop: lpItem ? lpItem.name : '—',
           tiles: fmt(lpX, 1),
-          gold: fmtG(lp.objective),
+          gold: fmtG(lpUsed),
           costLabel,
-          cost: chosen ? fmtG(chosen.it.cost) : '—',
-          profit: chosen ? fmtG(chosen.it.profit) : '—',
+          cost: lpItem ? fmtG(lpItem.cost) : '—',
+          profit: lpItem ? fmtG(lpItem.profit) : '—',
         })}</p>
       </article>
       <aside class="money-side">
@@ -1638,6 +1658,8 @@
     if (targetLevel) targetLevel.value = state.targetLevel;
     const money = $('#moneyInput');
     if (money && document.activeElement !== money) money.value = state.money;
+    const moneyLand = $('#moneyLand');
+    if (moneyLand && document.activeElement !== moneyLand) moneyLand.value = state.moneyLand;
     const qNote = $('#qualityNote');
     if (qNote) {
       const q = Calc.qualityChances(state.farmLevel, state.fertilizer);
@@ -1998,6 +2020,10 @@
     });
     $('#moneyInput').addEventListener('input', (e) => {
       state.money = Math.max(0, Math.min(200000, Number(e.target.value) || 0));
+      renderMoney(buildRows().filter((r) => r.eligible && r.plan.harvests > 0));
+    });
+    $('#moneyLand').addEventListener('input', (e) => {
+      state.moneyLand = Math.max(1, Math.min(500, Number(e.target.value) || 1));
       renderMoney(buildRows().filter((r) => r.eligible && r.plan.harvests > 0));
     });
     $('#day').addEventListener('input', (e) => {

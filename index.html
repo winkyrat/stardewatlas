@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261127g">
+  <link rel="stylesheet" href="assets/style.css?v=20261127h">
 </head>
 <body>
 <div class="paper">
@@ -260,8 +260,8 @@
     <section class="section" id="money" hidden>
       <div class="section-head">
         <span class="section-num">04</span>
-        <h2 data-i18n="sec.money.title">Sólo con oro</h2>
-        <span class="section-hint" data-i18n="sec.money.hint">sin límite de parcelas · se puede mezclar</span>
+        <h2 data-i18n="sec.money.title">Con tu oro</h2>
+        <span class="section-hint" data-i18n="sec.money.hint">tu oro y tus parcelas, sin teoría</span>
       </div>
 
       <div class="money-layout">
@@ -270,12 +270,15 @@
           <label><span data-i18n="money.input">Oro para semillas + fertilizante</span>
             <input id="moneyInput" type="number" min="0" max="200000" step="100" value="5000" inputmode="numeric">
           </label>
+          <label><span data-i18n="money.land">Parcelas que podés atender</span>
+            <input id="moneyLand" type="number" min="1" max="500" step="1" value="100" inputmode="numeric">
+          </label>
           <div class="presets">
             <button data-money="1000">1.000</button>
             <button data-money="5000">5.000</button>
             <button data-money="20000">20.000</button>
           </div>
-          <p data-i18n="money.note">Acá la tierra no limita: sólo tu oro. La LP busca el mix de cultivos con más ganancia; el plan entero usa una mochila exacta para gastar hasta el último oro. Podés mezclar los que quieras.</p>
+          <p data-i18n="money.note">Tu oro compra las semillas; tus parcelas ponen el techo. El plan mezcla cultivos, respeta las dos cosas y te dice cuánto oro queda sin usar.</p>
         </aside>
 
         <div class="money-results" id="moneyResults"></div>
@@ -519,10 +522,10 @@ s.a. Σ xᵢ ≤ parcelas<br>
 
 <noscript data-i18n-html="noscript">Esta página necesita JavaScript para calcular las cosechas y dibujar los gráficos. Igual podés leer la <a href="privacidad.html">política de privacidad</a>.</noscript>
 
-<script src="assets/i18n.js?v=20261127g"></script>
-<script src="assets/data.js?v=20261127g"></script>
-<script src="assets/calc.js?v=20261127g"></script>
-<script src="assets/analytics.js?v=20261127g"></script>
-<script src="assets/app.js?v=20261127g"></script>
+<script src="assets/i18n.js?v=20261127h"></script>
+<script src="assets/data.js?v=20261127h"></script>
+<script src="assets/calc.js?v=20261127h"></script>
+<script src="assets/analytics.js?v=20261127h"></script>
+<script src="assets/app.js?v=20261127h"></script>
 </body>
 </html>
