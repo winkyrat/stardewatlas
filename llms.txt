@@ -1,0 +1,30 @@
+# ¿Qué siembro hoy? — Calculadora de cultivos de Stardew Valley 1.6
+
+> Calculadora de cultivos de Stardew Valley 1.6 en español, inglés, italiano, francés y alemán. Calcula oro y XP por parcela, por día y por temporada, con calendario, precios de barril y encurtidora, fertilizante, calidad y plan de XP hacia un nivel objetivo.
+
+URL: https://winkyrat.github.io/stardew-crops/
+Idiomas: es, en, it, fr, de (`?lang=en`, `?lang=it`, `?lang=fr`, `?lang=de`)
+
+## Qué incluye
+
+- Oro y XP por cultivo, por parcela y por día, con tablas, barras y dispersión.
+- Calendario de siembra y cosecha por estación, incluidas cosechas que cruzan de estación.
+- Precios de procesado: barril (vino, zumo, cerveza, café, té verde) y encurtidora (gelatina, encurtidos).
+- Fertilizante básico, de calidad y delujo, con probabilidades de plata/oro/iridio según el nivel de Farming.
+- Mi plantación: cantidad de plantas, día de siembra, calendario combinado y mejor destino de venta.
+- Plan de XP hacia un nivel objetivo, calculado desde la plantación del usuario.
+- Programación lineal visible: parcela óptima con tierra y oro, más un optimizador solo con oro.
+
+## Datos
+
+Los 41 valores de oro/día y los 44 valores de XP fueron contrastados con la Stardew Valley Wiki. La fórmula de XP es `16·ln(0,018·precio+1)`.
+
+Fuentes:
+- https://stardewvalleywiki.com/Crops
+- https://stardewvalleywiki.com/Farming
+- https://stardewvalleywiki.com/Keg
+- https://stardewvalleywiki.com/Preserves_Jar
+
+## Notas
+
+Es una página de fans, sin fines comerciales. Stardew Valley pertenece a ConcernedApe.

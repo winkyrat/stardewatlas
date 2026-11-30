@@ -1318,6 +1318,71 @@ footer {
   color: var(--muted);
 }
 
+.footer-nav, .footer-langs {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 13px;
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.footer-nav a, .footer-langs a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line);
+}
+.footer-nav a:hover, .footer-langs a:hover { color: var(--blush-ink); border-bottom-style: solid; }
+.footer-langs { padding-bottom: 4px; }
+
+.consent {
+  position: fixed;
+  z-index: 40;
+  left: 16px;
+  bottom: 16px;
+  max-width: 360px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 13px 15px 14px;
+  font-size: 12.5px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+.consent[hidden] { display: none; }
+.consent p { margin: 0 0 10px; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.consent-btn {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  background: var(--paper);
+  border: 1.4px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+.consent-btn:hover { background: var(--butter); }
+.consent-btn.is-primary {
+  background: var(--sage);
+  color: #223018;
+  border-color: var(--sage-ink);
+}
+.consent-btn.is-primary:hover { background: var(--sage-ink); color: var(--paper); }
+.consent-link { font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+
+.paper.legal { max-width: 760px; margin: 32px auto; }
+.legal h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 54px); line-height: 1.05; margin: 10px 0 2px; }
+.legal-dek { font-family: var(--hand); font-size: 23px; color: var(--blush-ink); margin: 0 0 20px; }
+.legal h2 { font-family: var(--display); font-size: 22px; margin: 26px 0 6px; }
+.legal h3 { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin: 18px 0 4px; }
+.legal p, .legal li { font-size: 14px; }
+.legal-back { margin: 0; font-size: 12px; }
+.legal-foot { margin-top: 30px; padding-top: 10px; border-top: 1.5px solid var(--ink); font-size: 10.5px; color: var(--muted); }
+
+@media (max-width: 520px) {
+  .consent { left: 10px; right: 10px; bottom: 10px; max-width: none; }
+}
+
 .empty-note {
   background: #F4EDDF;
   border-left: 3px solid var(--blush-ink);

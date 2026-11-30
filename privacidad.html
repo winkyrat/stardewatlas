@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad · ¿Qué siembro hoy?</title>
+  <meta name="description" content="Qué datos mide esta calculadora de cultivos de Stardew Valley, para qué, y cómo aceptar o rechazar Google Analytics.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FBF6EC">
+  <link rel="canonical" href="https://winkyrat.github.io/stardew-crops/privacidad.html">
+  <link rel="icon" href="assets/crops/pumpkin.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261127d">
+</head>
+<body>
+<div class="paper legal">
+  <p class="legal-back"><a href="./">← Volver a la calculadora</a></p>
+
+  <h1>Privacidad</h1>
+  <p class="legal-dek">Versión corta: no hay cuentas, no hay anuncios y no se vende nada. La analítica es opcional.</p>
+
+  <h2>Qué mide la página</h2>
+  <p>Esta es una página estática: los cálculos corren en tu navegador. La estación, el día, el nivel, los cultivos y tu plantación no se envían a ningún servidor; viven en la URL y, como mucho, en tu propio navegador.</p>
+
+  <h2>Google Analytics (opcional)</h2>
+  <p>Si aceptás el cartelito de analítica, se carga Google Analytics 4 con la IP anonimizada. Sirve para contar visitas y saber qué secciones se usan: página vista, pestaña abierta, idioma elegido, cultivo consultado y cambios de procesado o fertilizante. No hay publicidad, ni perfiles publicitarios, ni venta de datos.</p>
+  <p>Si rechazás, la página funciona igual y no se carga ningún script de Google Analytics.</p>
+
+  <h3>Datos y retención</h3>
+  <ul>
+    <li>Datos medidos: visita, sección, idioma, cultivo y configuración elegida. Sin nombre, sin email, sin ubicación precisa.</li>
+    <li>Responsable del tratamiento: el autor de la página (winkyrat).</li>
+    <li>Proveedor: Google Ireland Limited / Google LLC, con las garantías del marco EU-US Data Privacy Framework.</li>
+    <li>Retención: 14 meses en Google Analytics 4.</li>
+    <li>Base legal: tu consentimiento (art. 6.1.a RGPD).</li>
+  </ul>
+
+  <h3>Cambiar de idea</h3>
+  <p>Podés borrar tu elección y volver a decidir. También podés bloquear Google Analytics con la configuración de tu navegador o con una extensión.</p>
+  <p><button type="button" class="consent-btn" id="resetConsent">Volver a decidir</button></p>
+
+  <h2>Alojamiento</h2>
+  <p>La página se sirve desde GitHub Pages. GitHub registra la dirección IP de las peticiones por seguridad y para operar el servicio, según su propia política de privacidad.</p>
+
+  <h2>English summary</h2>
+  <p>This is a static fan page. Calculations run in your browser and are not sent anywhere. Google Analytics 4 is loaded only if you accept the consent banner, with anonymized IP and no advertising features. Reject it and the page works the same. Data is kept for 14 months. You can change your choice at any time with the button above.</p>
+
+  <p class="legal-foot">Stardew Valley es de ConcernedApe. Página de fans, sin fines comerciales.</p>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('resetConsent');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem('sdv-consent'); } catch (e) { /* sin almacenamiento */ }
+      location.href = './';
+    });
+  })();
+</script>
+</body>
+</html>

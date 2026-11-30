@@ -2,6 +2,9 @@
 (() => {
   const $ = (sel) => document.querySelector(sel);
   const T = (key, vars) => I18N.t(key, vars);
+  const track = (name, params) => {
+    try { if (typeof window.sdvTrack === 'function') window.sdvTrack(name, params || {}); } catch (e) { /* sin analítica */ }
+  };
   const nf = (d) => I18N.numberFormat(d);
   const fmt = (n, d = 0) => {
     if (n === null || n === undefined || Number.isNaN(n)) return '—';
@@ -513,6 +516,7 @@
     const item = state.planting.find((p) => p.id === id && p.day === d);
     if (item) item.qty = Math.min(99999, item.qty + n);
     else state.planting.push({ uid: `p${++state.plantSeq}`, id, qty: n, day: d });
+    track('planting_add', { crop_id: id, plants: n, day: d });
     const sel = $('#plantCrop');
     if (sel) sel.value = id;
     renderPlanting(buildRows());
@@ -1689,6 +1693,7 @@
 
   function setTab(id, opts = {}) {
     const tab = TABS.includes(id) ? id : 'verdict';
+    const prevTab = state.tab;
     state.tab = tab;
     TABS.forEach((key) => {
       const sec = document.getElementById(key);
@@ -1713,6 +1718,7 @@
     /* Las pestañas se dibujan al entrar para reflejar cambios de Mi plantación. */
     if (tab === 'xp') renderXP(buildRows());
     else if (tab === 'planting') renderPlanting(buildRows());
+    if (prevTab !== tab) track('tab_view', { tab_name: tab });
     if (opts.hash !== false) {
       try {
         const url = new URL(location.href);
@@ -1734,6 +1740,8 @@
 
   function onCrop(id) {
     state.selected = id;
+    const crop = CROPS.find((c) => c.id === id);
+    track('crop_select', { crop_id: id, crop_name: crop ? crop.en : id });
     setTab('charts', { scroll: false });
     renderAll();
     requestAnimationFrame(() => {
@@ -1757,11 +1765,21 @@
 
   function applyDocMeta() {
     document.title = T('doc.title');
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', T('doc.description'));
+    const desc = T('doc.description');
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', desc);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', document.title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', desc);
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', document.title);
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute('content', desc);
   }
 
   function changeLang(next) {
+    const prevLang = I18N.lang;
     I18N.setLang(next);
     try { localStorage.setItem('sdv-lang', I18N.lang); } catch (e) { /* sin almacenamiento */ }
     try {
@@ -1769,6 +1787,7 @@
       url.searchParams.set('lang', I18N.lang);
       history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     } catch (e) { /* file:// u orígenes restringidos */ }
+    if (prevLang !== I18N.lang) track('language_change', { language: I18N.lang, previous_language: prevLang });
     I18N.apply(document);
     applyDocMeta();
     updateTargetOptions();
@@ -1813,12 +1832,14 @@
     document.querySelectorAll('[data-process]').forEach((b) => {
       b.addEventListener('click', () => {
         state.process = b.dataset.process;
+        track('process_change', { mode: state.process });
         renderAll();
       });
     });
     document.querySelectorAll('[data-fert]').forEach((b) => {
       b.addEventListener('click', () => {
         state.fertilizer = b.dataset.fert;
+        track('fertilizer_change', { fertilizer: state.fertilizer, farm_level: state.farmLevel });
         renderAll();
       });
     });
