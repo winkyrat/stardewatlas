@@ -211,16 +211,22 @@ h1 em {
   background: var(--paper-2);
 }
 
-.title-doodle img { width: 78px; height: 78px; image-rendering: pixelated; }
+.title-doodle img { width: 82px; height: 82px; display: block; margin: auto; image-rendering: pixelated; }
 
 .title-doodle span {
   position: absolute;
-  bottom: 8px;
-  right: 8px;
+  bottom: -9px;
+  right: -9px;
   font-family: var(--hand);
-  font-size: 19px;
+  font-size: 16px;
+  line-height: 1.1;
   color: var(--blush-ink);
-  transform: rotate(-8deg);
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 7px 2px;
+  box-shadow: 2px 2px 0 rgba(51, 48, 43, .12);
+  transform: rotate(-6deg);
 }
 
 .controls {
@@ -1639,3 +1645,77 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .guide p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.55; color: #5F574C; }
 .guide a { color: var(--blush-ink); font-weight: 700; }
 
+
+
+/* ---------- selects con estetica de la pagina ---------- */
+.cselect { position: relative; display: inline-block; vertical-align: middle; }
+.cselect > select { display: none; }
+.cselect-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-2);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 4px 7px;
+  font-family: var(--body);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(51, 48, 43, .1);
+  text-align: left;
+}
+.cselect-btn:hover { background: #F6EFE2; }
+.cselect-btn[aria-expanded="true"] { background: #FDE9E4; }
+.cselect-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cselect-caret {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transform: rotate(45deg) translateY(-1px);
+}
+.cselect-list {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 75;
+  min-width: 100%;
+  width: max-content;
+  max-width: 250px;
+  max-height: 240px;
+  overflow: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+.cselect-list[hidden] { display: none; }
+.cselect-list li {
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.cselect-list li:hover, .cselect-list li:focus-visible { background: #F6EFE2; outline: none; }
+.cselect-list li[aria-selected="true"] { background: #DCE8D2; color: var(--sage-ink); }
+.fert-level .cselect { width: 48px; }
+.fert-level .cselect-btn { padding: 2px 6px; font-size: 12px; }
+.xp-input .cselect { width: 142px; margin-top: 3px; }
+.planting-inputs .cselect { width: 100%; }
+.planting-inputs .cselect-list { width: 100%; max-width: none; }
+.cselect-list.is-up { top: auto; bottom: calc(100% + 4px); }

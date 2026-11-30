@@ -29,6 +29,7 @@
   const fertShortLabel = (key = state.fertilizer) => I18N.fertShort(key);
   const pct = (v) => `${Math.round((Number(v) || 0) * 100)}%`;
   const TABS = ['verdict', 'charts', 'optimizer', 'planting', 'xp', 'ledger', 'notes'];
+  const CUSTOM_SELECTS = new Map();
 
   const state = {
     season: 'spring',
@@ -1596,6 +1597,7 @@
     if (xpLevel) xpLevel.value = String(state.farmLevel);
     const seasonNow = $('#seasonNow');
     if (seasonNow) seasonNow.textContent = seasonLabel(state.season);
+    refreshCustomSelects();
   }
 
   function buildRuler() {
@@ -1735,6 +1737,127 @@
     if (plantSel) plantSel.dataset.key = '';
     renderAll();
     setTab(state.tab, { hash: false });
+  }
+
+  function enhanceSelect(select) {
+    if (!select || CUSTOM_SELECTS.has(select)) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'cselect';
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cselect-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="cselect-label"></span><span class="cselect-caret" aria-hidden="true"></span>';
+
+    const list = document.createElement('ul');
+    list.className = 'cselect-list';
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
+    wrap.appendChild(btn);
+    wrap.appendChild(list);
+
+    const sync = () => {
+      const sig = [...select.options].map((o) => o.value + ':' + o.textContent).join('|');
+      if (list.dataset.sig !== sig) {
+        list.innerHTML = '';
+        [...select.options].forEach((opt) => {
+          const li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.tabIndex = -1;
+          li.dataset.value = opt.value;
+          li.textContent = opt.textContent;
+          list.appendChild(li);
+        });
+        list.dataset.sig = sig;
+      }
+      const current = select.options[select.selectedIndex];
+      btn.querySelector('.cselect-label').textContent = current ? current.textContent : '';
+      btn.setAttribute('aria-label', current ? current.textContent : '');
+      [...list.children].forEach((li) => {
+        li.setAttribute('aria-selected', li.dataset.value === select.value ? 'true' : 'false');
+      });
+    };
+
+    const close = (focus) => {
+      if (list.hidden) return;
+      list.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (focus) btn.focus({ preventScroll: true });
+    };
+
+    const open = (direction) => {
+      list.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      const rect = btn.getBoundingClientRect();
+      const roomBelow = window.innerHeight - rect.bottom;
+      const roomAbove = rect.top;
+      list.classList.toggle('is-up', roomBelow < Math.min(list.offsetHeight, 240) && roomAbove > roomBelow);
+      const options = [...list.children];
+      if (!options.length) return;
+      const index = Math.max(0, options.findIndex((li) => li.dataset.value === select.value));
+      const target = direction < 0 ? options[options.length - 1] : options[index];
+      target.focus({ preventScroll: true });
+    };
+
+    const choose = (li) => {
+      if (!li) return;
+      select.value = li.dataset.value;
+      select.dispatchEvent(new Event('input', { bubbles: true }));
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      sync();
+      close(true);
+    };
+
+    btn.addEventListener('click', () => {
+      if (list.hidden) open(0);
+      else close();
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        open(e.key === 'ArrowDown' ? 1 : -1);
+      }
+    });
+    list.addEventListener('click', (e) => choose(e.target.closest('li')));
+    list.addEventListener('keydown', (e) => {
+      const options = [...list.children];
+      const index = options.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        options[(index + step + options.length) % options.length].focus({ preventScroll: true });
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        options[e.key === 'Home' ? 0 : options.length - 1].focus({ preventScroll: true });
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        choose(options[index]);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+      } else if (e.key === 'Tab') {
+        close();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+    select.addEventListener('change', sync);
+    new MutationObserver(sync).observe(select, { childList: true, subtree: true, characterData: true });
+    CUSTOM_SELECTS.set(select, { sync });
+    sync();
+  }
+
+  function initCustomSelects() {
+    document.querySelectorAll('select').forEach(enhanceSelect);
+  }
+
+  function refreshCustomSelects() {
+    CUSTOM_SELECTS.forEach(({ sync }) => sync());
   }
 
   function syncSectionPicker() {
@@ -1931,7 +2054,9 @@
     applyDocMeta();
     updateTargetOptions();
     initLangMenu();
-    initSectionPicker();    document.querySelectorAll('#sectionNav [data-tab]').forEach((b) => {
+    initSectionPicker();
+    initCustomSelects();
+    document.querySelectorAll('#sectionNav [data-tab]').forEach((b) => {
       b.addEventListener('click', () => setTab(b.dataset.tab, { scroll: true }));
     });
     window.addEventListener('hashchange', () => {

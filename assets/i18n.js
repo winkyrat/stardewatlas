@@ -9,7 +9,7 @@ const I18N = (() => {
   const DICT = {
     /* ---------- cabecera ---------- */
     brand: ['cuaderno de campo · stardew valley 1.6', 'field notebook · stardew valley 1.6', 'quaderno di campo · stardew valley 1.6', 'carnet de terrain · stardew valley 1.6', 'Feldnotizbuch · Stardew Valley 1.6'],
-    kicker: ['datos de la wiki, recontra revisados', 'wiki data, double-checked', 'dati della wiki, ricontrollati', 'données du wiki, revérifiées', 'Wiki-Daten, doppelt geprüft'],
+    kicker: ['datos de la wiki', 'wiki data', 'dati della wiki', 'données du wiki', 'Wiki-Daten'],
     'hero.title': ['¿Qué siembro <em>hoy</em>?', 'What do I plant <em>today</em>?', 'Cosa pianto <em>oggi</em>?', 'Que planter <em>aujourd’hui</em> ?', 'Was pflanze ich <em>heute</em>?'],
     'hero.dek': [
       'Calculadora de cultivos de Stardew Valley 1.6. Una parcela, un día, dos obsesiones: <b>oro</b> y <b>XP</b>. Elegí la estación, el día y si vendés crudo, en <b>barril</b> o en <b>encurtidora</b>; acá están las cuentas, el calendario y la parcela óptima. Sin caja negra.',
