@@ -1760,3 +1760,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   height: 0;
 }
 .cselect-list { max-height: min(320px, 64vh); }
+
+
+/* ---------- scrollbar principal de la pagina ---------- */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #D8C7AE var(--paper);
+}
+html::-webkit-scrollbar { width: 9px; height: 9px; }
+html::-webkit-scrollbar-track { background: var(--paper); }
+html::-webkit-scrollbar-thumb {
+  background: #D8C7AE;
+  border-radius: 999px;
+  border: 2px solid var(--paper);
+}
+html::-webkit-scrollbar-thumb:hover { background: var(--blush); }
+html::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+html::-webkit-scrollbar-corner { background: var(--paper); }
