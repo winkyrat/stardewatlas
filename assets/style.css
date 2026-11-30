@@ -1777,3 +1777,12 @@ html::-webkit-scrollbar-thumb {
 html::-webkit-scrollbar-thumb:hover { background: var(--blush); }
 html::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 html::-webkit-scrollbar-corner { background: var(--paper); }
+
+/* Numero del dia con ancho fijo: el slider no se mueve. */
+.day-control output {
+  display: inline-block;
+  min-width: 1.8em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
