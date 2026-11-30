@@ -230,7 +230,7 @@
     const alts = list.slice(1, 3).map((r, i) => `
       <li data-crop="${r.crop.id}">
         <span class="alt-rank">${i + 2}</span>
-        <img src="${r.crop.sprite}" alt="">
+        <img loading="lazy" decoding="async" src="${r.crop.sprite}" alt="">
         <span class="alt-name">${cropName(r.crop)}</span>
         <b>${kind === 'gold' ? fmtG(r.plan.profit) : fmtXp(r.plan.xpTotal)}</b>
       </li>`).join('');
@@ -243,7 +243,7 @@
             <h3>${name}</h3>
             <p class="podium-en">${c.en}</p>
           </div>
-          <img class="podium-sprite" src="${c.sprite}" alt="${name}">
+          <img loading="lazy" decoding="async" class="podium-sprite" src="${c.sprite}" alt="${name}">
         </div>
         <div class="podium-main"><b>${fmt(main)}</b><span>${unit}</span><small>${mainLabel}</small></div>
         <div class="podium-stats">
@@ -443,7 +443,7 @@
         cells += `<div class="${cls.join(' ')}" title="${seasonLabel(s)} ${d}${isHarvest ? ` · ${T('cal.harvest')}` : ''}${isPlant ? ` · ${T('cal.plant')}` : ''}">
           <span class="cal-num">${d === 1 || d % 7 === 0 ? d : ''}</span>
           ${isPlant ? `<span class="cal-plant" title="${T('cal.plant')}"></span>` : ''}
-          ${isHarvest ? `<img class="cal-crop" src="${c.sprite}" alt="">` : ''}
+          ${isHarvest ? `<img loading="lazy" decoding="async" class="cal-crop" src="${c.sprite}" alt="">` : ''}
         </div>`;
       }
       return `<div class="cal-season">
@@ -479,10 +479,10 @@
 
     el.innerHTML = `
       <div class="cal-head">
-        <div class="cal-title"><img src="${c.sprite}" alt=""><div><span class="podium-kicker">${T('cal.kicker', { crop: name })}</span><h3>${name} <small>${c.en}</small></h3></div></div>
+        <div class="cal-title"><img loading="lazy" decoding="async" src="${c.sprite}" alt=""><div><span class="podium-kicker">${T('cal.kicker', { crop: name })}</span><h3>${name} <small>${c.en}</small></h3></div></div>
         <div class="cal-summary">${summary}</div>
       </div>
-      <div class="cal-legend"><span><i class="lg-plant"></i> ${T('cal.legendPlant')}</span><span><img src="${c.sprite}" alt=""> ${T('cal.legendHarvest')}</span><span><i class="lg-out"></i> ${T('cal.legendOut')}</span></div>
+      <div class="cal-legend"><span><i class="lg-plant"></i> ${T('cal.legendPlant')}</span><span><img loading="lazy" decoding="async" src="${c.sprite}" alt=""> ${T('cal.legendHarvest')}</span><span><i class="lg-out"></i> ${T('cal.legendOut')}</span></div>
       ${rowsHtml}
       <p class="cal-note">${notes.join(' ') || T('cal.noNotes')}</p>`;
   }
@@ -571,7 +571,7 @@
         const shown = hs.slice(0, 2);
         cells += `<div class="${cls.join(' ')}" title="${seasonLabel(s)} ${d}${titleBits.length ? ` · ${titleBits.join(' · ')}` : ''}">
           <span class="cal-num">${d === 1 || d % 7 === 0 ? d : ''}</span>
-          ${shown.length ? `<span class="cal-crops">${shown.map((it) => `<img class="cal-mini" src="${it.crop.sprite}" alt="">`).join('')}</span>` : ''}
+          ${shown.length ? `<span class="cal-crops">${shown.map((it) => `<img loading="lazy" decoding="async" class="cal-mini" src="${it.crop.sprite}" alt="">`).join('')}</span>` : ''}
           ${hs.length > 2 ? `<span class="cal-more">+${hs.length - 2}</span>` : ''}
           ${ps.length ? `<span class="cal-plant" title="${T('cal.plant')}"></span>` : ''}
         </div>`;
@@ -608,15 +608,15 @@
     if (crops.some((c) => c.giant)) notes.push(T('pcal.giant'));
 
     const legend = `<div class="cal-legend">
-      ${crops.map((c) => `<span><img src="${c.sprite}" alt="">${cropName(c)}</span>`).join('')}
+      ${crops.map((c) => `<span><img loading="lazy" decoding="async" src="${c.sprite}" alt="">${cropName(c)}</span>`).join('')}
       <span><i class="lg-plant"></i> ${T('cal.legendPlant')}</span>
       <span><i class="lg-today"></i> ${T('xp.todayShort')}</span>
       <span><i class="lg-out"></i> ${T('cal.legendOut')}</span>
     </div>`;
 
     const title = crops.length === 1
-      ? `<div class="cal-title"><img src="${crops[0].sprite}" alt=""><div><span class="podium-kicker">${T('pcal.kicker')}</span><h3>${cropName(crops[0])} <small>${crops[0].en}</small></h3></div></div>`
-      : `<div class="cal-title"><div class="cal-title-stack">${crops.map((c) => `<img src="${c.sprite}" alt="">`).join('')}</div><div><span class="podium-kicker">${T('pcal.kicker')}</span><h3>${T('pcal.manyTitle', { n: crops.length })} <small>${T('pcal.manySub')}</small></h3></div></div>`;
+      ? `<div class="cal-title"><img loading="lazy" decoding="async" src="${crops[0].sprite}" alt=""><div><span class="podium-kicker">${T('pcal.kicker')}</span><h3>${cropName(crops[0])} <small>${crops[0].en}</small></h3></div></div>`
+      : `<div class="cal-title"><div class="cal-title-stack">${crops.map((c) => `<img loading="lazy" decoding="async" src="${c.sprite}" alt="">`).join('')}</div><div><span class="podium-kicker">${T('pcal.kicker')}</span><h3>${T('pcal.manyTitle', { n: crops.length })} <small>${T('pcal.manySub')}</small></h3></div></div>`;
 
     return `<div class="plant-calendar">
       <div class="cal-head">${title}<div class="cal-summary">${summary}</div></div>
@@ -812,7 +812,7 @@
           ? `<small>${T('plant.bestPrefix', { dest: plantModeLabel(it.best.key) })}</small>`
           : (it.fallback ? `<small>${T('plant.notProcessed')}</small>` : `<small>${fmtG(it.bestRevenue)}</small>`);
       return `<tr class="${raw.harvests ? '' : 'is-muted'}">
-        <td class="plant-crop"><img src="${it.crop.sprite}" alt=""><span><b>${name}</b><small>${it.crop.en}</small></span></td>
+        <td class="plant-crop"><img loading="lazy" decoding="async" src="${it.crop.sprite}" alt=""><span><b>${name}</b><small>${it.crop.en}</small></span></td>
         <td class="num"><input class="plant-qty-input" type="number" min="1" max="99999" step="1" value="${it.qty}" data-plant-qty="${it.uid}" aria-label="${T('plant.plantsOf', { crop: name })}"></td>
         <td class="num"><input class="plant-day-input" type="number" min="1" max="28" step="1" value="${it.day}" data-plant-day="${it.uid}" aria-label="${T('plant.dayOf', { crop: name })}" title="${T('plant.dayTitle')}"></td>
         <td class="num">${fmt(it.harvests)}<small class="plant-when">${rangeFor(it)}</small></td>
@@ -1324,7 +1324,7 @@
     }).join('');
     const list = alloc.map((o) => `
       <li data-crop="${o.it.id}">
-        <img src="${o.it.sprite}" alt="">
+        <img loading="lazy" decoding="async" src="${o.it.sprite}" alt="">
         <span class="alloc-name">${o.it.name}</span>
         <span class="alloc-tiles">${T('lp.tiles', { n: fmt(o.tiles, o.tiles % 1 ? 1 : 0) })}</span>
         <b>${objective === 'gold' ? fmtG(o.tiles * o.it.profit) : fmtXp(o.tiles * o.it.xp)}</b>
@@ -1478,7 +1478,7 @@
       const goldDay = r.cycle ? fmt(r.cycle.goldPerDay, 2) : '—';
       const xpDay = r.cycle ? fmt(r.cycle.xpPerDay, 2) : '—';
       return `<tr data-crop="${c.id}" class="${muted ? 'is-muted' : ''} ${state.selected === c.id ? 'is-selected' : ''}">
-        <td class="crop-cell"><img src="${c.sprite}" alt=""><span><b>${cropName(c)}</b><small>${c.en}</small></span></td>
+        <td class="crop-cell"><img loading="lazy" decoding="async" src="${c.sprite}" alt=""><span><b>${cropName(c)}</b><small>${c.en}</small></span></td>
         <td class="num">${seed}</td>
         <td class="num">${grow}</td>
         <td class="num">${fmtG(c.sell)}</td>

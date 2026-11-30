@@ -1627,3 +1627,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .section-picker-list li[aria-selected="true"] .section-picker-num { color: var(--sage-ink); }
   .section { scroll-margin-top: 64px; }
 }
+
+/* ---------- guia SEO visible ---------- */
+.guide {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  max-width: 82ch;
+}
+.guide h3 { font-family: var(--display); font-size: 21px; margin: 0 0 6px; }
+.guide p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.55; color: #5F574C; }
+.guide a { color: var(--blush-ink); font-weight: 700; }
+
