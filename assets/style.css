@@ -585,7 +585,10 @@ h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.015em; }
   display: grid;
   place-items: center;
   font-family: var(--hand);
-  font-size: 19px;
+  font-size: 18px;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
   color: var(--blush-ink);
   transform: rotate(9deg);
   opacity: .9;
