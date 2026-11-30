@@ -9,56 +9,72 @@
   <meta name="theme-color" content="#FBF6EC">
   <link rel="canonical" href="https://winkyrat.github.io/stardew-crops/privacidad.html">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261127q">
+  <link rel="stylesheet" href="assets/style.css?v=20261127r">
 </head>
 <body>
 <div class="paper legal">
-  <p class="legal-back"><a href="./">← Back to the calculator</a></p>
+  <p class="legal-back"><a href="./" data-i18n="priv.back">← Back to the calculator</a></p>
 
-  <h1>Privacy</h1>
-  <p class="legal-dek">Short version: no accounts, no ads, nothing for sale. Analytics is optional.</p>
+  <h1 data-i18n="priv.h1">Privacy</h1>
+  <p class="legal-dek" data-i18n="priv.dek">Short version: no accounts, no ads, nothing for sale. Analytics is optional.</p>
 
-  <h2>What this page measures</h2>
-  <p>This is a static page: the maths runs in your browser. Season, day, level, crops and your planting are not sent to any server; they live in the URL and, at most, in your own browser.</p>
+  <h2 data-i18n="priv.what.title">What this page measures</h2>
+  <p data-i18n="priv.what.p">This is a static page: the maths runs in your browser. Season, day, level, crops and your planting are not sent to any server; they live in the URL and, at most, in your own browser.</p>
 
-  <h2>Google Analytics (optional)</h2>
-  <p>If you accept the analytics banner, Google Analytics 4 loads with anonymized IP. It counts visits and shows which sections get used: page view, opened tab, chosen language, crop consulted, and changes to processing or fertilizer. No advertising, no ad profiles, no data selling.</p>
-  <p>If you reject it, the page works the same and no Google Analytics script loads.</p>
+  <h2 data-i18n="priv.ga.title">Google Analytics (optional)</h2>
+  <p data-i18n="priv.ga.p1">If you accept the analytics banner, Google Analytics 4 loads with anonymized IP. It counts visits and shows which sections get used: page view, opened tab, chosen language, crop consulted, and changes to processing or fertilizer. No advertising, no ad profiles, no data selling.</p>
+  <p data-i18n="priv.ga.p2">If you reject it, the page works the same and no Google Analytics script loads.</p>
 
-  <h3>Data and retention</h3>
+  <h3 data-i18n="priv.data.title">Data and retention</h3>
   <ul>
-    <li>Measured data: visit, section, language, crop and chosen settings. No name, no email, no precise location.</li>
-    <li>Data controller: the author of this page (winkyrat).</li>
-    <li>Provider: Google Ireland Limited / Google LLC, under the EU-US Data Privacy Framework.</li>
-    <li>Retention: 14 months in Google Analytics 4.</li>
-    <li>Legal basis: your consent (Art. 6.1.a GDPR).</li>
+    <li data-i18n="priv.data.li1">Measured data: visit, section, language, crop and chosen settings. No name, no email, no precise location.</li>
+    <li data-i18n="priv.data.li2">Data controller: the author of this page (winkyrat).</li>
+    <li data-i18n="priv.data.li3">Provider: Google Ireland Limited / Google LLC, under the EU-US Data Privacy Framework.</li>
+    <li data-i18n="priv.data.li4">Retention: 14 months in Google Analytics 4.</li>
+    <li data-i18n="priv.data.li5">Legal basis: your consent (Art. 6.1.a GDPR).</li>
   </ul>
 
-  <h3>Change your mind</h3>
-  <p>You can erase your choice and decide again. You can also block Google Analytics in your browser settings or with an extension.</p>
-  <p><button type="button" class="consent-btn" id="resetConsent">Decide again</button></p>
+  <h3 data-i18n="priv.change.title">Change your mind</h3>
+  <p data-i18n="priv.change.p">You can erase your choice and decide again. You can also block Google Analytics in your browser settings or with an extension.</p>
+  <p><button type="button" class="consent-btn" id="resetConsent" data-i18n="priv.change.btn">Decide again</button></p>
 
-  <h2>Hosting</h2>
-  <p>The page is served by GitHub Pages. GitHub logs the IP address of requests for security and to operate the service, under its own privacy policy.</p>
+  <h2 data-i18n="priv.host.title">Hosting</h2>
+  <p data-i18n="priv.host.p">The page is served by GitHub Pages. GitHub logs the IP address of requests for security and to operate the service, under its own privacy policy.</p>
 
-  <h2>Resumen en español</h2>
-  <p>Esta es una página estática de fans. Los cálculos corren en tu navegador y no se envían a ningún servidor. Google Analytics 4 solo se carga si aceptás el cartel de consentimiento, con IP anonimizada y sin funciones publicitarias. Si lo rechazás, la página funciona igual. Los datos se guardan 14 meses. Podés cambiar tu elección con el botón de arriba.</p>
-
-  <p class="legal-foot">Stardew Valley belongs to ConcernedApe. Fan page, non-commercial.</p>
+  <p class="legal-foot" data-i18n="priv.foot">Stardew Valley belongs to ConcernedApe. Fan page, non-commercial.</p>
 </div>
 
+<script src="assets/i18n.js?v=20261127r"></script>
 <script>
   (function () {
+    var q = new URLSearchParams(location.search);
+    var saved = null;
+    try { saved = localStorage.getItem('sdv-lang'); } catch (e) { /* no storage */ }
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    var auto = 'en';
+    for (var i = 0; i < list.length; i++) {
+      var base = String(list[i]).toLowerCase().split('-')[0];
+      if (I18N.LANGS.indexOf(base) >= 0) { auto = base; break; }
+    }
+    I18N.setLang(q.get('lang') || saved || auto);
+    I18N.apply(document);
+    document.title = I18N.t('priv.docTitle');
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', I18N.t('priv.docDesc'));
+    var back = document.querySelector('.legal-back a');
+    if (back) back.href = './?lang=' + I18N.lang;
     var btn = document.getElementById('resetConsent');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      try { localStorage.removeItem('sdv-consent'); } catch (e) { /* no storage */ }
-      location.href = './';
-    });
+    if (btn) {
+      btn.addEventListener('click', function () {
+        try { localStorage.removeItem('sdv-consent'); } catch (e) { /* no storage */ }
+        location.href = './?lang=' + I18N.lang;
+      });
+    }
   })();
 </script>
 </body>
