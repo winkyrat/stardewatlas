@@ -1470,3 +1470,77 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .plant-mode .process-tab { font-size: 11px; padding: 3px 7px; }
 }
 
+
+/* ---------- selector de idioma: bandera y menu de papel ---------- */
+.lang-picker { position: relative; gap: 7px; }
+.lang-picker-label {
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lang-menu { position: relative; display: inline-flex; }
+.lang-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 rgba(51, 48, 43, .12);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.lang-button:hover { transform: translate(-1px, -1px); background: #FDF0EA; }
+.lang-button[aria-expanded="true"] { background: #FDE9E4; }
+.lang-button .lang-caret {
+  position: static;
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  transform: rotate(45deg) translateY(-1px);
+}
+.lang-flag {
+  display: block;
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(51, 48, 43, .35);
+}
+.lang-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 80;
+  min-width: 180px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+.lang-list[hidden] { display: none; }
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.lang-option:hover, .lang-option:focus-visible { background: #F6EFE2; outline: none; }
+.lang-option[aria-selected="true"] { background: #DCE8D2; color: var(--sage-ink); }
+.lang-option[aria-selected="true"]::after { content: '✓'; margin-left: auto; font-size: 12px; }
+
+@media (max-width: 520px) {
+  .lang-picker-label { font-size: 9px; }
+  .lang-list { min-width: 168px; }
+}

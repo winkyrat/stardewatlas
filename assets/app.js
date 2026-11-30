@@ -1666,8 +1666,8 @@
     if (land && document.activeElement !== land) land.value = state.land;
     const budget = $('#budget');
     if (budget && document.activeElement !== budget) budget.value = state.budget;
-    const xpInput = $('#currentXp');
-    if (xpInput && document.activeElement !== xpInput) xpInput.value = state.currentXp;
+    const xpLevel = $('#currentLevel');
+    if (xpLevel) xpLevel.value = String(state.farmLevel);
     const seasonNow = $('#seasonNow');
     if (seasonNow) seasonNow.textContent = seasonLabel(state.season);
   }
@@ -1754,6 +1754,17 @@
     });
   }
 
+  function setFarmLevel(level, opts = {}) {
+    const lv = Math.max(0, Math.min(10, Number(level) || 0));
+    state.farmLevel = lv;
+    state.currentXp = lv > 0 ? Calc.FARMING_XP[lv - 1] : 0;
+    const top = $('#farmLevel');
+    if (top) top.value = String(lv);
+    const xp = $('#currentLevel');
+    if (xp) xp.value = String(lv);
+    if (opts.render !== false) renderAll();
+  }
+
   function updateTargetOptions() {
     const sel = $('#targetLevel');
     if (!sel) return;
@@ -1791,10 +1802,105 @@
     I18N.apply(document);
     applyDocMeta();
     updateTargetOptions();
+    syncLangPicker();
     const plantSel = $('#plantCrop');
     if (plantSel) plantSel.dataset.key = '';
     renderAll();
     setTab(state.tab, { hash: false });
+  }
+
+  function syncLangPicker() {
+    const btn = $('#langButton');
+    const list = $('#langList');
+    if (!btn) return;
+    const flag = $('#langCurrentFlag');
+    if (flag) flag.src = `assets/flags/${I18N.lang}.png`;
+    btn.setAttribute('aria-label', `${T('label.lang')}: ${I18N.langName(I18N.lang)}`);
+    if (list) {
+      list.querySelectorAll('.lang-option').forEach((li) => {
+        li.setAttribute('aria-selected', li.dataset.lang === I18N.lang ? 'true' : 'false');
+      });
+    }
+  }
+
+  function closeLangMenu(focus) {
+    const btn = $('#langButton');
+    const list = $('#langList');
+    if (!btn || !list || list.hidden) return;
+    list.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (focus) btn.focus({ preventScroll: true });
+  }
+
+  function openLangMenu(direction) {
+    const btn = $('#langButton');
+    const list = $('#langList');
+    if (!btn || !list) return;
+    list.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const options = [...list.querySelectorAll('.lang-option')];
+    if (!options.length) return;
+    if (direction === 0) {
+      const current = options.find((o) => o.dataset.lang === I18N.lang) || options[0];
+      current.focus({ preventScroll: true });
+    } else if (direction > 0) {
+      const i = options.findIndex((o) => o.dataset.lang === I18N.lang);
+      (options[i + 1] || options[0]).focus({ preventScroll: true });
+    } else {
+      options[options.length - 1].focus({ preventScroll: true });
+    }
+  }
+
+  function initLangMenu() {
+    const btn = $('#langButton');
+    const list = $('#langList');
+    if (!btn || !list) return;
+    btn.addEventListener('click', () => {
+      if (list.hidden) openLangMenu(0);
+      else closeLangMenu();
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        openLangMenu(e.key === 'ArrowDown' ? 1 : -1);
+      }
+    });
+    list.addEventListener('click', (e) => {
+      const option = e.target.closest('.lang-option');
+      if (!option) return;
+      changeLang(option.dataset.lang);
+      closeLangMenu(true);
+    });
+    list.addEventListener('keydown', (e) => {
+      const options = [...list.querySelectorAll('.lang-option')];
+      const index = options.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        options[(index + step + options.length) % options.length].focus({ preventScroll: true });
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        options[e.key === 'Home' ? 0 : options.length - 1].focus({ preventScroll: true });
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const option = options[index];
+        if (!option) return;
+        changeLang(option.dataset.lang);
+        closeLangMenu(true);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLangMenu(true);
+      } else if (e.key === 'Tab') {
+        closeLangMenu();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lang-menu')) closeLangMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLangMenu();
+    });
+    syncLangPicker();
   }
 
   function init() {
@@ -1802,12 +1908,7 @@
     I18N.apply(document);
     applyDocMeta();
     updateTargetOptions();
-    const langSelect = $('#langSelect');
-    if (langSelect) {
-      langSelect.value = I18N.lang;
-      langSelect.addEventListener('change', () => changeLang(langSelect.value));
-    }
-    document.querySelectorAll('#sectionNav [data-tab]').forEach((b) => {
+    initLangMenu();    document.querySelectorAll('#sectionNav [data-tab]').forEach((b) => {
       b.addEventListener('click', () => setTab(b.dataset.tab, { scroll: true }));
     });
     window.addEventListener('hashchange', () => {
@@ -1843,11 +1944,7 @@
         renderAll();
       });
     });
-    $('#farmLevel').addEventListener('input', (e) => {
-      state.farmLevel = Math.max(0, Math.min(10, Number(e.target.value) || 0));
-      state.currentXp = state.farmLevel > 0 ? Calc.FARMING_XP[state.farmLevel - 1] : 0;
-      renderAll();
-    });
+    $('#farmLevel').addEventListener('input', (e) => setFarmLevel(e.target.value));
     $('#targetLevel').addEventListener('input', (e) => {
       state.targetLevel = Math.max(1, Math.min(10, Number(e.target.value) || 10));
       renderXP(buildRows());
@@ -1920,20 +2017,8 @@
       renderXP(buildRows());
     });
     $('#budget').addEventListener('input', (e) => { state.budget = Math.max(0, Math.min(200000, Number(e.target.value) || 0)); renderLP(buildRows().filter((r) => r.eligible && r.plan.harvests > 0), false); });
-    $('#currentXp').addEventListener('input', (e) => {
-      state.currentXp = Math.max(0, Math.min(15000, Number(e.target.value) || 0));
-      state.farmLevel = Calc.farmingLevel(state.currentXp);
-      renderAll();
-    });
-    document.querySelectorAll('[data-xp]').forEach((b) => {
-      b.addEventListener('click', () => {
-        state.currentXp = Number(b.dataset.xp) || 0;
-        state.farmLevel = Calc.farmingLevel(state.currentXp);
-        const input = $('#currentXp');
-        if (input) input.value = state.currentXp;
-        renderAll();
-      });
-    });
+    const currentLevel = $('#currentLevel');
+    if (currentLevel) currentLevel.addEventListener('change', (e) => setFarmLevel(e.target.value));
     document.querySelectorAll('[data-preset]').forEach((b) => {
       b.addEventListener('click', () => {
         const [l, g] = b.dataset.preset.split(',').map(Number);

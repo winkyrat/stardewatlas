@@ -128,7 +128,7 @@ const I18N = (() => {
     'plant.remove': ['Quitar {crop}', 'Remove {crop}', 'Rimuovi {crop}', 'Retirer {crop}', '{crop} entfernen'],
 
     /* ---------- nivel ---------- */
-    'xp.currentXp': ['XP actual de Farming', 'Current Farming XP', 'XP attuali di Farming', 'XP actuels de Farming', 'Aktuelle Farming-XP'],
+    'xp.currentXp': ['Nivel actual de Farming', 'Current Farming level', 'Livello Farming attuale', 'Niveau Farming actuel', 'Aktuelle Farming-Stufe'],
     'xp.target': ['Nivel objetivo', 'Target level', 'Livello obiettivo', 'Niveau cible', 'Zielstufe'],
     'xp.captionFallback': ['La curva usa el cultivo elegido arriba y tus parcelas. El barril y la encurtidora no cambian la XP; solo el oro.', 'The curve uses the crop chosen above and your plots. Keg and preserves jar do not change XP; only gold.', 'La curva usa la coltura scelta sopra e i tuoi appezzamenti. Barile e vaso conserve non cambiano gli XP; solo l’oro.', 'La courbe utilise la culture choisie ci-dessus et vos parcelles. Le fût et la conserveuse ne changent pas l’XP ; seul l’or.', 'Die Kurve nutzt die oben gewählte Kultur und deine Felder. Fass und Einmachglas ändern die XP nicht; nur das Gold.'],
     'xp.captionPlanting': ['Cada escalón es un día de cosecha de Mi plantación, con el día de siembra de cada cultivo. El barril y la encurtidora no cambian la XP; solo el oro.', 'Each step is a harvest day from My planting, using each crop’s planting day. Keg and preserves jar do not change XP; only gold.', 'Ogni gradino è un giorno di raccolto della mia piantagione, con il giorno di semina di ogni coltura. Barile e vaso conserve non cambiano gli XP; solo l’oro.', 'Chaque marche est un jour de récolte de Ma plantation, avec le jour de plantation de chaque culture. Le fût et la conserveuse ne changent pas l’XP ; seul l’or.', 'Jede Stufe ist ein Erntetag aus Meine Pflanzung, mit dem Pflanztag jeder Kultur. Fass und Einmachglas ändern die XP nicht; nur das Gold.'],
@@ -831,10 +831,14 @@ const I18N = (() => {
     });
   }
 
+  function langName(code) {
+    return LANG_NAMES[code] || code;
+  }
+
   return {
     LANGS, LANG_NAMES, LOCALES, FLAGS,
     get lang() { return lang; },
-    t, cropName, cropEn, seasonName, kindName, processName, processShort,
+    t, langName, cropName, cropEn, seasonName, kindName, processName, processShort,
     fertName, fertShort, productName, seedSource, formula, numberFormat, setLang, apply,
   };
 })();
