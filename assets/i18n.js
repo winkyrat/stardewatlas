@@ -394,7 +394,7 @@ const I18N = (() => {
     'podium.harvests': ['cosechas', 'harvests', 'raccolti', 'récoltes', 'Ernten'],
     'podium.plantings': ['siembras', 'plantings', 'semine', 'plantations', 'Pflanzungen'],
     'podium.noSurprise': ['Sin sorpresas: es la mejor cuenta de hoy.', 'No surprises: it is today’s best maths.', 'Nessuna sorpresa: è il miglior conto di oggi.', 'Sans surprise : c’est le meilleur calcul du jour.', 'Keine Überraschung: die beste Rechnung von heute.'],
-    'podium.stampToday': ['oro', 'gold', 'oro', 'or', 'Gold'],
+    'podium.stampToday': ['Oro', 'Gold', 'Oro', 'Or', 'Gold'],
     'note.firstHarvest': ['Primera cosecha: {date}.', 'First harvest: {date}.', 'Primo raccolto: {date}.', 'Première récolte : {date}.', 'Erste Ernte: {date}.'],
     'note.continues': ['Sigue hasta {season} 28.', 'Continues until {season} 28.', 'Continua fino al 28 di {season}.', 'Continue jusqu’au 28 {season}.', 'Läuft bis {season} 28.'],
     'note.replantOne': ['Resiembra {n} vez en la temporada.', 'Replanted {n} time this season.', 'Riseminato {n} volta nella stagione.', 'Replanté {n} fois dans la saison.', '{n} Mal in der Saison nachgesät.'],
