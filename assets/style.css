@@ -1461,3 +1461,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .badges { max-width: 150px; }
   footer { display: block; }
 }
+
+/* Arreglos chicos: regla del dia y botones de destino en movil. */
+@media (max-width: 520px) {
+  .day-control { width: 100%; }
+  .ruler { width: 100%; margin-top: 0; }
+  .tick { min-width: 0; overflow: hidden; }
+  .plant-mode .process-tab { font-size: 11px; padding: 3px 7px; }
+}
+
