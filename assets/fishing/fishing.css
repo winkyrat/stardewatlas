@@ -49,13 +49,27 @@
 .fish-time input { width: 160px; }
 .fish-perk { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
 .fish-perk select {
+  -webkit-appearance: none;
+  appearance: none;
   border: 1.5px solid var(--ink);
-  background: var(--paper-2);
+  border-radius: 4px;
+  background-color: var(--paper-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%2333302B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 8px 6px;
   color: var(--ink);
   font-family: var(--body);
-  font-size: 12px;
-  padding: 4px 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 4px 26px 4px 7px;
+  box-shadow: 2px 2px 0 rgba(51, 48, 43, .1);
+  cursor: pointer;
+  transition: background-color .12s ease;
 }
+.fish-perk select:hover { background-color: #F6EFE2; }
+.fish-perk select:focus-visible { outline: 2px solid var(--blush); outline-offset: 2px; }
 .fish-legendary, .fish-witch { font-size: 12px; font-weight: 700; }
 
 .fish-layout {
@@ -84,22 +98,21 @@
 .map-light { z-index: 1; background: rgba(18, 26, 16, .30); transition: background .55s ease; }
 .map-rain { z-index: 2; background: rgba(22, 62, 100, .28); opacity: 0; transition: opacity .45s ease; }
 .map-frame.is-rain .map-rain { opacity: 1; }
-.rain { z-index: 3; overflow: hidden; opacity: 0; transition: opacity .35s ease; }
-.map-frame.is-rain .rain { opacity: 1; }
-.rain i {
-  position: absolute;
-  top: -14%;
-  left: var(--x, 50%);
-  width: 2px;
-  border-radius: 1px;
-  background: #D6ECF9;
-  animation: rainFall linear infinite;
+.rain {
+  z-index: 3;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .35s ease;
+  background-image: url('rain-tile.png?v=20261202e');
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  animation: rainSheet 1.35s linear infinite;
   animation-play-state: paused;
 }
-.map-frame.is-rain .rain i { animation-play-state: running; }
-@keyframes rainFall {
-  from { top: -14%; transform: translateX(0) rotate(var(--rot, 18deg)); }
-  to { top: 114%; transform: translateX(var(--dx, -80px)) rotate(var(--rot, 18deg)); }
+.map-frame.is-rain .rain { opacity: 1; animation-play-state: running; }
+@keyframes rainSheet {
+  from { background-position: 0 0; }
+  to { background-position: 128px 512px; }
 }
 .pins { position: absolute; inset: 0; z-index: 4; }
 
@@ -152,7 +165,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pin.is-best .pin-dot { animation: none; }
-  .rain i { animation: none; display: none; }
+  .rain { animation: none; }
   .map-light, .map-rain, .rain { transition: none; }
 }
 
