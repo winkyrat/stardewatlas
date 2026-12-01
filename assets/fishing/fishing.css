@@ -89,6 +89,7 @@
 .rain i {
   position: absolute;
   top: -14%;
+  left: var(--x, 50%);
   width: 2px;
   border-radius: 1px;
   background: #D6ECF9;
@@ -97,8 +98,8 @@
 }
 .map-frame.is-rain .rain i { animation-play-state: running; }
 @keyframes rainFall {
-  from { top: -14%; }
-  to { top: 114%; }
+  from { top: -14%; transform: translateX(0) rotate(var(--rot, 18deg)); }
+  to { top: 114%; transform: translateX(var(--dx, -80px)) rotate(var(--rot, 18deg)); }
 }
 .pins { position: absolute; inset: 0; z-index: 4; }
 
