@@ -11,6 +11,11 @@
   border-bottom: 1.5px solid var(--ink);
 }
 
+.fishing-paper .season-tab:hover { transform: none; }
+.fishing-paper .season-tab:nth-child(2):hover { transform: rotate(-1.4deg); }
+.fishing-paper .season-tab:nth-child(3):hover { transform: rotate(1deg); }
+.fishing-paper .season-tab:nth-child(4):hover { transform: rotate(-.6deg); }
+
 .fish-weather { display: flex; gap: 4px; }
 .weather-tab {
   border: 1.5px solid var(--ink);
@@ -73,7 +78,7 @@
   display: block;
   width: 100%;
   height: auto;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .map-light, .map-rain, .rain { position: absolute; inset: 0; pointer-events: none; }
 .map-light { z-index: 1; background: rgba(18, 26, 16, .30); transition: background .55s ease; }
