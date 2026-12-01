@@ -1949,8 +1949,16 @@ button,
   .title-doodle, .dek { display: none; }
   .title-row { margin: 10px 0 14px; }
   .masthead { padding-bottom: 14px; }
-  .season-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .season-tab { width: auto; }
+  .season-tabs { display: flex; flex-wrap: nowrap; gap: 5px; width: 100%; }
+  .season-tab {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: 10px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
   .controls { gap: 10px; }
   .day-control { width: 100%; }
   .day-control .ruler { display: none; }
@@ -1960,4 +1968,7 @@ button,
   .footer-nav a:not([href*="privacidad"]) { display: none; }
   .process-bar { margin-top: 6px; }
   footer { margin-top: 16px; }
+}
+@media (max-width: 360px) {
+  .season-tab { font-size: 9px; padding: 5px 2px; }
 }
