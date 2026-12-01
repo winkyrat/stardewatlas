@@ -177,3 +177,7 @@
 .fish-access-grid .switch { font-size: 11.5px; }
 .fish-access-grid small { color: var(--muted); font-size: 10px; }
 
+.fish-quality-bar { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1.5px solid var(--ink); }
+.fish-quality-out { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--blush-ink); border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; }
+.fish-quality-hint { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+

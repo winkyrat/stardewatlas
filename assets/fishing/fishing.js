@@ -29,8 +29,40 @@
     profession: 'none',
     legendary: false,
     access: { secret: false, sewer: false, desert: false, witch: false },
+    level: 10,
+    distance: 5,
+    perfect: false,
+    bobber: false,
     zone: null,
   };
+
+  /* Probabilidades de calidad base por distancia y nivel (wiki, 1.6).
+     Índice = nivel / 2: 0-1, 2-3, 4-5, 6-7, 8-9, 10-11. */
+  const QUALITY = {
+    1: [[100, 0, 0], [100, 0, 0], [100, 0, 0], [100, 0, 0], [100, 0, 0], [100, 0, 0]],
+    2: [[73, 27, 0], [67, 33, 0], [56, 44, 0], [33, 67, 0], [0, 100, 0], [0, 100, 0]],
+    3: [[42, 57, 1], [27, 71, 1], [3, 95, 2], [0, 98, 2], [0, 95, 5], [0, 10, 90]],
+    5: [[20, 39, 41], [0, 49, 51], [0, 32, 68], [0, 0, 100], [0, 0, 100], [0, 0, 100]],
+  };
+
+  function qualityWeights() {
+    const i = Math.min(5, Math.floor(state.level / 2));
+    let w;
+    if (state.distance === 4) {
+      w = QUALITY[3][i].map((v, k) => (v + QUALITY[5][i][k]) / 2);
+    } else {
+      w = QUALITY[state.distance][i].slice();
+    }
+    let q = [w[0] / 100, w[1] / 100, w[2] / 100, 0];
+    if (state.bobber) q = [0, q[0], q[1], q[2] + q[3]];
+    if (state.perfect) q = [q[0], 0, q[1], q[2] + q[3]];
+    return q;
+  }
+
+  function avgQuality() {
+    const q = qualityWeights();
+    return q[0] + q[1] * 1.25 + q[2] * 1.5 + q[3] * 2;
+  }
 
   const zoneName = (z) => t(`fish.zone.${z.id}`);
   const fishName = (f) => (f.names && f.names[I18N.lang]) || f.name;
@@ -99,7 +131,7 @@
   }
 
   const multiplier = () => (state.profession === 'angler' ? 1.5 : state.profession === 'fisher' ? 1.25 : 1);
-  const priceOf = (f) => Math.round(f.price * multiplier());
+  const priceOf = (f) => Math.round(f.price * avgQuality() * multiplier());
   const timeLabel = (f) => String(f.time || '');
 
   function weatherTag(f) {
@@ -134,6 +166,15 @@
 
   function render() {
     updateTimeLabel();
+    const qf = new Intl.NumberFormat((I18N.LOCALES && I18N.LOCALES[I18N.lang]) || 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const qw = qualityWeights();
+    $('#qualityOut').textContent = '×' + qf.format(avgQuality());
+    $('#qualityOut').title = [
+      t('quality.normal') + ' ' + Math.round(qw[0] * 100) + '%',
+      t('quality.silver') + ' ' + Math.round(qw[1] * 100) + '%',
+      t('quality.gold') + ' ' + Math.round(qw[2] * 100) + '%',
+      t('quality.iridium') + ' ' + Math.round(qw[3] * 100) + '%',
+    ].join(' · ');
     $('#mapImage').src = MAPS[state.season];
 
     const base = new Set(['beach', 'river', 'lake', 'forest']);
@@ -188,7 +229,7 @@
         <div class="fish-row">
           <img src="../assets/fishing/fish/${f.id}.png" alt="${fishName(f)}" loading="lazy" decoding="async">
           <span class="fish-name"><b>${fishName(f)}</b><small>${f.difficulty == null ? '' : t('fish.difficulty') + ' ' + diffOf(f) + ' · '}${timeLabel(f)}${weatherTag(f)}</small></span>
-          <span class="fish-price"><b>${money(priceOf(f))}</b><small>${t('fish.perCatch')}</small></span>
+          <span class="fish-price"><b>${money(priceOf(f))}</b><small>${t('fish.avgValue')}</small></span>
         </div>`).join('')}</div>` : `<p class="fish-empty">${t('fish.emptyZone')}</p>`}
     `;
   }
@@ -338,6 +379,23 @@
   });
   $('#profession').addEventListener('change', (e) => {
     state.profession = e.target.value;
+    render();
+  });
+
+  $('#fishLevel').addEventListener('change', (e) => {
+    state.level = Number(e.target.value);
+    render();
+  });
+  $('#distance').addEventListener('change', (e) => {
+    state.distance = Number(e.target.value);
+    render();
+  });
+  $('#perfect').addEventListener('change', (e) => {
+    state.perfect = e.target.checked;
+    render();
+  });
+  $('#bobber').addEventListener('change', (e) => {
+    state.bobber = e.target.checked;
     render();
   });
   $('#legendary').addEventListener('change', (e) => {
