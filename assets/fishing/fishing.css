@@ -74,9 +74,28 @@
   width: 100%;
   height: auto;
   image-rendering: pixelated;
-  filter: brightness(.62) saturate(.86) contrast(1.04);
 }
-.pins { position: absolute; inset: 0; }
+.map-light, .map-rain, .rain { position: absolute; inset: 0; pointer-events: none; }
+.map-light { z-index: 1; background: rgba(18, 26, 16, .30); transition: background .55s ease; }
+.map-rain { z-index: 2; background: rgba(22, 62, 100, .28); opacity: 0; transition: opacity .45s ease; }
+.map-frame.is-rain .map-rain { opacity: 1; }
+.rain { z-index: 3; overflow: hidden; opacity: 0; transition: opacity .35s ease; }
+.map-frame.is-rain .rain { opacity: 1; }
+.rain i {
+  position: absolute;
+  top: -14%;
+  width: 2px;
+  border-radius: 1px;
+  background: #D6ECF9;
+  animation: rainFall linear infinite;
+  animation-play-state: paused;
+}
+.map-frame.is-rain .rain i { animation-play-state: running; }
+@keyframes rainFall {
+  from { top: -14%; }
+  to { top: 114%; }
+}
+.pins { position: absolute; inset: 0; z-index: 4; }
 
 .pin {
   position: absolute;
@@ -125,7 +144,11 @@
   0%, 100% { box-shadow: 0 0 0 3px rgba(255, 212, 94, .95), 0 0 12px 4px rgba(255, 212, 94, .55); }
   50% { box-shadow: 0 0 0 4px rgba(255, 232, 160, 1), 0 0 28px 12px rgba(255, 212, 94, .9); }
 }
-@media (prefers-reduced-motion: reduce) { .pin.is-best .pin-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pin.is-best .pin-dot { animation: none; }
+  .rain i { animation: none; display: none; }
+  .map-light, .map-rain, .rain { transition: none; }
+}
 
 .map-note { margin: 7px 0 0; font-size: 11px; color: var(--muted); }
 

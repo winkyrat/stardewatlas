@@ -34,11 +34,23 @@
   };
 
   const MAPS = {
-    spring: '../assets/fishing/world-spring.png?v=20261201p',
-    summer: '../assets/fishing/world-summer.png?v=20261201p',
-    fall: '../assets/fishing/world-fall.png?v=20261201p',
-    winter: '../assets/fishing/world-winter.png?v=20261201p',
+    spring: '../assets/fishing/world-spring.png?v=20261201s',
+    summer: '../assets/fishing/world-summer.png?v=20261201s',
+    fall: '../assets/fishing/world-fall.png?v=20261201s',
+    winter: '../assets/fishing/world-winter.png?v=20261201s',
   };
+
+  const warmedMaps = new Set();
+  function warmMap(season) {
+    if (!MAPS[season] || season === state.season || warmedMaps.has(season)) return;
+    warmedMaps.add(season);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = MAPS[season];
+  }
+  function warmAllMaps() {
+    Object.keys(MAPS).forEach((season) => { if (season !== state.season) warmMap(season); });
+  }
 
   const state = {
     season: 'spring',
@@ -240,6 +252,37 @@
     $('#timeOut').textContent = `${String(h).padStart(2, '0')}:00`;
   }
 
+  function updateMapMood() {
+    const h = ((state.minutes / 60) % 24 + 24) % 24;
+    let bg;
+    if (h < 5) bg = 'rgba(8, 18, 48, .58)';
+    else if (h < 7) bg = 'rgba(75, 50, 40, .34)';
+    else if (h < 9) bg = 'rgba(60, 45, 32, .23)';
+    else if (h < 17) bg = 'rgba(18, 26, 16, .22)';
+    else if (h < 19) bg = 'rgba(80, 50, 35, .32)';
+    else if (h < 21) bg = 'rgba(25, 35, 70, .40)';
+    else bg = 'rgba(8, 18, 48, .58)';
+    const light = $('#mapLight');
+    if (light) light.style.background = bg;
+    const frame = $('.map-frame');
+    if (frame) frame.classList.toggle('is-rain', state.weather === 'rain');
+  }
+
+  function initRain() {
+    const box = $('#rain');
+    if (!box || box.childElementCount) return;
+    for (let i = 0; i < 44; i++) {
+      const d = document.createElement('i');
+      d.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      d.style.height = `${(8 + Math.random() * 14).toFixed(1)}px`;
+      d.style.animationDuration = `${(0.6 + Math.random() * 0.8).toFixed(2)}s`;
+      d.style.animationDelay = `${(-Math.random() * 1.4).toFixed(2)}s`;
+      d.style.opacity = `${(0.25 + Math.random() * 0.45).toFixed(2)}`;
+      d.style.transform = `rotate(${(6 + Math.random() * 8).toFixed(1)}deg)`;
+      box.appendChild(d);
+    }
+  }
+
   let routeCache = { key: '', slots: [] };
 
   function renderPins(zones, stats, bestId) {
@@ -325,6 +368,7 @@
 
   function render() {
     updateTimeLabel();
+    updateMapMood();
     const qf = new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const qw = qualityWeights();
     $('#qualityOut').textContent = '×' + qf.format(avgQuality());
@@ -524,6 +568,9 @@
   initLangMenu();
 
   document.querySelectorAll('[data-season]').forEach((b) => {
+    const warm = () => warmMap(b.dataset.season);
+    b.addEventListener('mouseenter', warm, { once: true });
+    b.addEventListener('focus', warm, { once: true });
     b.addEventListener('click', () => {
       state.season = b.dataset.season;
       document.querySelectorAll('[data-season]').forEach((x) => x.classList.toggle('is-active', x === b));
@@ -583,5 +630,8 @@
     });
   });
 
+  initRain();
   render();
+  if ('requestIdleCallback' in window) requestIdleCallback(warmAllMaps, { timeout: 1200 });
+  else setTimeout(warmAllMaps, 400);
 })();
