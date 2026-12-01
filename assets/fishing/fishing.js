@@ -1,8 +1,15 @@
 (() => {
   const $ = (sel) => document.querySelector(sel);
   const t = (key, vars) => I18N.t(key, vars);
-  const money = (n) => `${new Intl.NumberFormat((I18N.LOCALES && I18N.LOCALES[I18N.lang]) || 'en-US', { maximumFractionDigits: 0 }).format(n)}g`;
+  const locale = () => (I18N.LOCALES && I18N.LOCALES[I18N.lang]) || 'en-US';
+  const money = (n) => `${new Intl.NumberFormat(locale(), { maximumFractionDigits: 0 }).format(n)}g`;
+  const pct = (x) => {
+    const v = x * 100;
+    const digits = v > 0 && v < 10 ? 1 : 0;
+    return `${new Intl.NumberFormat(locale(), { maximumFractionDigits: digits }).format(v)}%`;
+  };
   const FISH = window.FISH_DATA || [];
+  const SPAWN = window.FISH_SPAWN || {};
 
   const ZONES = [
     { id: 'beach', x: 69, y: 83 },
@@ -45,22 +52,22 @@
     5: [[20, 39, 41], [0, 49, 51], [0, 32, 68], [0, 0, 100], [0, 0, 100], [0, 0, 100]],
   };
 
-  function qualityWeights() {
-    const i = Math.min(5, Math.floor(state.level / 2));
+  function qualityWeights(s = state) {
+    const i = Math.min(5, Math.floor(s.level / 2));
     let w;
-    if (state.distance === 4) {
+    if (s.distance === 4) {
       w = QUALITY[3][i].map((v, k) => (v + QUALITY[5][i][k]) / 2);
     } else {
-      w = QUALITY[state.distance][i].slice();
+      w = QUALITY[s.distance][i].slice();
     }
     let q = [w[0] / 100, w[1] / 100, w[2] / 100, 0];
-    if (state.bobber) q = [0, q[0], q[1], q[2] + q[3]];
-    if (state.perfect) q = [q[0], 0, q[1], q[2] + q[3]];
+    if (s.bobber) q = [0, q[0], q[1], q[2] + q[3]];
+    if (s.perfect) q = [q[0], 0, q[1], q[2] + q[3]];
     return q;
   }
 
-  function avgQuality() {
-    const q = qualityWeights();
+  function avgQuality(s = state) {
+    const q = qualityWeights(s);
     return q[0] + q[1] * 1.25 + q[2] * 1.5 + q[3] * 2;
   }
 
@@ -68,18 +75,25 @@
   const fishName = (f) => (f.names && f.names[I18N.lang]) || f.name;
   const diffOf = (f) => (f.difficulty == null ? '—' : f.difficulty);
 
-  function zoneIds(location) {
-    const s = String(location || '').toLowerCase();
+  function zoneIds(f) {
+    const sp = SPAWN[f.id];
+    if (sp && sp.z) return sp.z;
+    // Respaldo por etiqueta de la ficha si falta el dato de aparición.
+    const s = String(f.location || '').toLowerCase();
     const out = [];
-    if (s.includes('ocean') || s.includes('saltwater') || s.includes('night market')) out.push('beach');
-    if (s === 'river') out.push('river');
-    if (s.includes('mountain lake')) out.push('lake');
-    if (s.includes('forest pond') || s.includes('forest (')) out.push('forest');
-    if (s.includes('secret woods')) out.push('secret');
-    if (s.includes('sewers') || s.includes('mutant bug')) out.push('sewer');
-    if (s.includes('desert')) out.push('desert');
-    if (s.includes("witch's swamp")) out.push('witch');
-    return out;
+    for (const raw of s.split(',')) {
+      const part = raw.trim();
+      if (part === 'ocean' || part.startsWith('ocean ') || part === 'saltwater locations') out.push('beach');
+      if (part === 'river') out.push('river');
+      if (part === 'mountain lake') out.push('lake');
+      if (part === 'forest pond' || part.startsWith('forest (')) out.push('forest');
+      if (part === 'secret woods') out.push('secret');
+      if (part === 'sewers' || part === 'mutant bug lair') out.push('sewer');
+      if (part === 'desert') out.push('desert');
+      if (part === "witch's swamp") out.push('witch');
+      if (part === 'freshwater locations') out.push('river', 'lake', 'forest', 'secret', 'desert');
+    }
+    return [...new Set(out)];
   }
 
   function toMinutes(text) {
@@ -110,29 +124,99 @@
     return f.ranges.some(([a, b]) => (b > a ? tm >= a && tm < b : tm >= a || tm < b));
   }
 
-  function weatherOk(f) {
+  function weatherOk(f, s = state) {
     if (f.weather === 'both') return true;
-    if (state.weather === 'sun') return f.weather === 'sunny';
+    if (s.weather === 'sun') return f.weather === 'sunny';
     return f.weather === 'rainy';
   }
 
   const legendary = (f) => String(f.category || '').includes('legendary');
+  const isOther = (f) => f.category === 'other';
 
-  function availableFor(zoneId) {
+  function availableFor(zoneId, s = state) {
     return FISH.filter((f) => {
       if (f.type !== 'rod') return false;
-      if (!f.seasons || !f.seasons.includes(state.season)) return false;
-      if (!weatherOk(f)) return false;
-      if (!isActive(f, state.minutes)) return false;
-      if (f.category === 'night-market' || f.category === 'other') return false;
-      if (legendary(f) && !state.legendary) return false;
-      return zoneIds(f.location).includes(zoneId);
-    }).sort((a, b) => b.price - a.price);
+      if (f.category === 'night-market') return false;
+      if (!f.seasons || !f.seasons.includes(s.season)) return false;
+      if (!weatherOk(f, s)) return false;
+      if (!isActive(f, s.minutes)) return false;
+      if (legendary(f) && !s.legendary) return false;
+      return zoneIds(f).includes(zoneId);
+    });
   }
 
-  const multiplier = () => (state.profession === 'angler' ? 1.5 : state.profession === 'fisher' ? 1.25 : 1);
-  const priceOf = (f) => Math.round(f.price * avgQuality() * multiplier());
+  const multiplier = (s = state) => (s.profession === 'angler' ? 1.5 : s.profession === 'fisher' ? 1.25 : 1);
+  const priceOf = (f, s = state) => Math.round(f.price * (isOther(f) ? 1 : avgQuality(s) * multiplier(s)));
   const timeLabel = (f) => String(f.time || '');
+
+  /* Probabilidad de que un pez pase su chequeo, antes de competir por orden.
+     Nivel y distancia salen de Data/Fish; los legendarios usan su regla. */
+  function catchChance(f, s = state) {
+    const sp = SPAWN[f.id];
+    if (!sp) return 0;
+    if (sp.flat != null) return sp.flat;
+    if (sp.boss != null) {
+      if (s.level < (sp.minLevel || 0) || s.distance < (sp.minDepth || 0)) return 0;
+      return sp.boss;
+    }
+    let p = sp.base;
+    p -= Math.max(0, sp.depth - s.distance) * sp.mul * sp.base;
+    p += s.level / 50;
+    p = Math.max(0, Math.min(0.9, p));
+    if (sp.loc != null) p *= sp.loc;
+    return p;
+  }
+
+  /* El juego recorre los candidatos en orden aleatorio y se queda con el
+     primero que pasa. P_i = p_i * integral de prod(1 - p_j*u). */
+  function winProbs(ps) {
+    const N = 96;
+    const us = [];
+    for (let k = 0; k <= N; k++) us.push(k / N);
+    const F = us.map((u) => ps.reduce((a, p) => a * (1 - p * u), 1));
+    return ps.map((p) => {
+      if (p <= 0) return 0;
+      let sum = 0;
+      for (let k = 0; k <= N; k++) {
+        const w = k === 0 || k === N ? 1 : (k % 2 ? 4 : 2);
+        sum += (w / 3 / N) * (F[k] / (1 - p * us[k]));
+      }
+      return p * sum;
+    });
+  }
+
+  function zoneStats(zoneId, s = state) {
+    const list = availableFor(zoneId, s);
+    const regular = list.filter((f) => !legendary(f));
+    const unique = list.filter((f) => legendary(f));
+    const ps = regular.map((f) => catchChance(f, s));
+    const probs = winProbs(ps);
+    const Q = regular.reduce((a, f, i) => a * (1 - ps[i]), 1);
+    const caught = 1 - Q;
+    const rows = regular.map((f, i) => {
+      const price = priceOf(f, s);
+      return { f, p: ps[i], P: caught ? probs[i] / caught : 0, price, ev: probs[i] * price };
+    }).sort((a, b) => b.ev - a.ev || b.P - a.P);
+    const evCast = rows.reduce((a, r) => a + r.ev, 0);
+    const uniqueRows = unique.map((f) => ({
+      f,
+      p: catchChance(f, s),
+      price: priceOf(f, s),
+    })).sort((a, b) => b.price - a.price);
+    return {
+      zoneId,
+      rows,
+      unique: uniqueRows,
+      caught,
+      evCast,
+      evCatch: caught ? evCast / caught : 0,
+      top: rows.find((r) => !isOther(r.f)) || rows[0] || null,
+    };
+  }
+
+  function formatHour(m) {
+    return String(Math.floor(m / 60) % 24).padStart(2, '0');
+  }
 
   function weatherTag(f) {
     if (f.weather === 'sunny') return ` · ${t('fish.sun')}`;
@@ -145,12 +229,15 @@
     $('#timeOut').textContent = `${String(h).padStart(2, '0')}:00`;
   }
 
-  function renderPins(zones, data, bestId) {
+  let routeCache = { key: '', slots: [] };
+
+  function renderPins(zones, stats, bestId) {
     const pins = $('#pins');
     pins.innerHTML = zones.map((z) => {
-      const top = data[z.id][0];
+      const st = stats[z.id];
+      const top = st.top;
       const cls = ['pin', state.zone === z.id ? 'is-active' : '', z.id === bestId ? 'is-best' : ''].filter(Boolean).join(' ');
-      return `<button class="${cls}" data-zone="${z.id}" style="left:${z.x}%;top:${z.y}%" title="${zoneName(z)}${top ? ': ' + fishName(top) + ' · ' + money(priceOf(top)) : ''}">
+      return `<button class="${cls}" data-zone="${z.id}" style="left:${z.x}%;top:${z.y}%" title="${zoneName(z)}${top ? ': ' + fishName(top.f) + ' ? ' + money(top.price) + ' ? ' + money(st.evCast) + ' ' + t('fish.perCast') : ''}">
         <span class="pin-dot"></span>
         <span class="pin-label">${zoneName(z)}</span>
       </button>`;
@@ -164,9 +251,50 @@
     });
   }
 
+  function renderRoute(zones) {
+    const el = $('#route');
+    if (!el) return;
+    const key = [zones.map((z) => z.id).join(','), state.season, state.weather, state.level, state.distance, state.profession, state.perfect ? 1 : 0, state.bobber ? 1 : 0, state.legendary ? 1 : 0].join('|');
+    if (routeCache.key !== key) {
+      const slots = [];
+      for (let start = 360; start <= 1440; start += 120) {
+        const mid = start + 60;
+        const opts = { ...state, minutes: mid };
+        const cand = zones.map((z) => zoneStats(z.id, opts)).filter((st) => st.rows.length);
+        cand.sort((a, b) => b.evCast - a.evCast);
+        const best = cand[0];
+        if (best) slots.push({
+          start,
+          mid,
+          label: `${formatHour(start)}–${formatHour(start + 120)}`,
+          zone: zones.find((z) => z.id === best.zoneId),
+          ev: best.evCast,
+          top: best.top,
+        });
+      }
+      routeCache = { key, slots };
+    }
+    el.innerHTML = routeCache.slots.map((s) => `
+      <button type="button" class="route-card" data-route-time="${s.mid}" data-route-zone="${s.zone.id}">
+        <span class="route-time">${s.label}</span>
+        <b>${zoneName(s.zone)}</b>
+        <span class="route-ev">${money(s.ev)}<small>/${t('fish.perCast')}</small></span>
+        <small>${s.top ? fishName(s.top.f) + ' · ' + pct(s.top.P) : '—'}</small>
+      </button>`).join('');
+    el.querySelectorAll('[data-route-zone]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.minutes = Number(b.dataset.routeTime);
+        state.zone = b.dataset.routeZone;
+        $('#time').value = state.minutes;
+        if (window.sdvTrack) window.sdvTrack('fish_route', { zone: state.zone, season: state.season, weather: state.weather, time: state.minutes });
+        render();
+      });
+    });
+  }
+
   function render() {
     updateTimeLabel();
-    const qf = new Intl.NumberFormat((I18N.LOCALES && I18N.LOCALES[I18N.lang]) || 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const qf = new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const qw = qualityWeights();
     $('#qualityOut').textContent = '×' + qf.format(avgQuality());
     $('#qualityOut').title = [
@@ -179,25 +307,19 @@
 
     const base = new Set(['beach', 'river', 'lake', 'forest']);
     const zones = ZONES.filter((z) => base.has(z.id) || state.access[z.id]);
-    const data = {};
-    zones.forEach((z) => { data[z.id] = availableFor(z.id); });
+    const stats = {};
+    zones.forEach((z) => { stats[z.id] = zoneStats(z.id); });
 
-    const ranked = zones.map((z) => {
-      const list = data[z.id];
-      return {
-        z, list, top: list[0],
-        max: list[0] ? priceOf(list[0]) : 0,
-        avg: list.length ? Math.round(list.reduce((a, f) => a + priceOf(f), 0) / list.length) : 0,
-      };
-    }).filter((r) => r.list.length).sort((a, b) => b.max - a.max || b.avg - a.avg);
+    const ranked = zones.map((z) => ({ z, ...stats[z.id] }))
+      .filter((r) => r.rows.length)
+      .sort((a, b) => b.evCast - a.evCast || b.caught - a.caught);
 
     const best = ranked[0];
     const bestZone = best ? best.z : null;
-    const bestFish = best ? best.top : null;
 
-    if (bestZone) {
+    if (best) {
       $('#bestZone').textContent = zoneName(bestZone);
-      $('#bestFish').textContent = `${fishName(bestFish)} · ${money(priceOf(bestFish))}${bestFish.difficulty == null ? '' : ' · ' + t('fish.difficulty') + ' ' + diffOf(bestFish)}`;
+      $('#bestFish').innerHTML = `${t('fish.evLine', { ev: money(best.evCast), rate: pct(best.caught) })}<br><span class="fish-percatch">${t('fish.evCatchLine', { ev: money(best.evCatch) })}</span><br><span class="fish-target">${t('fish.target')}: ${best.top ? fishName(best.top.f) + ' · ' + pct(best.top.P) : t('fish.noFish')}</span>`;
     } else {
       $('#bestZone').textContent = t('fish.noFish');
       $('#bestFish').textContent = t('fish.tryOther');
@@ -206,32 +328,43 @@
     $('#ranking').innerHTML = ranked.slice(0, 6).map((r, i) => `
       <div class="rank-row">
         <span class="rank-n">${i + 1}</span>
-        <button type="button" data-rank-zone="${r.z.id}">${zoneName(r.z)}<br><small>${t('fish.rankMeta', { n: r.list.length, avg: money(r.avg) })}</small></button>
-        <b>${money(r.max)}</b>
+        <button type="button" data-rank-zone="${r.z.id}">${zoneName(r.z)}<br><small>${t('fish.rankMeta', { n: r.rows.length, rate: pct(r.caught) })}</small></button>
+        <b>${money(r.evCast)}<small>/${t('fish.perCast')}</small></b>
       </div>`).join('') || `<p class="fish-empty">${t('fish.noFish')}</p>`;
     $('#ranking').querySelectorAll('[data-rank-zone]').forEach((b) => {
       b.addEventListener('click', () => { state.zone = b.dataset.rankZone; render(); });
     });
 
-    if (!state.zone || !(data[state.zone] || []).length) state.zone = bestZone ? bestZone.id : zones[0].id;
+    if (!state.zone || !(stats[state.zone] || { rows: [] }).rows.length) state.zone = bestZone ? bestZone.id : zones[0].id;
 
-    renderPins(zones, data, bestZone ? bestZone.id : null);
+    renderPins(zones, stats, bestZone ? bestZone.id : null);
 
     const zone = zones.find((z) => z.id === state.zone) || zones[0];
-    const list = data[zone.id] || [];
-    const top = list[0];
+    const st = stats[zone.id];
+    const top = st.top;
     $('#zonePanel').innerHTML = `
       <div class="zone-head">
         <h2>${zoneName(zone)}</h2>
-        <p>${t('fish.available', { n: list.length })}${top ? ' · ' + t('fish.mostExpensive', { fish: fishName(top), gold: money(priceOf(top)) }) : ''}</p>
+        <p>${t('fish.zoneMeta', { n: st.rows.length, ev: money(st.evCast), rate: pct(st.caught) })}</p>
       </div>
-      ${list.length ? `<div class="fish-list">${list.map((f) => `
-        <div class="fish-row">
-          <img src="../assets/fishing/fish/${f.id}.png" alt="${fishName(f)}" loading="lazy" decoding="async">
-          <span class="fish-name"><b>${fishName(f)}</b><small>${f.difficulty == null ? '' : t('fish.difficulty') + ' ' + diffOf(f) + ' · '}${timeLabel(f)}${weatherTag(f)}</small></span>
-          <span class="fish-price"><b>${money(priceOf(f))}</b><small>${t('fish.avgValue')}</small></span>
+      <p class="zone-catch">${t('fish.evCatchLine', { ev: money(st.evCatch) })}</p>
+      ${top ? `<p class="zone-target">${t('fish.target')}: <b>${fishName(top.f)}</b> · ${pct(top.P)} · ${money(top.price)}</p>` : ''}
+      ${st.rows.length ? `<div class="fish-list">${st.rows.map((r) => `
+        <div class="fish-row${isOther(r.f) ? ' is-other' : ''}">
+          <img src="../assets/fishing/fish/${r.f.id}.png" alt="${fishName(r.f)}" loading="lazy" decoding="async">
+          <span class="fish-name"><b>${fishName(r.f)}${isOther(r.f) ? ' ' : ''}${isOther(r.f) ? `<span class="fish-badge">${t('fish.notFish')}</span>` : ''}</b><small>${r.f.difficulty == null ? '' : t('fish.difficulty') + ' ' + diffOf(r.f) + ' · '}${timeLabel(r.f)}${weatherTag(r.f)}</small></span>
+          <span class="fish-price"><b>${money(r.price)}</b><small>${pct(r.P)} ${t('fish.share')}</small></span>
         </div>`).join('')}</div>` : `<p class="fish-empty">${t('fish.emptyZone')}</p>`}
+      ${st.unique.length ? `
+        <h3 class="fish-subhead">${t('fish.uniqueTitle')}</h3>
+        <div class="fish-list">${st.unique.map((r) => `
+          <div class="fish-row is-unique">
+            <img src="../assets/fishing/fish/${r.f.id}.png" alt="${fishName(r.f)}" loading="lazy" decoding="async">
+            <span class="fish-name"><b>${fishName(r.f)} <span class="fish-badge">${t('fish.unique')}</span></b><small>${r.f.difficulty == null ? '' : t('fish.difficulty') + ' ' + diffOf(r.f) + ' · '}${timeLabel(r.f)}${weatherTag(r.f)}</small></span>
+            <span class="fish-price"><b>${money(r.price)}</b><small>${pct(r.p)} ${t('fish.perCast')}</small></span>
+          </div>`).join('')}</div>` : ''}
     `;
+    renderRoute(zones);
   }
 
   function applyDocMeta() {

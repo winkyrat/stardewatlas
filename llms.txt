@@ -17,7 +17,7 @@ Idiomas: es, en, it, fr, de (`?lang=en`, `?lang=it`, `?lang=fr`, `?lang=de`)
 
 ## Pesca
 
-- https://winkyrat.github.io/stardew-crops/fishing/ — mapa de pesca por estación, clima y hora, con los peces más caros por zona.
+- https://winkyrat.github.io/stardew-crops/fishing/ — mapa de pesca por estación, clima y hora, con oro esperado por lance y ruta del día.
 
 ## Datos
 
