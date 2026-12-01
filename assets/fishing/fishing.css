@@ -11,10 +11,10 @@
   border-bottom: 1.5px solid var(--ink);
 }
 
-.fishing-paper .season-tab:hover { transform: none; }
-.fishing-paper .season-tab:nth-child(2):hover { transform: rotate(-1.4deg); }
-.fishing-paper .season-tab:nth-child(3):hover { transform: rotate(1deg); }
-.fishing-paper .season-tab:nth-child(4):hover { transform: rotate(-.6deg); }
+.fishing-paper .season-tab:hover { transform: translateY(-1px); }
+.fishing-paper .season-tab:nth-child(2):hover { transform: translateY(-1px) rotate(-1.4deg); }
+.fishing-paper .season-tab:nth-child(3):hover { transform: translateY(-1px) rotate(1deg); }
+.fishing-paper .season-tab:nth-child(4):hover { transform: translateY(-1px) rotate(-.6deg); }
 
 .fish-weather { display: flex; gap: 4px; }
 .weather-tab {
