@@ -1,0 +1,84 @@
+/* Tema día/noche: mismos papeles, tinta y acentos, en versión nocturna. */
+:root { color-scheme: light; }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1B1A17;
+  --paper-2: #24211D;
+  --paper-3: #2D2A24;
+  --hover: #332E27;
+  --dot: #33302B;
+  --sage-soft: #2F3D2B;
+  --blush-soft: #3E2C2A;
+  --butter-soft: #3C3320;
+  --text-soft: #CFC4B3;
+  --ink: #F1E7D6;
+  --muted: #B6A996;
+  --line: #4A4338;
+  --line-soft: #38332B;
+  --blush: #D78E89;
+  --blush-ink: #F2B3AD;
+  --sage: #93B58A;
+  --sage-ink: #C9E0BD;
+  --butter: #D8B96A;
+  --butter-ink: #F3D99A;
+  --sky: #8DB6CA;
+  --lilac: #C3AEDB;
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1' fill='%2333302B'/%3E%3C/svg%3E");
+}
+
+/* Selector día/noche junto al idioma. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper-2);
+  box-shadow: 2px 2px 0 rgba(51, 48, 43, .1);
+}
+.theme-option {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+}
+.theme-option:hover { background: var(--hover); color: var(--ink); }
+.theme-option[aria-pressed="true"] { background: var(--butter); color: var(--butter-ink); }
+html[data-theme="dark"] .theme-option[aria-pressed="true"] { background: var(--sky); color: #1B2830; }
+.theme-icon { display: block; }
+
+/* Controles con fondo pastel: el texto sigue siendo tinta oscura. */
+html[data-theme="dark"] .weather-tab { color: #2B2721; }
+html[data-theme="dark"] .route-seg { color: #2B2721; }
+html[data-theme="dark"] .route-seg .route-target { color: #2B2721; }
+html[data-theme="dark"] .route-seg .route-catch,
+html[data-theme="dark"] .route-seg .route-ev small { color: rgba(43, 39, 33, .72); }
+
+/* Los SVG de los gráficos usan colores fijos de la versión clara. */
+html[data-theme="dark"] .chart svg [stroke="#E2D7C6"],
+html[data-theme="dark"] .chart svg [stroke="#D9CCB8"] { stroke: var(--line); }
+html[data-theme="dark"] .chart svg [stroke="#33302B"] { stroke: var(--ink); }
+html[data-theme="dark"] .chart svg [fill="#F6EBDD"] { fill: var(--hover); }
+html[data-theme="dark"] .chart svg [stroke="#FFFDF8"] { stroke: var(--paper-2); }
+html[data-theme="dark"] .chart svg [stroke="#8E4A44"] { stroke: var(--blush-ink); }
+
+/* Scrollbars de papel, también de noche. */
+html[data-theme="dark"] { scrollbar-color: var(--line) var(--paper); }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: var(--line); }
+html[data-theme="dark"] ::-webkit-scrollbar-track { background: var(--paper); }
+
+/* Flecha del select de pesca: clara sobre fondo oscuro. */
+html[data-theme="dark"] .fish-perk select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23F1E7D6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

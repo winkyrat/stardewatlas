@@ -1,5 +1,5 @@
 /* Página de pesca: mapa oscuro, pines y brillo dorado. */
-.fishing-paper .title-doodle { background: #F3F8FA; }
+.fishing-paper .title-doodle { background: var(--paper-2); }
 
 .fish-controls {
   display: flex;
@@ -68,7 +68,7 @@
   cursor: pointer;
   transition: background-color .12s ease;
 }
-.fish-perk select:hover { background-color: #F6EFE2; }
+.fish-perk select:hover { background-color: var(--hover); }
 .fish-perk select:focus-visible { outline: 2px solid var(--blush); outline-offset: 2px; }
 .fish-legendary, .fish-witch { font-size: 12px; font-weight: 700; }
 
@@ -103,7 +103,7 @@
   overflow: hidden;
   opacity: 0;
   transition: opacity .35s ease;
-  background-image: url('rain-tile.png?v=20261202e');
+  background-image: url('rain-tile.png?v=20261202b');
   background-repeat: repeat;
   background-size: 128px 128px;
   animation: rainSheet 1.35s linear infinite;
@@ -212,9 +212,6 @@
 
 .fish-empty { font-size: 13px; color: var(--muted); padding: 8px 0; }
 
-.fish-help { margin-top: 34px; border-top: 1px dashed var(--line); padding-top: 14px; max-width: 80ch; }
-.fish-help h2 { font-size: 22px; margin: 0 0 7px; }
-.fish-help p { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 0 0 8px; }
 .fishing-paper footer { margin-top: 26px; padding-top: 12px; }
 
 @media (max-width: 900px) {
