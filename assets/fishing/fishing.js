@@ -271,13 +271,15 @@
   function initRain() {
     const box = $('#rain');
     if (!box || box.childElementCount) return;
-    for (let i = 0; i < 44; i++) {
+    const count = 64;
+    for (let i = 0; i < count; i++) {
       const d = document.createElement('i');
-      d.style.setProperty('--x', `${(Math.random() * 100).toFixed(2)}%`);
-      d.style.setProperty('--rot', `${(14 + Math.random() * 10).toFixed(1)}deg`);
-      d.style.setProperty('--dx', `${(-(45 + Math.random() * 65)).toFixed(1)}px`);
+      const x = ((i + 0.2 + Math.random() * 0.6) / count) * 100;
+      d.style.setProperty('--x', `${x.toFixed(2)}%`);
+      d.style.setProperty('--rot', `${-(16 + Math.random() * 8).toFixed(1)}deg`);
+      d.style.setProperty('--dx', `${(10 + Math.random() * 30).toFixed(1)}px`);
       d.style.height = `${(8 + Math.random() * 14).toFixed(1)}px`;
-      d.style.animationDuration = `${(0.6 + Math.random() * 0.8).toFixed(2)}s`;
+      d.style.animationDuration = `${(0.7 + Math.random() * 0.7).toFixed(2)}s`;
       d.style.animationDelay = `${(-Math.random() * 1.4).toFixed(2)}s`;
       d.style.opacity = `${(0.25 + Math.random() * 0.45).toFixed(2)}`;
       box.appendChild(d);
