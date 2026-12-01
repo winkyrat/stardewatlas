@@ -171,16 +171,20 @@ const Calc = (() => {
     for (let d = first; d <= seasonEnd; d++) harvestDays.push(d);
     const harvests = harvestDays.length;
     const seedCost = harvests > 0 ? crop.seed.cost : 0;
-    const unit = unitPrice(crop, opts.process);
+    const proc = processInfo(crop, opts.process);
+    const artisan = opts.artisan ? 1.4 : 1;
+    const tiller = opts.tiller ? 1.1 : 1;
+    if (proc) proc.price = proc.price * artisan;
+    const unit = proc ? proc.price : crop.sell * tiller;
     const cost = seedCost;
     return {
       harvests, plantings: harvests > 0 ? 1 : 0, seedCost, fertCost: 0, cost,
       revenue: harvests * unit, profit: harvests * unit - cost,
-      rawRevenue: harvests * crop.sell, rawProfit: harvests * crop.sell - cost,
+      rawRevenue: harvests * crop.sell * tiller, rawProfit: harvests * crop.sell * tiller - cost,
       xpTotal: 0, harvestDays, plantDays: harvests > 0 ? [h.start] : [],
       span: h.span, endSeason: season, start: h.start, end: seasonEnd,
       canHarvest: harvests > 0, cycle: null, special: 'tea',
-      unitPrice: unit, process: processInfo(crop, opts.process),
+      unitPrice: unit, process: proc,
       quality: null, qualityMultiplier: 1,
     };
   }
@@ -197,9 +201,12 @@ const Calc = (() => {
     let seedCost = 0;
     const quality = qualityChances(opts.farmLevel ?? 10, opts.fertilizer ?? 'none');
     const processed = !!(opts.process && opts.process !== 'none');
-    const baseUnit = unitPrice(crop, opts.process);
-    const unit = processed ? baseUnit : crop.sell * quality.avg;
     const proc = processInfo(crop, opts.process);
+    const artisan = opts.artisan ? 1.4 : 1;
+    const tiller = opts.tiller ? 1.1 : 1;
+    if (proc) proc.price = proc.price * artisan;
+    const baseUnit = proc ? proc.price : crop.sell;
+    const unit = processed ? baseUnit : crop.sell * quality.avg * tiller;
 
     if (crop.regrow > 0) {
       const first = start + crop.growth;
@@ -232,7 +239,7 @@ const Calc = (() => {
     const fertCost = quality.fert.cost * applications;
     const cost = seedCost + fertCost;
     const revenue = harvests * crop.yield * unit;
-    const rawRevenue = harvests * crop.yield * crop.sell * quality.avg;
+    const rawRevenue = harvests * crop.yield * crop.sell * quality.avg * tiller;
     const profit = revenue - cost;
     const xpTotal = harvests * crop.xp;
     const cycle = makeCycle(crop, harvests, cost, unit);

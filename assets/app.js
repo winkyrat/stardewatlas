@@ -41,6 +41,8 @@
     includeLimited: false,
     process: 'none',
     fertilizer: 'none',
+    tiller: false,
+    artisan: false,
     farmLevel: 0,
     targetLevel: 10,
     planting: [],
@@ -80,6 +82,10 @@
   if (q.has('farmLevel') && Number.isFinite(Number(q.get('farmLevel')))) state.farmLevel = Math.max(0, Math.min(10, Number(q.get('farmLevel'))));
   if (q.has('xp') && Number.isFinite(Number(q.get('xp')))) state.farmLevel = Calc.farmingLevel(state.currentXp);
   else if (q.has('farmLevel')) state.currentXp = state.farmLevel > 0 ? Calc.FARMING_XP[state.farmLevel - 1] : 0;
+  if (q.get('tiller') === '1') state.tiller = true;
+  if (q.get('artisan') === '1') { state.artisan = true; state.tiller = true; }
+  if (state.farmLevel < 5) state.tiller = false;
+  if (state.farmLevel < 10) state.artisan = false;
   if (q.has('target') && Number.isFinite(Number(q.get('target')))) state.targetLevel = Math.max(1, Math.min(10, Number(q.get('target'))));  if (q.get('plant')) {
     q.get('plant').split(',').forEach((part) => {
       const [id, n, pd] = part.split(':');
@@ -118,6 +124,8 @@
       process: state.process,
       fertilizer: state.fertilizer,
       farmLevel: state.farmLevel,
+      tiller: state.tiller,
+      artisan: state.artisan,
     };
   }
 
@@ -656,11 +664,13 @@
       const revenueOf = (c) => (c.available ? c.plan.revenue * p.qty : 0);
       const revenue = revenueOf(chosen);
       const cost = raw.plan.cost * p.qty;
+      const basePlan = Calc.simulate(crop, state.season, day, { ...opts, tiller: false, artisan: false, process: chosen.key });
       return {
         uid: p.uid || `${p.id}:${day}`, id: p.id, qty: p.qty, day, crop, cands, raw, best, chosen,
         fallback: state.plantMode !== 'best' && chosen.key !== state.plantMode,
         revenue, bestRevenue: revenueOf(best), cost,
         profit: revenue - cost, xp: raw.plan.xpTotal * p.qty,
+        baseProfit: basePlan.revenue * p.qty - cost,
         harvests: raw.plan.harvests * p.qty,
         revenueBy: Object.fromEntries(cands.map((c) => [c.key, revenueOf(c)])),
       };
@@ -671,11 +681,12 @@
       a.bestRevenue += it.bestRevenue;
       a.cost += it.cost;
       a.profit += it.profit;
+      a.baseProfit += it.baseProfit;
       a.xp += it.xp;
       a.harvests += it.harvests;
       PLANT_MODES.forEach((m) => { a[m.key] += it.revenueBy[m.key]; });
       return a;
-    }, { plants: 0, revenue: 0, bestRevenue: 0, cost: 0, profit: 0, xp: 0, harvests: 0, none: 0, keg: 0, jar: 0 });
+    }, { plants: 0, revenue: 0, bestRevenue: 0, cost: 0, profit: 0, baseProfit: 0, xp: 0, harvests: 0, none: 0, keg: 0, jar: 0 });
     return { items, total };
   }
 
@@ -835,6 +846,11 @@
     }).join('');
 
     const calendarHtml = renderPlantingCalendar(items);
+    const hasPerks = state.tiller || state.artisan;
+    const perkDelta = total.profit - total.baseProfit;
+    const perkLine = hasPerks
+      ? `<p class="plant-perks">${T('plant.perkCompare', { base: fmtG(total.baseProfit), now: fmtG(total.profit), delta: fmtG(perkDelta) })}</p>`
+      : '';
 
     el.innerHTML = `
       <article class="plant-summary">
@@ -852,6 +868,8 @@
           <div><span>${T('plant.xpTotal')}</span><b>${fmt(total.xp)}</b></div>
           <div><span>${T('plant.harvests')}</span><b>${fmt(total.harvests)}</b></div>
         </div>
+
+        ${perkLine}
 
         ${qualityHtml}
 
@@ -1530,6 +1548,8 @@
       state.process !== 'none' ? T('assume.process', { process: processName().toLowerCase() }) : T('assume.raw'),
       T('assume.day', { day: state.day, season: seasonLabel(state.season) }),
     ];
+    if (state.tiller) assumptions.push(T('assume.tiller'));
+    if (state.artisan) assumptions.push(T('assume.artisan'));
     $('#assumptions').innerHTML = assumptions.map((t) => `<li>${t}</li>`).join('');
 
     const qEl = $('#qualityTable');
@@ -1545,6 +1565,22 @@
         <thead><tr><th>${T('notes.qFert', { lvl: state.farmLevel })}</th><th>${T('quality.normal')}</th><th>${T('quality.silver')}</th><th>${T('quality.gold')}</th><th>${T('quality.iridium')}</th><th>${T('notes.qAvg')}</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
         <p class="mini-note">${T('notes.qNote')}</p>`;
+    }
+  }
+
+  function syncPerkControls() {
+    if (state.farmLevel < 5) state.tiller = false;
+    if (state.farmLevel < 10) state.artisan = false;
+    if (!state.tiller) state.artisan = false;
+    const tiller = $('#perkTiller');
+    const artisan = $('#perkArtisan');
+    if (tiller) {
+      tiller.checked = state.tiller;
+      tiller.disabled = state.farmLevel < 5;
+    }
+    if (artisan) {
+      artisan.checked = state.artisan;
+      artisan.disabled = state.farmLevel < 10 || !state.tiller;
     }
   }
 
@@ -1597,6 +1633,7 @@
     if (xpLevel) xpLevel.value = String(state.farmLevel);
     const seasonNow = $('#seasonNow');
     if (seasonNow) seasonNow.textContent = seasonLabel(state.season);
+    syncPerkControls();
     refreshCustomSelects();
   }
 
@@ -1692,6 +1729,7 @@
     if (top) top.value = String(lv);
     const xp = $('#currentLevel');
     if (xp) xp.value = String(lv);
+    syncPerkControls();
     if (opts.render !== false) renderAll();
   }
 
@@ -2161,6 +2199,16 @@
     $('#budget').addEventListener('input', (e) => { state.budget = Math.max(0, Math.min(200000, Number(e.target.value) || 0)); renderLP(buildRows().filter((r) => r.eligible && r.plan.harvests > 0), false); });
     const currentLevel = $('#currentLevel');
     if (currentLevel) currentLevel.addEventListener('change', (e) => setFarmLevel(e.target.value));
+    $('#perkTiller').addEventListener('change', (e) => {
+      state.tiller = e.target.checked;
+      if (!state.tiller) state.artisan = false;
+      renderAll();
+    });
+    $('#perkArtisan').addEventListener('change', (e) => {
+      state.artisan = e.target.checked;
+      if (state.artisan) state.tiller = true;
+      renderAll();
+    });
     document.querySelectorAll('[data-preset]').forEach((b) => {
       b.addEventListener('click', () => {
         const [l, g] = b.dataset.preset.split(',').map(Number);

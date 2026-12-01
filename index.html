@@ -78,7 +78,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261128d">
+  <link rel="stylesheet" href="assets/style.css?v=20261128f">
 </head>
 <body>
 <div class="paper">
@@ -110,7 +110,7 @@
     <div class="title-row">
       <div>
         <h1 data-i18n-html="hero.title">What do I plant <em>today</em>?</h1>
-        <p class="dek" data-i18n-html="hero.dek">Stardew Valley 1.6 crop calculator. One plot, one day, two obsessions: <b>gold</b> and <b>XP</b>. Pick the season, the day and whether you sell raw, in a <b>keg</b> or in a <b>preserves jar</b>; here are the maths, the calendar and the optimal plot. No black box.</p>
+        <p class="dek" data-i18n-html="hero.dek">Stardew Valley 1.6 crop calculator. Compare gold and XP per plot, with calendar, keg and preserves jar. Pick the season, day and where the harvest goes.</p>
       </div>
       <div class="title-doodle" aria-hidden="true">
         <img src="assets/crops/pumpkin.png" alt="">
@@ -175,17 +175,24 @@
       </label>
       <span class="process-note" id="qualityNote" data-i18n="qualityNote.initial">Expected quality; processing uses the base price.</span>
     </div>
+
+    <div class="process-bar perk-bar">
+      <span class="process-label" data-i18n="perk.title">Professions</span>
+      <label class="switch"><input type="checkbox" id="perkTiller"> <span data-i18n="perk.tiller">Tiller · +10% raw</span></label>
+      <label class="switch"><input type="checkbox" id="perkArtisan"> <span data-i18n="perk.artisan">Artisan · +40% processed</span></label>
+      <span class="process-note" data-i18n="perk.note">Tiller needs level 5. Artisan needs level 10 and Tiller.</span>
+    </div>
   </header>
 
   <main>
 
     <nav class="section-nav" id="sectionNav" aria-label="Secciones" data-i18n-aria="aria.sections">
-      <button class="section-tab is-active" type="button" data-tab="verdict" aria-current="page" title="El veredicto de hoy" data-i18n-title="nav.verdictTitle"><span class="tab-num">01</span> <span data-i18n="nav.verdict">Verdict</span></button>
+      <button class="section-tab is-active" type="button" data-tab="verdict" aria-current="page" title="El veredicto de hoy" data-i18n-title="nav.verdictTitle"><span class="tab-num">01</span> <span data-i18n="nav.verdict">Today</span></button>
       <button class="section-tab" type="button" data-tab="charts" title="Las cuentas, en dibujo" data-i18n-title="nav.chartsTitle"><span class="tab-num">02</span> <span data-i18n="nav.charts">Maths</span></button>
       <button class="section-tab" type="button" data-tab="optimizer" title="La parcela óptima" data-i18n-title="nav.optimizerTitle"><span class="tab-num">03</span> <span data-i18n="nav.optimizer">Plot</span></button>
       <button class="section-tab" type="button" data-tab="planting" title="Mi plantación" data-i18n-title="nav.plantingTitle"><span class="tab-num">04</span> <span data-i18n="nav.planting">My planting</span></button>
       <button class="section-tab" type="button" data-tab="xp" title="Rumbo a tu nivel objetivo" data-i18n-title="nav.xpTitle"><span class="tab-num">05</span> <span data-i18n="nav.xp">Level</span></button>
-      <button class="section-tab" type="button" data-tab="ledger" title="Todos los números" data-i18n-title="nav.ledgerTitle"><span class="tab-num">06</span> <span data-i18n="nav.ledger">Numbers</span></button>
+      <button class="section-tab" type="button" data-tab="ledger" title="Todos los números" data-i18n-title="nav.ledgerTitle"><span class="tab-num">06</span> <span data-i18n="nav.ledger">Table</span></button>
       <button class="section-tab" type="button" data-tab="notes" title="Cómo se calcula" data-i18n-title="nav.notesTitle"><span class="tab-num">07</span> <span data-i18n="nav.notes">Method</span></button>
     </nav>
 
@@ -197,12 +204,12 @@
           <span class="section-picker-caret" aria-hidden="true"></span>
         </button>
         <ul class="section-picker-list" id="sectionPickerList" role="listbox" aria-label="Secciones" data-i18n-aria="aria.sections" hidden>
-          <li role="option" tabindex="-1" data-section="verdict" aria-selected="true"><span class="section-picker-num">01</span><span data-i18n="nav.verdict">Verdict</span></li>
+          <li role="option" tabindex="-1" data-section="verdict" aria-selected="true"><span class="section-picker-num">01</span><span data-i18n="nav.verdict">Today</span></li>
           <li role="option" tabindex="-1" data-section="charts" aria-selected="false"><span class="section-picker-num">02</span><span data-i18n="nav.charts">Maths</span></li>
           <li role="option" tabindex="-1" data-section="optimizer" aria-selected="false"><span class="section-picker-num">03</span><span data-i18n="nav.optimizer">Plot</span></li>
           <li role="option" tabindex="-1" data-section="planting" aria-selected="false"><span class="section-picker-num">04</span><span data-i18n="nav.planting">My planting</span></li>
           <li role="option" tabindex="-1" data-section="xp" aria-selected="false"><span class="section-picker-num">05</span><span data-i18n="nav.xp">Level</span></li>
-          <li role="option" tabindex="-1" data-section="ledger" aria-selected="false"><span class="section-picker-num">06</span><span data-i18n="nav.ledger">Numbers</span></li>
+          <li role="option" tabindex="-1" data-section="ledger" aria-selected="false"><span class="section-picker-num">06</span><span data-i18n="nav.ledger">Table</span></li>
           <li role="option" tabindex="-1" data-section="notes" aria-selected="false"><span class="section-picker-num">07</span><span data-i18n="nav.notes">Method</span></li>
         </ul>
       </div>
@@ -211,7 +218,7 @@
     <section class="section" id="verdict">
       <div class="section-head">
         <span class="section-num">01</span>
-        <h2 data-i18n="sec.verdict.title">Today’s verdict</h2>
+        <h2 data-i18n="sec.verdict.title">What to plant today</h2>
         <span class="section-hint" data-i18n="sec.verdict.hint">click a card to see its calendar</span>
       </div>
       <div class="verdict-grid" id="verdictGrid"></div>
@@ -225,7 +232,7 @@
     <section class="section" id="charts" hidden>
       <div class="section-head">
         <span class="section-num">02</span>
-        <h2 data-i18n="sec.charts.title">The maths, drawn</h2>
+        <h2 data-i18n="sec.charts.title">Gold and XP per day</h2>
         <div class="metric-tabs" id="metricTabs" role="tablist" aria-label="Métrica" data-i18n-aria="aria.metric">
           <button class="metric is-active" data-metric="seasonGold" role="tab" data-i18n="metric.seasonGold">Gold / season</button>
           <button class="metric" data-metric="cycleGold" role="tab" data-i18n="metric.cycleGold">Gold / day</button>
@@ -259,7 +266,7 @@
       <div class="section-head">
         <span class="section-num">03</span>
         <h2 data-i18n="sec.optimizer.title">The optimal plot</h2>
-        <span class="section-hint" data-i18n="sec.optimizer.hint">linear programming, with simplex table</span>
+        <span class="section-hint" data-i18n="sec.optimizer.hint">land and budget</span>
       </div>
 
       <div class="lp-layout">
@@ -287,7 +294,7 @@
       <div class="section-head">
         <span class="section-num">04</span>
         <h2 data-i18n="sec.planting.title">My planting</h2>
-        <span class="section-hint" data-i18n="sec.planting.hint">gold, XP and best destination</span>
+        <span class="section-hint" data-i18n="sec.planting.hint">plants, gold and destination</span>
       </div>
 
       <div class="planting-layout">
@@ -328,14 +335,14 @@
     <section class="section" id="xp" hidden>
       <div class="section-head">
         <span class="section-num">05</span>
-        <h2 data-i18n="sec.xp.title">Toward your target level</h2>
-        <span class="section-hint" data-i18n="sec.xp.hint">from My planting · processing gives no XP</span>
+        <h2 data-i18n="sec.xp.title">XP plan</h2>
+        <span class="section-hint" data-i18n="sec.xp.hint">with My planting</span>
       </div>
 
       <div class="xp-layout">
         <figure class="chart-figure xp-figure">
           <figcaption>
-            <h3 data-i18n="sec.xp.title">Toward your target level</h3>
+            <h3 data-i18n="sec.xp.title">XP plan</h3>
             <p id="xpCaption" data-i18n="xp.captionFallback">The curve uses the crop chosen above and your plots. Keg and preserves jar do not change XP; only gold.</p>
           </figcaption>
           <div class="xp-tools">
@@ -378,8 +385,8 @@
     <section class="section" id="ledger" hidden>
       <div class="section-head">
         <span class="section-num">06</span>
-        <h2 data-i18n="sec.ledger.title">All the numbers</h2>
-        <span class="section-hint" data-i18n="sec.ledger.hint">the fine print, in the open</span>
+        <h2 data-i18n="sec.ledger.title">Crop table</h2>
+        <span class="section-hint" data-i18n="sec.ledger.hint">45 crops, with processing</span>
       </div>
 
       <div class="table-tools">
@@ -399,7 +406,7 @@
       <div class="section-head">
         <span class="section-num">07</span>
         <h2 data-i18n="sec.notes.title">How it is calculated</h2>
-        <span class="section-hint" data-i18n="sec.notes.hint">and what is not calculated</span>
+        <span class="section-hint" data-i18n="sec.notes.hint">formulas and assumptions</span>
       </div>
 
       <div class="notes-grid">
@@ -464,12 +471,12 @@
 
   <footer>
     <nav class="footer-nav" aria-label="Secciones" data-i18n-aria="aria.sections">
-      <a href="#verdict" data-i18n="nav.verdict">Verdict</a>
+      <a href="#verdict" data-i18n="nav.verdict">Today</a>
       <a href="#charts" data-i18n="nav.charts">Maths</a>
       <a href="#optimizer" data-i18n="nav.optimizer">Plot</a>
       <a href="#planting" data-i18n="nav.planting">My planting</a>
       <a href="#xp" data-i18n="nav.xp">Level</a>
-      <a href="#ledger" data-i18n="nav.ledger">Numbers</a>
+      <a href="#ledger" data-i18n="nav.ledger">Table</a>
       <a href="#notes" data-i18n="nav.notes">Method</a>
       <a href="privacidad.html" data-i18n="consent.more">Privacy</a>
     </nav>
@@ -496,10 +503,10 @@
 
 <noscript data-i18n-html="noscript">This page needs JavaScript to calculate harvests and draw the charts. You can still read the <a href="privacidad.html">privacy policy</a>.</noscript>
 
-<script src="assets/i18n.js?v=20261128d"></script>
-<script src="assets/data.js?v=20261128d"></script>
-<script src="assets/calc.js?v=20261128d"></script>
-<script src="assets/analytics.js?v=20261128d"></script>
-<script src="assets/app.js?v=20261128d"></script>
+<script src="assets/i18n.js?v=20261128f"></script>
+<script src="assets/data.js?v=20261128f"></script>
+<script src="assets/calc.js?v=20261128f"></script>
+<script src="assets/analytics.js?v=20261128f"></script>
+<script src="assets/app.js?v=20261128f"></script>
 </body>
 </html>

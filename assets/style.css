@@ -1792,3 +1792,15 @@ html::-webkit-scrollbar-corner { background: var(--paper); }
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
+
+
+/* ---------- profesiones ---------- */
+.perk-bar { margin-top: 6px; padding-top: 8px; border-top: 0; }
+.perk-bar .switch { font-size: 12px; font-weight: 700; }
+.perk-bar .switch input:disabled + span { opacity: .45; }
+.perk-bar .process-note { margin-left: auto; }
+.plant-perks {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
