@@ -1,19 +1,18 @@
 (() => {
   const $ = (sel) => document.querySelector(sel);
-  const money = (n) => `${new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(n)}g`;
-  const nameOf = (f) => f.nameEs || f.name;
-  const diffOf = (f) => (f.difficulty == null ? '—' : f.difficulty);
+  const t = (key, vars) => I18N.t(key, vars);
+  const money = (n) => `${new Intl.NumberFormat((I18N.LOCALES && I18N.LOCALES[I18N.lang]) || 'en-US', { maximumFractionDigits: 0 }).format(n)}g`;
   const FISH = window.FISH_DATA || [];
 
   const ZONES = [
-    { id: 'beach', name: 'Playa y océano', x: 69, y: 83 },
-    { id: 'river', name: 'Río del pueblo', x: 57, y: 55 },
-    { id: 'lake', name: 'Lago de la montaña', x: 77, y: 20 },
-    { id: 'forest', name: 'Bosque y estanque', x: 33, y: 62 },
-    { id: 'secret', name: 'Bosque Secreto', x: 18, y: 74 },
-    { id: 'sewer', name: 'Alcantarilla', x: 26, y: 84 },
-    { id: 'desert', name: 'Desierto', x: 13, y: 13 },
-    { id: 'witch', name: 'Pantano de la bruja', x: 8, y: 55 },
+    { id: 'beach', x: 69, y: 83 },
+    { id: 'river', x: 57, y: 55 },
+    { id: 'lake', x: 77, y: 20 },
+    { id: 'forest', x: 33, y: 62 },
+    { id: 'secret', x: 18, y: 74 },
+    { id: 'sewer', x: 26, y: 84 },
+    { id: 'desert', x: 13, y: 13 },
+    { id: 'witch', x: 8, y: 55 },
   ];
 
   const MAPS = {
@@ -29,8 +28,13 @@
     minutes: 720,
     profession: 'none',
     legendary: false,
+    access: { secret: false, sewer: false, desert: false, witch: false },
     zone: null,
   };
+
+  const zoneName = (z) => t(`fish.zone.${z.id}`);
+  const fishName = (f) => (f.names && f.names[I18N.lang]) || f.name;
+  const diffOf = (f) => (f.difficulty == null ? '—' : f.difficulty);
 
   function zoneIds(location) {
     const s = String(location || '').toLowerCase();
@@ -70,8 +74,8 @@
   for (const f of FISH) f.ranges = timeRanges(f.time);
 
   function isActive(f, minutes) {
-    const t = ((minutes % 1440) + 1440) % 1440;
-    return f.ranges.some(([a, b]) => (b > a ? t >= a && t < b : t >= a || t < b));
+    const tm = ((minutes % 1440) + 1440) % 1440;
+    return f.ranges.some(([a, b]) => (b > a ? tm >= a && tm < b : tm >= a || tm < b));
   }
 
   function weatherOk(f) {
@@ -80,9 +84,7 @@
     return f.weather === 'rainy';
   }
 
-  function legendary(f) {
-    return String(f.category || '').includes('legendary');
-  }
+  const legendary = (f) => String(f.category || '').includes('legendary');
 
   function availableFor(zoneId) {
     return FISH.filter((f) => {
@@ -96,16 +98,14 @@
     }).sort((a, b) => b.price - a.price);
   }
 
-  function multiplier() {
-    return state.profession === 'angler' ? 1.5 : state.profession === 'fisher' ? 1.25 : 1;
-  }
+  const multiplier = () => (state.profession === 'angler' ? 1.5 : state.profession === 'fisher' ? 1.25 : 1);
+  const priceOf = (f) => Math.round(f.price * multiplier());
+  const timeLabel = (f) => String(f.time || '');
 
-  function priceOf(f) {
-    return Math.round(f.price * multiplier());
-  }
-
-  function timeLabel(f) {
-    return String(f.time || '').replace('–', '–');
+  function weatherTag(f) {
+    if (f.weather === 'sunny') return ` · ${t('fish.sun')}`;
+    if (f.weather === 'rainy') return ` · ${t('fish.rain')}`;
+    return '';
   }
 
   function updateTimeLabel() {
@@ -113,91 +113,210 @@
     $('#timeOut').textContent = `${String(h).padStart(2, '0')}:00`;
   }
 
-  function renderPins(data, bestId) {
+  function renderPins(zones, data, bestId) {
     const pins = $('#pins');
-    pins.innerHTML = ZONES.map((z) => {
-      const list = data[z.id] || [];
-      const top = list[0];
-      const cls = [
-        'pin',
-        state.zone === z.id ? 'is-active' : '',
-        z.id === bestId ? 'is-best' : '',
-      ].filter(Boolean).join(' ');
-      return `<button class="${cls}" data-zone="${z.id}" style="left:${z.x}%;top:${z.y}%" title="${z.name}${top ? ': ' + nameOf(top) + ' · ' + money(priceOf(top)) : ''}">
+    pins.innerHTML = zones.map((z) => {
+      const top = data[z.id][0];
+      const cls = ['pin', state.zone === z.id ? 'is-active' : '', z.id === bestId ? 'is-best' : ''].filter(Boolean).join(' ');
+      return `<button class="${cls}" data-zone="${z.id}" style="left:${z.x}%;top:${z.y}%" title="${zoneName(z)}${top ? ': ' + fishName(top) + ' · ' + money(priceOf(top)) : ''}">
         <span class="pin-dot"></span>
-        <span class="pin-label">${z.name}</span>
+        <span class="pin-label">${zoneName(z)}</span>
       </button>`;
     }).join('');
     pins.querySelectorAll('.pin').forEach((b) => {
       b.addEventListener('click', () => {
         state.zone = b.dataset.zone;
+        if (window.sdvTrack) window.sdvTrack('fish_zone', { zone: state.zone, season: state.season, weather: state.weather });
         render();
       });
     });
   }
 
-  let bestFish = null;
-
   function render() {
     updateTimeLabel();
     $('#mapImage').src = MAPS[state.season];
 
+    const base = new Set(['beach', 'river', 'lake', 'forest']);
+    const zones = ZONES.filter((z) => base.has(z.id) || state.access[z.id]);
     const data = {};
-    ZONES.forEach((z) => { data[z.id] = availableFor(z.id); });
+    zones.forEach((z) => { data[z.id] = availableFor(z.id); });
 
-    const ranked = ZONES.map((z) => {
+    const ranked = zones.map((z) => {
       const list = data[z.id];
-      return { z, list, top: list[0], max: list[0] ? priceOf(list[0]) : 0, avg: list.length ? Math.round(list.reduce((a, f) => a + priceOf(f), 0) / list.length) : 0 };
+      return {
+        z, list, top: list[0],
+        max: list[0] ? priceOf(list[0]) : 0,
+        avg: list.length ? Math.round(list.reduce((a, f) => a + priceOf(f), 0) / list.length) : 0,
+      };
     }).filter((r) => r.list.length).sort((a, b) => b.max - a.max || b.avg - a.avg);
 
     const best = ranked[0];
-    let bestZone = best ? best.z : null;
-    bestFish = best ? best.top : null;
+    const bestZone = best ? best.z : null;
+    const bestFish = best ? best.top : null;
 
     if (bestZone) {
-      $('#bestZone').textContent = bestZone.name;
-      $('#bestFish').textContent = `${nameOf(bestFish)} · ${money(priceOf(bestFish))}${bestFish.difficulty == null ? '' : ' · dificultad ' + diffOf(bestFish)}`;
+      $('#bestZone').textContent = zoneName(bestZone);
+      $('#bestFish').textContent = `${fishName(bestFish)} · ${money(priceOf(bestFish))}${bestFish.difficulty == null ? '' : ' · ' + t('fish.difficulty') + ' ' + diffOf(bestFish)}`;
     } else {
-      $('#bestZone').textContent = 'Sin peces';
-      $('#bestFish').textContent = 'Probá otra estación, clima u hora.';
+      $('#bestZone').textContent = t('fish.noFish');
+      $('#bestFish').textContent = t('fish.tryOther');
     }
 
     $('#ranking').innerHTML = ranked.slice(0, 6).map((r, i) => `
       <div class="rank-row">
         <span class="rank-n">${i + 1}</span>
-        <button type="button" data-rank-zone="${r.z.id}">${r.z.name}<br><small>${r.list.length} peces · media ${money(r.avg)}</small></button>
+        <button type="button" data-rank-zone="${r.z.id}">${zoneName(r.z)}<br><small>${t('fish.rankMeta', { n: r.list.length, avg: money(r.avg) })}</small></button>
         <b>${money(r.max)}</b>
-      </div>`).join('') || '<p class="fish-empty">Nada disponible.</p>';
+      </div>`).join('') || `<p class="fish-empty">${t('fish.noFish')}</p>`;
     $('#ranking').querySelectorAll('[data-rank-zone]').forEach((b) => {
       b.addEventListener('click', () => { state.zone = b.dataset.rankZone; render(); });
     });
 
-    if (!state.zone || !(data[state.zone] || []).length) state.zone = bestZone ? bestZone.id : 'beach';
+    if (!state.zone || !(data[state.zone] || []).length) state.zone = bestZone ? bestZone.id : zones[0].id;
 
-    renderPins(data, bestZone ? bestZone.id : null);
+    renderPins(zones, data, bestZone ? bestZone.id : null);
 
-    const zone = ZONES.find((z) => z.id === state.zone) || ZONES[0];
+    const zone = zones.find((z) => z.id === state.zone) || zones[0];
     const list = data[zone.id] || [];
-    const zoneTop = list[0];
+    const top = list[0];
     $('#zonePanel').innerHTML = `
       <div class="zone-head">
-        <h2>${zone.name}</h2>
-        <p>${list.length} peces disponibles${zoneTop ? ` · el más caro: ${nameOf(zoneTop)} (${money(priceOf(zoneTop))})` : ''}</p>
+        <h2>${zoneName(zone)}</h2>
+        <p>${t('fish.available', { n: list.length })}${top ? ' · ' + t('fish.mostExpensive', { fish: fishName(top), gold: money(priceOf(top)) }) : ''}</p>
       </div>
       ${list.length ? `<div class="fish-list">${list.map((f) => `
         <div class="fish-row">
-          <img src="../assets/fishing/fish/${f.id}.png" alt="${nameOf(f)}" loading="lazy" decoding="async">
-          <span class="fish-name"><b>${nameOf(f)}</b><small>${f.difficulty == null ? '' : 'Dificultad ' + diffOf(f) + ' · '}${timeLabel(f)}${weatherTag(f)}</small></span>
-          <span class="fish-price"><b>${money(priceOf(f))}</b><small>por captura</small></span>
-        </div>`).join('')}</div>` : '<p class="fish-empty">No hay peces de caña en esta zona con esas condiciones.</p>'}
+          <img src="../assets/fishing/fish/${f.id}.png" alt="${fishName(f)}" loading="lazy" decoding="async">
+          <span class="fish-name"><b>${fishName(f)}</b><small>${f.difficulty == null ? '' : t('fish.difficulty') + ' ' + diffOf(f) + ' · '}${timeLabel(f)}${weatherTag(f)}</small></span>
+          <span class="fish-price"><b>${money(priceOf(f))}</b><small>${t('fish.perCatch')}</small></span>
+        </div>`).join('')}</div>` : `<p class="fish-empty">${t('fish.emptyZone')}</p>`}
     `;
   }
 
-  function weatherTag(f) {
-    if (f.weather === 'sunny') return ' · sol';
-    if (f.weather === 'rainy') return ' · lluvia';
-    return '';
+  function applyDocMeta() {
+    document.title = t('fish.docTitle');
+    const desc = t('fish.docDesc');
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', desc);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', document.title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', desc);
   }
+
+  function syncLangPicker() {
+    const btn = $('#langButton');
+    if (!btn) return;
+    const flag = $('#langCurrentFlag');
+    if (flag) flag.src = `../assets/flags/${I18N.lang}.png`;
+    btn.setAttribute('aria-label', `${t('label.lang')}: ${I18N.langName(I18N.lang)}`);
+    document.querySelectorAll('#langList .lang-option').forEach((li) => {
+      li.setAttribute('aria-selected', li.dataset.lang === I18N.lang ? 'true' : 'false');
+    });
+  }
+
+  function closeLangMenu(focus) {
+    const btn = $('#langButton');
+    const list = $('#langList');
+    if (!btn || !list || list.hidden) return;
+    list.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (focus) btn.focus({ preventScroll: true });
+  }
+
+  function openLangMenu(direction) {
+    const btn = $('#langButton');
+    const list = $('#langList');
+    if (!btn || !list) return;
+    list.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const opts = [...list.querySelectorAll('.lang-option')];
+    if (!opts.length) return;
+    if (direction === 0) {
+      const cur = opts.find((o) => o.dataset.lang === I18N.lang) || opts[0];
+      cur.focus({ preventScroll: true });
+    } else if (direction > 0) {
+      const i = opts.findIndex((o) => o.dataset.lang === I18N.lang);
+      (opts[i + 1] || opts[0]).focus({ preventScroll: true });
+    } else {
+      opts[opts.length - 1].focus({ preventScroll: true });
+    }
+  }
+
+  function setLanguage(lang) {
+    I18N.setLang(lang);
+    try { localStorage.setItem('sdv-lang', I18N.lang); } catch (e) { /* no storage */ }
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', I18N.lang);
+      history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch (e) { /* file:// */ }
+    I18N.apply(document);
+    applyDocMeta();
+    syncLangPicker();
+    render();
+  }
+
+  function initLangMenu() {
+    const btn = $('#langButton');
+    const list = $('#langList');
+    if (!btn || !list) return;
+    btn.addEventListener('click', () => (list.hidden ? openLangMenu(0) : closeLangMenu()));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        openLangMenu(e.key === 'ArrowDown' ? 1 : -1);
+      }
+    });
+    list.addEventListener('click', (e) => {
+      const opt = e.target.closest('.lang-option');
+      if (!opt) return;
+      setLanguage(opt.dataset.lang);
+      closeLangMenu(true);
+    });
+    list.addEventListener('keydown', (e) => {
+      const opts = [...list.querySelectorAll('.lang-option')];
+      const i = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        opts[(i + step + opts.length) % opts.length].focus({ preventScroll: true });
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        opts[e.key === 'Home' ? 0 : opts.length - 1].focus({ preventScroll: true });
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (opts[i]) { setLanguage(opts[i].dataset.lang); closeLangMenu(true); }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLangMenu(true);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lang-menu')) closeLangMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLangMenu();
+    });
+    syncLangPicker();
+  }
+
+  const q = new URLSearchParams(location.search);
+  let saved = null;
+  try { saved = localStorage.getItem('sdv-lang'); } catch (e) { /* no storage */ }
+  const browser = (() => {
+    const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    for (const code of list) {
+      const base = String(code).toLowerCase().split('-')[0];
+      if (I18N.LANGS.includes(base)) return base;
+    }
+    return 'en';
+  })();
+  I18N.setLang(q.get('lang') || saved || browser);
+  ['secret', 'sewer', 'desert', 'witch'].forEach((k) => { if (q.get(k) === '1') state.access[k] = true; });
+  I18N.apply(document);
+  applyDocMeta();
+  initLangMenu();
 
   document.querySelectorAll('[data-season]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -224,6 +343,22 @@
   $('#legendary').addEventListener('change', (e) => {
     state.legendary = e.target.checked;
     render();
+  });
+  const access = { zoneSecret: 'secret', zoneSewer: 'sewer', zoneDesert: 'desert', zoneWitch: 'witch' };
+  Object.entries(access).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.checked = state.access[key];
+    el.addEventListener('change', (e) => {
+      state.access[key] = e.target.checked;
+      try {
+        const url = new URL(location.href);
+        if (state.access[key]) url.searchParams.set(key, '1');
+        else url.searchParams.delete(key);
+        history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      } catch (e2) { /* file:// */ }
+      render();
+    });
   });
 
   render();

@@ -36,7 +36,7 @@
   font-size: 12px;
   padding: 4px 6px;
 }
-.fish-legendary { font-size: 12px; font-weight: 700; }
+.fish-legendary, .fish-witch { font-size: 12px; font-weight: 700; }
 
 .fish-layout {
   display: grid;
@@ -171,3 +171,9 @@
   .fish-list { grid-template-columns: 1fr; }
   .zone-head h2 { font-size: 25px; }
 }
+.fish-access { margin: 0 0 14px; border-bottom: 1.5px solid var(--ink); padding: 8px 0 10px; font-size: 12px; }
+.fish-access summary { cursor: pointer; font-weight: 700; }
+.fish-access-grid { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 7px; }
+.fish-access-grid .switch { font-size: 11.5px; }
+.fish-access-grid small { color: var(--muted); font-size: 10px; }
+

@@ -1,37 +1,57 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>¿Dónde pesco hoy? · Stardew Valley 1.6</title>
-  <meta name="description" content="Mapa de pesca de Stardew Valley 1.6: qué peces salen en cada zona según estación, clima y hora, y dónde están los más caros.">
+  <title>Where do I fish today? · Stardew Valley 1.6</title>
+  <meta name="description" content="Stardew Valley 1.6 fishing map: which fish spawn in each area by season, weather and time, and where the most valuable ones are.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FBF6EC">
   <link rel="canonical" href="https://winkyrat.github.io/stardew-crops/fishing/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="¿Dónde pesco hoy? · Stardew Valley 1.6">
-  <meta property="og:description" content="Mapa de pesca: qué peces salen en cada zona según estación, clima y hora, y dónde están los más caros.">
+  <meta property="og:title" content="Where do I fish today? · Stardew Valley 1.6">
+  <meta property="og:description" content="Fishing map: which fish spawn in each area by season, weather and time, and where the most valuable ones are.">
   <meta property="og:url" content="https://winkyrat.github.io/stardew-crops/fishing/">
   <meta property="og:image" content="https://winkyrat.github.io/stardew-crops/assets/fishing/world-spring.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261128j">
-  <link rel="stylesheet" href="../assets/fishing/fishing.css?v=20261201d">
+  <link rel="stylesheet" href="../assets/style.css?v=20261128l">
+  <link rel="stylesheet" href="../assets/fishing/fishing.css?v=20261201f">
 </head>
 <body>
 <div class="paper fishing-paper">
   <header class="masthead">
     <div class="masthead-top">
-      <span>cuaderno de pesca · stardew valley 1.6</span>
-      <span class="kicker-right">datos de la wiki, revisados</span>
+      <span data-i18n="fish.brand">fishing notebook · stardew valley 1.6</span>
+      <div class="masthead-right">
+        <span class="kicker-right" data-i18n="kicker">wiki data</span>
+        <div class="lang-picker">
+          <span class="lang-picker-label" id="langLabel" data-i18n="label.lang">Language</span>
+          <div class="lang-menu">
+            <button type="button" class="lang-button" id="langButton" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English">
+              <img class="lang-flag" id="langCurrentFlag" src="../assets/flags/en.png" alt="" width="22" height="15">
+              <span class="lang-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="lang-list" id="langList" role="listbox" aria-labelledby="langLabel" hidden>
+              <li class="lang-option" role="option" data-lang="es" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/es.png" alt="" width="22" height="15"><span>Español</span></li>
+              <li class="lang-option" role="option" data-lang="en" aria-selected="true" tabindex="-1"><img class="lang-flag" src="../assets/flags/en.png" alt="" width="22" height="15"><span>English</span></li>
+              <li class="lang-option" role="option" data-lang="it" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/it.png" alt="" width="22" height="15"><span>Italiano</span></li>
+              <li class="lang-option" role="option" data-lang="fr" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/fr.png" alt="" width="22" height="15"><span>Français</span></li>
+              <li class="lang-option" role="option" data-lang="de" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/de.png" alt="" width="22" height="15"><span>Deutsch</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="title-row">
       <div>
-        <h1>¿Dónde pesco <em>hoy</em>?</h1>
-        <p class="dek">Elegí estación, clima y hora. El mapa marca la zona con el pez más caro disponible. Los precios son por captura.</p>
+        <h1 data-i18n-html="fish.titleHtml">Where do I fish <em>today</em>?</h1>
+        <p class="dek" data-i18n="fish.dek">Pick season, weather and time. The map marks the area with the most valuable fish available. Prices are per catch.</p>
       </div>
       <div class="title-doodle">
         <img src="../assets/fishing/fish/128.png" alt="">
@@ -42,47 +62,57 @@
 
   <main>
     <div class="fish-controls">
-      <div class="season-tabs" role="tablist" aria-label="Estación">
-        <button class="season-tab is-active" data-season="spring" style="--tab:#DCE8D2;--tab-ink:#4F6A47">Primavera</button>
-        <button class="season-tab" data-season="summer" style="--tab:#F8E6B8;--tab-ink:#7A5B1E">Verano</button>
-        <button class="season-tab" data-season="fall" style="--tab:#F5D3C4;--tab-ink:#8A4A36">Otoño</button>
-        <button class="season-tab" data-season="winter" style="--tab:#D8E6EC;--tab-ink:#3F6270">Invierno</button>
+      <div class="season-tabs" role="tablist" aria-label="Season" data-i18n-aria="aria.season">
+        <button class="season-tab is-active" data-season="spring" style="--tab:#DCE8D2;--tab-ink:#4F6A47" data-i18n="season.spring">Spring</button>
+        <button class="season-tab" data-season="summer" style="--tab:#F8E6B8;--tab-ink:#7A5B1E" data-i18n="season.summer">Summer</button>
+        <button class="season-tab" data-season="fall" style="--tab:#F5D3C4;--tab-ink:#8A4A36" data-i18n="season.fall">Fall</button>
+        <button class="season-tab" data-season="winter" style="--tab:#D8E6EC;--tab-ink:#3F6270" data-i18n="season.winter">Winter</button>
       </div>
 
-      <div class="fish-weather" role="tablist" aria-label="Clima">
-        <button class="weather-tab is-active" data-weather="sun">Sol</button>
-        <button class="weather-tab" data-weather="rain">Lluvia</button>
+      <div class="fish-weather" role="tablist" aria-label="Weather" data-i18n-aria="fish.weather">
+        <button class="weather-tab is-active" data-weather="sun" data-i18n="fish.sun">Sun</button>
+        <button class="weather-tab" data-weather="rain" data-i18n="fish.rain">Rain</button>
       </div>
 
       <label class="fish-time">
-        <span>Hora <output id="timeOut">12:00</output></span>
-        <input id="time" type="range" min="360" max="1500" step="60" value="720" aria-label="Hora del día">
+        <span><span data-i18n="fish.time">Time</span> <output id="timeOut">12:00</output></span>
+        <input id="time" type="range" min="360" max="1500" step="60" value="720" aria-label="Time of day">
       </label>
 
       <label class="fish-perk">
-        <span>Profesión</span>
+        <span data-i18n="fish.profession">Profession</span>
         <select id="profession">
-          <option value="none">Sin profesión</option>
-          <option value="fisher">Pescador +25%</option>
-          <option value="angler">Angler +50%</option>
+          <option value="none" data-i18n="fish.none">No profession</option>
+          <option value="fisher" data-i18n="fish.fisher">Fisher +25%</option>
+          <option value="angler" data-i18n="fish.angler">Angler +50%</option>
         </select>
       </label>
 
-      <label class="switch fish-legendary"><input type="checkbox" id="legendary"> <span>Legendarios</span></label>
+      <label class="switch fish-legendary"><input type="checkbox" id="legendary"> <span data-i18n="fish.legendary">Legendaries</span></label>
     </div>
 
+    <details class="fish-access">
+      <summary data-i18n="fish.access.title">Locked areas</summary>
+      <div class="fish-access-grid">
+        <label class="switch"><input type="checkbox" id="zoneSecret"> <span data-i18n="fish.zone.secret">Secret Woods</span> <small data-i18n="fish.req.secret">Steel axe</small></label>
+        <label class="switch"><input type="checkbox" id="zoneSewer"> <span data-i18n="fish.zone.sewer">Sewers</span> <small data-i18n="fish.req.sewer">Rusty key · 60 donations</small></label>
+        <label class="switch"><input type="checkbox" id="zoneDesert"> <span data-i18n="fish.zone.desert">Desert</span> <small data-i18n="fish.req.desert">Bus · 40,000g</small></label>
+        <label class="switch"><input type="checkbox" id="zoneWitch"> <span data-i18n="fish.zone.witch">Witch's Swamp</span> <small data-i18n="fish.req.witch">Dark talisman</small></label>
+      </div>
+    </details>
+
     <div class="fish-layout">
-      <section class="fish-map-card" aria-label="Mapa de pesca">
+      <section class="fish-map-card" aria-label="Fishing map">
         <div class="map-frame">
-          <img id="mapImage" src="../assets/fishing/world-spring.png" alt="Mapa de Stardew Valley">
+          <img id="mapImage" src="../assets/fishing/world-spring.png" alt="Stardew Valley map">
           <div class="pins" id="pins"></div>
         </div>
-        <p class="map-note">El mapa cambia con la estación. El brillo dorado marca la zona con el pez más caro ahora.</p>
+        <p class="map-note" data-i18n="fish.mapNote">The map changes with the season. The gold glow marks the area with the most valuable fish right now.</p>
       </section>
 
       <aside class="fish-side">
         <div class="fish-best">
-          <span class="podium-kicker">mejor ahora</span>
+          <span class="podium-kicker" data-i18n="fish.best">best now</span>
           <h2 id="bestZone">—</h2>
           <p id="bestFish">—</p>
         </div>
@@ -93,20 +123,42 @@
     <section class="fish-zone" id="zonePanel" aria-live="polite"></section>
 
     <div class="fish-help">
-      <h2>Cómo leerlo</h2>
-      <p>El clima no se puede saber de antemano: va con la semilla de cada partida. La página usa el clima que elijas. El TV del juego te dice el de mañana.</p>
-      <p>Los precios son la venta base de cada pez. No incluyen calidad ni cangrejos. La dificultad es la de la barra de pesca.</p>
-      <p><a href="../">Volver a la calculadora de cultivos</a></p>
+      <h2 data-i18n="fish.howTitle">How to read it</h2>
+      <p data-i18n="fish.how1">Weather cannot be known in advance: it follows each save’s seed. The page uses the weather you pick. The in-game TV shows tomorrow’s.</p>
+      <p data-i18n="fish.how2">Prices are each fish’s base sale value. They do not include quality or crab pots. Difficulty is the fishing bar’s.</p>
+      <p><a href="../" data-i18n="fish.backCalc">Back to the crop calculator</a></p>
     </div>
   </main>
 
   <footer>
-    <span>Hecho a mano con datos de la Stardew Valley Wiki. Versión 1.6.</span>
-    <span>Stardew Valley es de ConcernedApe. Página de fans, sin fines comerciales.</span>
+    <nav class="footer-nav" aria-label="Sections" data-i18n-aria="aria.sections">
+      <a href="../" data-i18n="fish.backCalc">Back to the crop calculator</a>
+      <a href="../privacidad.html" data-i18n="consent.more">Privacy</a>
+    </nav>
+    <div class="footer-langs">
+      <a href="?lang=es" hreflang="es" lang="es">Español</a>
+      <a href="?lang=en" hreflang="en" lang="en">English</a>
+      <a href="?lang=it" hreflang="it" lang="it">Italiano</a>
+      <a href="?lang=fr" hreflang="fr" lang="fr">Français</a>
+      <a href="?lang=de" hreflang="de" lang="de">Deutsch</a>
+    </div>
+    <span data-i18n="fish.footer1">Handmade with data from the Stardew Valley Wiki. Version 1.6.</span>
+    <span data-i18n="fish.footer2">Stardew Valley belongs to ConcernedApe. Fan page, non-commercial.</span>
   </footer>
 </div>
 
-<script src="../assets/fishing/fish-data.js?v=20261201d"></script>
-<script src="../assets/fishing/fishing.js?v=20261201d"></script>
+<aside class="consent" id="consentBanner" role="region" aria-label="Analytics" data-i18n-aria="consent.label" hidden>
+  <p data-i18n="consent.text">I count visits with Google Analytics to see which sections get used. No ads, no selling data. Accept?</p>
+  <div class="consent-actions">
+    <button type="button" class="consent-btn is-primary" id="consentAccept" data-i18n="consent.accept">Accept</button>
+    <button type="button" class="consent-btn" id="consentReject" data-i18n="consent.reject">Essential only</button>
+    <a class="consent-link" href="../privacidad.html" data-i18n="consent.more">Privacy</a>
+  </div>
+</aside>
+
+<script src="../assets/i18n.js?v=20261128l"></script>
+<script src="../assets/fishing/fish-data.js?v=20261201f"></script>
+<script src="../assets/fishing/fishing.js?v=20261201f"></script>
+<script src="../assets/analytics.js?v=20261128l"></script>
 </body>
 </html>
