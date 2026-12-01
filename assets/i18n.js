@@ -51,7 +51,7 @@ const I18N = (() => {
     'perk.title': ['Profesiones', 'Professions', 'Professioni', 'Métiers', 'Berufe'],
     'perk.tiller': ['Tiller · +10% crudo', 'Tiller · +10% raw', 'Tiller · +10% crudo', 'Tiller · +10% brut', 'Tiller · +10% roh'],
     'perk.artisan': ['Artisan · +40% procesado', 'Artisan · +40% processed', 'Artisan · +40% lavorato', 'Artisan · +40% transformé', 'Artisan · +40% verarbeitet'],
-    'perk.note': ['Tiller pide nivel 5. Artisan pide nivel 10 y Tiller.', 'Tiller needs level 5. Artisan needs level 10 and Tiller.', 'Tiller richiede livello 5. Artisan richiede livello 10 e Tiller.', 'Tiller demande le niveau 5. Artisan demande le niveau 10 et Tiller.', 'Tiller braucht Stufe 5. Artisan braucht Stufe 10 und Tiller.'],
+    'perk.note': ['Marcá las que tengas. Artisan requiere Tiller.', 'Check the ones you have. Artisan requires Tiller.', 'Segna quelle che hai. Artisan richiede Tiller.', 'Cochez celles que vous avez. Artisan exige Tiller.', 'Markiere, was du hast. Artisan braucht Tiller.'],
     'plant.perkCompare': ['Sin profesiones: {base}. Con profesiones: {now} (+{delta}).', 'Without professions: {base}. With professions: {now} (+{delta}).', 'Senza professioni: {base}. Con professioni: {now} (+{delta}).', 'Sans métiers : {base}. Avec métiers : {now} (+{delta}).', 'Ohne Berufe: {base}. Mit Berufen: {now} (+{delta}).'],
     'qualityNote.initial': ['Calidad esperada; el procesado usa el precio base.', 'Expected quality; processing uses the base price.', 'Qualità attesa; la lavorazione usa il prezzo base.', 'Qualité attendue ; la transformation utilise le prix de base.', 'Erwartete Qualität; die Verarbeitung nutzt den Grundpreis.'],
 

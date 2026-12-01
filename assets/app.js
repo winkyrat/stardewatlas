@@ -84,8 +84,6 @@
   else if (q.has('farmLevel')) state.currentXp = state.farmLevel > 0 ? Calc.FARMING_XP[state.farmLevel - 1] : 0;
   if (q.get('tiller') === '1') state.tiller = true;
   if (q.get('artisan') === '1') { state.artisan = true; state.tiller = true; }
-  if (state.farmLevel < 5) state.tiller = false;
-  if (state.farmLevel < 10) state.artisan = false;
   if (q.has('target') && Number.isFinite(Number(q.get('target')))) state.targetLevel = Math.max(1, Math.min(10, Number(q.get('target'))));  if (q.get('plant')) {
     q.get('plant').split(',').forEach((part) => {
       const [id, n, pd] = part.split(':');
@@ -1569,18 +1567,16 @@
   }
 
   function syncPerkControls() {
-    if (state.farmLevel < 5) state.tiller = false;
-    if (state.farmLevel < 10) state.artisan = false;
     if (!state.tiller) state.artisan = false;
     const tiller = $('#perkTiller');
     const artisan = $('#perkArtisan');
     if (tiller) {
       tiller.checked = state.tiller;
-      tiller.disabled = state.farmLevel < 5;
+      tiller.disabled = false;
     }
     if (artisan) {
       artisan.checked = state.artisan;
-      artisan.disabled = state.farmLevel < 10 || !state.tiller;
+      artisan.disabled = false;
     }
   }
 
