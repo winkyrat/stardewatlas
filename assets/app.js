@@ -1825,12 +1825,14 @@
       if (list.hidden) return;
       list.hidden = true;
       btn.setAttribute('aria-expanded', 'false');
+      wrap.closest('.lp-inputs')?.classList.remove('cselect-open');
       if (focus) btn.focus({ preventScroll: true });
     };
 
     const open = (direction) => {
       list.hidden = false;
       btn.setAttribute('aria-expanded', 'true');
+      wrap.closest('.lp-inputs')?.classList.add('cselect-open');
       const rect = btn.getBoundingClientRect();
       list.classList.toggle('is-up', rect.bottom + 320 > window.innerHeight && rect.top > 320);
       const options = [...list.children];

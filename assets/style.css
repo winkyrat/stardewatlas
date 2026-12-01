@@ -1818,3 +1818,9 @@ button,
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* El menú del cultivo debe quedar por encima del selector de secciones. */
+.lp-inputs.cselect-open {
+  position: relative;
+  z-index: 90;
+}
