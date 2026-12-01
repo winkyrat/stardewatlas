@@ -22,6 +22,17 @@
     { id: 'witch', x: 8, y: 55 },
   ];
 
+  const ZONE_COLORS = {
+    beach: ['#F7E3B8', '#8A6420'],
+    river: ['#CDE6F2', '#2F6075'],
+    lake: ['#CBE3DA', '#2F5C4E'],
+    forest: ['#D7E6C5', '#456B36'],
+    secret: ['#BBD4A8', '#31502A'],
+    sewer: ['#D8D1C7', '#5C5348'],
+    desert: ['#F0D8A8', '#7A5B1E'],
+    witch: ['#E0CDEA', '#5B3E6B'],
+  };
+
   const MAPS = {
     spring: '../assets/fishing/world-spring.png',
     summer: '../assets/fishing/world-summer.png',
@@ -269,18 +280,38 @@
           label: `${formatHour(start)}–${formatHour(start + 120)}`,
           zone: zones.find((z) => z.id === best.zoneId),
           ev: best.evCast,
+          evCatch: best.evCatch,
+          rate: best.caught,
           top: best.top,
         });
       }
       routeCache = { key, slots };
     }
-    el.innerHTML = routeCache.slots.map((s) => `
-      <button type="button" class="route-card" data-route-time="${s.mid}" data-route-zone="${s.zone.id}">
+    const used = [];
+    for (const s of routeCache.slots) if (!used.some((z) => z.id === s.zone.id)) used.push(s.zone);
+    const legend = $('#routeLegend');
+    if (legend) {
+      legend.innerHTML = used.map((z) => {
+        const [zc, zi] = ZONE_COLORS[z.id] || ['#FFFDF8', '#33302B'];
+        return `<span class="route-key" style="--zc:${zc};--zi:${zi}"><i></i>${zoneName(z)}</span>`;
+      }).join('');
+    }
+    const scroller = el.parentElement;
+    const keepScroll = scroller ? scroller.scrollLeft : 0;
+    el.innerHTML = routeCache.slots.map((s) => {
+      const [zc, zi] = ZONE_COLORS[s.zone.id] || ['#FFFDF8', '#33302B'];
+      const active = state.minutes >= s.start && state.minutes < s.start + 120;
+      const title = `${zoneName(s.zone)} · ${money(s.ev)} ${t('fish.perCast')} · ${money(s.evCatch)} ${t('fish.perCatch')} · ${pct(s.rate)} ${t('fish.catchRate')}${s.top ? ' · ' + fishName(s.top.f) + ' ' + pct(s.top.P) : ''}`;
+      return `<button type="button" class="route-seg${active ? ' is-active' : ''}" style="--zc:${zc};--zi:${zi}" data-route-time="${s.mid}" data-route-zone="${s.zone.id}" title="${title}">
         <span class="route-time">${s.label}</span>
-        <b>${zoneName(s.zone)}</b>
+        <span class="route-rate">${pct(s.rate)}</span>
+        <span class="route-zone">${zoneName(s.zone)}</span>
         <span class="route-ev">${money(s.ev)}<small>/${t('fish.perCast')}</small></span>
-        <small>${s.top ? fishName(s.top.f) + ' · ' + pct(s.top.P) : '—'}</small>
-      </button>`).join('');
+        <span class="route-catch">${money(s.evCatch)} ${t('fish.perCatch')}</span>
+        <span class="route-target">${s.top ? fishName(s.top.f) + ' · ' + pct(s.top.P) : '—'}</span>
+      </button>`;
+    }).join('');
+    if (scroller) scroller.scrollLeft = keepScroll;
     el.querySelectorAll('[data-route-zone]').forEach((b) => {
       b.addEventListener('click', () => {
         state.minutes = Number(b.dataset.routeTime);
