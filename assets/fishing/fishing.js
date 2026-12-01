@@ -12,14 +12,14 @@
   const SPAWN = window.FISH_SPAWN || {};
 
   const ZONES = [
-    { id: 'beach', x: 69, y: 83 },
-    { id: 'river', x: 57, y: 55 },
-    { id: 'lake', x: 77, y: 20 },
-    { id: 'forest', x: 33, y: 62 },
-    { id: 'secret', x: 18, y: 74 },
-    { id: 'sewer', x: 26, y: 84 },
-    { id: 'desert', x: 13, y: 13 },
-    { id: 'witch', x: 8, y: 55 },
+    { id: 'beach', x: 69, y: 92.2 },
+    { id: 'river', x: 57, y: 61.1 },
+    { id: 'lake', x: 77, y: 22.2 },
+    { id: 'forest', x: 33, y: 68.9 },
+    { id: 'secret', x: 18, y: 82.2 },
+    { id: 'sewer', x: 26, y: 93.3 },
+    { id: 'desert', x: 13, y: 14.4 },
+    { id: 'witch', x: 8, y: 61.1 },
   ];
 
   const ZONE_COLORS = {
@@ -34,10 +34,10 @@
   };
 
   const MAPS = {
-    spring: '../assets/fishing/world-spring.png',
-    summer: '../assets/fishing/world-summer.png',
-    fall: '../assets/fishing/world-fall.png',
-    winter: '../assets/fishing/world-winter.png',
+    spring: '../assets/fishing/world-spring.png?v=20261201p',
+    summer: '../assets/fishing/world-summer.png?v=20261201p',
+    fall: '../assets/fishing/world-fall.png?v=20261201p',
+    winter: '../assets/fishing/world-winter.png?v=20261201p',
   };
 
   const state = {
