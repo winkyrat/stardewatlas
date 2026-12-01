@@ -58,12 +58,38 @@ html[data-theme="dark"] body {
 html[data-theme="dark"] .theme-option[aria-pressed="true"] { background: var(--sky); color: #1B2830; }
 .theme-icon { display: block; }
 
-/* Controles con fondo pastel: el texto sigue siendo tinta oscura. */
-html[data-theme="dark"] .weather-tab { color: #2B2721; }
-html[data-theme="dark"] .route-seg { color: #2B2721; }
-html[data-theme="dark"] .route-seg .route-target { color: #2B2721; }
+/* Estaciones activas: superficies oscuras teñidas, texto claro. */
+html[data-theme="dark"] .season-tab[data-season="spring"].is-active { background: #2F3D2B; color: #C9E0BD; }
+html[data-theme="dark"] .season-tab[data-season="summer"].is-active { background: #3C3320; color: #F3D99A; }
+html[data-theme="dark"] .season-tab[data-season="fall"].is-active { background: #3E2C2A; color: #F2B3AD; }
+html[data-theme="dark"] .season-tab[data-season="winter"].is-active { background: #22333B; color: #B7D8EA; }
+
+/* Clima: tintes oscuros en reposo y acento claro cuando está activo. */
+html[data-theme="dark"] .weather-tab { background: var(--paper-2); color: var(--ink); }
+html[data-theme="dark"] .weather-tab[data-weather="sun"] { background: #3C3320; color: #F3D99A; }
+html[data-theme="dark"] .weather-tab[data-weather="rain"] { background: #1F303B; color: #B7D8EA; }
+html[data-theme="dark"] .weather-tab[data-weather="sun"]:hover { background: #4A3E27; }
+html[data-theme="dark"] .weather-tab[data-weather="rain"]:hover { background: #284050; }
+html[data-theme="dark"] .weather-tab[data-weather="sun"].is-active { background: #D8B96A; color: #2B2110; }
+html[data-theme="dark"] .weather-tab[data-weather="rain"].is-active { background: #8DB6CA; color: #10202A; }
+html[data-theme="dark"] .weather-tab[data-weather="sun"].is-active:hover { background: #E2C77A; }
+html[data-theme="dark"] .weather-tab[data-weather="rain"].is-active:hover { background: #9DC2D3; }
+
+/* Ruta del día: tarjetas teñidas con el color de zona, texto de tinta clara. */
+html[data-theme="dark"] .route-seg {
+  background: var(--paper-3);
+  background: color-mix(in srgb, var(--zc) 38%, var(--paper));
+  color: var(--ink);
+}
+html[data-theme="dark"] .route-seg .route-time,
+html[data-theme="dark"] .route-seg .route-zone,
+html[data-theme="dark"] .route-seg .route-target { color: var(--ink); }
 html[data-theme="dark"] .route-seg .route-catch,
-html[data-theme="dark"] .route-seg .route-ev small { color: rgba(43, 39, 33, .72); }
+html[data-theme="dark"] .route-seg .route-ev small { color: var(--muted); }
+html[data-theme="dark"] .route-rate { color: var(--ink); background: rgba(241, 231, 214, .10); }
+html[data-theme="dark"] .route-seg::before { background: var(--zc); }
+html[data-theme="dark"] .route-seg.is-active { box-shadow: inset 0 -6px 0 var(--zc); }
+html[data-theme="dark"] .route-key i { border-color: var(--line); }
 
 /* Los SVG de los gráficos usan colores fijos de la versión clara. */
 html[data-theme="dark"] .chart svg [stroke="#E2D7C6"],

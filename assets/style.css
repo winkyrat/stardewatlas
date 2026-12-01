@@ -84,7 +84,8 @@ a { color: var(--blush-ink); text-decoration-thickness: 1px; text-underline-offs
   color: var(--muted);
 }
 
-.kicker-right { text-align: right; }
+.kicker-right { width: 100px; text-align: right; white-space: nowrap; }
+@media (max-width: 760px) { .kicker-right { display: none; } }
 
 /* ---------- selector de idioma ---------- */
 .masthead-right {
@@ -197,6 +198,7 @@ h1 em {
 
 .dek {
   max-width: 62ch;
+  min-height: 4.65em;
   margin: 0;
   color: var(--muted);
   font-size: 16px;
@@ -242,30 +244,28 @@ h1 em {
 .season-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
 
 .season-tab {
+  width: 100px;
   border: 1.5px solid var(--ink);
-  background: var(--tab-soft, transparent);
-  color: var(--tab-ink, var(--ink));
+  background: transparent;
+  color: var(--ink);
   border-radius: 4px;
   padding: 7px 13px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .06em;
+  text-align: center;
   text-transform: uppercase;
   transition: transform .12s ease, background .12s ease;
 }
 
-.season-tab[data-season="spring"] { --tab-soft: #E7F0DF; --tab-hover: #C3D6B4; }
-.season-tab[data-season="summer"] { --tab-soft: #FBF0D2; --tab-hover: #EBCF8A; }
-.season-tab[data-season="fall"] { --tab-soft: #F9E6DE; --tab-hover: #EAB8A3; }
-.season-tab[data-season="winter"] { --tab-soft: #E5F0F4; --tab-hover: #BBD3DD; }
 .season-tab:nth-child(2) { transform: rotate(-1.4deg); }
 .season-tab:nth-child(3) { transform: rotate(1deg); }
 .season-tab:nth-child(4) { transform: rotate(-.6deg); }
-.season-tab:hover { transform: translateY(-1px) rotate(0); background: var(--tab, var(--paper-2)); }
-.season-tab.is-active { background: var(--tab-hover, var(--tab, var(--sage))); color: var(--tab-ink, #fff); }
+.season-tab:hover { transform: translateY(-1px) rotate(0); }
+.season-tab.is-active { background: var(--tab, var(--sage)); color: var(--tab-ink, #fff); }
 
-.day-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.day-control label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.day-control { display: flex; align-items: center; width: 540px; max-width: 100%; gap: 10px; flex-wrap: wrap; }
+.day-control label { display: inline-flex; min-width: 56px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .day-control output { font-family: var(--display); font-size: 24px; font-weight: 700; margin-left: 2px; }
 
 input[type=range] {
@@ -340,11 +340,13 @@ input[type=range]::-moz-range-thumb {
 }
 .process-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
 .process-tab {
+  min-width: 72px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
   border-radius: 3px;
   padding: 4px 8px;
+  text-align: center;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: .03em;
@@ -431,7 +433,9 @@ input[type=range]::-moz-range-thumb {
   -webkit-appearance: none;
   display: inline-flex;
   align-items: baseline;
+  justify-content: center;
   gap: 5px;
+  min-width: 92px;
   font-family: var(--display);
   font-size: 12px;
   font-weight: 700;
@@ -1490,10 +1494,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 
 
 /* ---------- selector de idioma: bandera y menu de papel ---------- */
-.lang-picker { position: relative; gap: 7px; }
+.lang-picker { position: relative; min-width: 128px; gap: 7px; }
 .lang-picker-label {
+  width: 64px;
   font-size: 10px;
   letter-spacing: .12em;
+  text-align: right;
   text-transform: uppercase;
   color: var(--muted);
   white-space: nowrap;
@@ -1502,6 +1508,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .lang-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 56px;
   gap: 7px;
   padding: 4px 9px;
   background: var(--paper-2);

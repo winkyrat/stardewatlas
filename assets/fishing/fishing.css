@@ -18,12 +18,14 @@
 
 .fish-weather { display: flex; gap: 4px; }
 .weather-tab {
+  width: 68px;
   border: 1.5px solid var(--ink);
   border-radius: 4px;
   padding: 6px 12px;
   font-size: 12px;
   font-weight: 700;
   color: var(--ink);
+  text-align: center;
   transition: background .12s ease, transform .12s ease;
 }
 .weather-tab[data-weather="sun"] { background: #FBEFC9; }
@@ -35,7 +37,8 @@
 .weather-tab[data-weather="sun"].is-active:hover { background: #EBC97F; }
 .weather-tab[data-weather="rain"].is-active:hover { background: #8FBBD4; }
 
-.fish-time { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; }
+.fish-time { display: flex; align-items: center; min-width: 274px; gap: 12px; font-size: 12px; font-weight: 700; }
+.fish-time > span { display: inline-flex; align-items: baseline; min-width: 102px; }
 .fish-time output {
   display: inline-block;
   width: 2.6em;
@@ -48,6 +51,7 @@
 }
 .fish-time input { width: 160px; }
 .fish-perk { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.fish-perk > span { width: 110px; }
 .fish-perk select {
   -webkit-appearance: none;
   appearance: none;
@@ -70,6 +74,11 @@
 }
 .fish-perk select:hover { background-color: var(--hover); }
 .fish-perk select:focus-visible { outline: 2px solid var(--blush); outline-offset: 2px; }
+#profession { width: 160px; }
+#fishLevel, #distance { width: 54px; }
+.fish-legendary { min-width: 108px; }
+.fish-perfect { min-width: 82px; }
+.fish-bobber { min-width: 140px; }
 .fish-legendary, .fish-witch { font-size: 12px; font-weight: 700; }
 
 .fish-layout {
