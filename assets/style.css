@@ -1899,3 +1899,65 @@ button,
   outline-offset: 4px;
   border-radius: 4px;
 }
+
+/* Menú de proyectos para mobile. */
+.project-menu { position: relative; display: none; }
+@media (max-width: 899px) { .project-menu { display: block; } }
+.project-menu summary {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper-2);
+  box-shadow: 2px 2px 0 rgba(51, 48, 43, .1);
+  cursor: pointer;
+  list-style: none;
+}
+.project-menu summary::-webkit-details-marker { display: none; }
+.project-menu-caret {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: transform .15s ease;
+}
+.project-menu[open] .project-menu-caret { transform: rotate(225deg) translate(-1px, -1px); }
+.project-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 90;
+  display: flex;
+  gap: 14px;
+  padding: 10px 12px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+.project-pop .project-link { opacity: .55; }
+.project-pop .project-link.is-active,
+.project-pop .project-link:hover { opacity: 1; }
+.project-pop .project-link img { width: 40px; height: 40px; }
+.project-pop .project-link span { font-size: 9px; letter-spacing: .06em; }
+
+/* ---------- mobile: menos ruido, más aire ---------- */
+@media (max-width: 700px) {
+  .title-doodle, .dek { display: none; }
+  .title-row { margin: 10px 0 14px; }
+  .masthead { padding-bottom: 14px; }
+  .season-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .season-tab { width: auto; }
+  .controls { gap: 10px; }
+  .day-control { width: 100%; }
+  .day-control .ruler { display: none; }
+  .switches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .fert-bar, .perk-bar, .guide { display: none; }
+  #notes, .footer-langs { display: none; }
+  .footer-nav a:not([href*="privacidad"]) { display: none; }
+  .process-bar { margin-top: 6px; }
+  footer { margin-top: 16px; }
+}

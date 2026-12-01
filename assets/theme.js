@@ -36,6 +36,16 @@
         if (!stored()) apply(event.matches ? 'dark' : 'light', false);
       });
     }
+    document.addEventListener('click', (event) => {
+      document.querySelectorAll('.project-menu[open]').forEach((menu) => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.project-menu[open]').forEach((menu) => { menu.open = false; });
+      }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

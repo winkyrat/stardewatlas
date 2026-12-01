@@ -348,3 +348,19 @@
   .route-seg { padding: 8px 8px 9px; }
 }
 
+@media (max-width: 700px) {
+  .fish-controls { gap: 10px; padding: 10px 0 12px; }
+  .fish-weather { width: 100%; }
+  .weather-tab { flex: 1; width: auto; }
+  .fish-time { width: 100%; min-width: 0; }
+  .fish-time input { flex: 1; width: auto; }
+  .fish-legendary, .fish-distance, .fish-perfect, .fish-bobber { display: none; }
+  .fish-quality-hint, .fish-ranking, .route-legend, .route-daynight, .map-note { display: none; }
+  .fish-quality-bar { gap: 8px 12px; padding: 9px 0; }
+  .fish-layout { margin-top: 14px; gap: 18px; }
+  .fish-route { margin-top: 20px; padding-top: 10px; }
+  .fish-zone { margin-top: 20px; padding-top: 12px; }
+  .route-catch { display: none; }
+  .fishing-paper .footer-langs { display: none; }
+}
+
