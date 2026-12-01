@@ -1963,10 +1963,17 @@ button,
   .day-control { width: 100%; }
   .day-control .ruler { display: none; }
   .switches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
-  .fert-bar, .perk-bar, .guide { display: none; }
+  .guide { display: none; }
   #notes, .footer-langs { display: none; }
   .footer-nav a:not([href*="privacidad"]) { display: none; }
-  .process-bar { margin-top: 6px; }
+  .process-bar { margin-top: 8px; }
+  .process-note { display: none; }
+  .fert-bar, .perk-bar { align-items: flex-start; gap: 6px 8px; margin-top: 10px; }
+  .fert-bar .process-label, .perk-bar .process-label { flex: 0 0 100%; font-size: 9px; }
+  .fert-bar .process-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 100%; }
+  .fert-bar .process-tab { min-width: 0; padding: 5px 2px; font-size: 9.5px; }
+  .perk-bar .switch { flex: 1 1 160px; min-width: 0; align-items: flex-start; white-space: normal; }
+  .perk-bar .switch span { line-height: 1.2; }
   footer { margin-top: 16px; }
 }
 @media (max-width: 360px) {

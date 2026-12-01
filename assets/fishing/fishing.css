@@ -354,13 +354,26 @@
   .weather-tab { flex: 1; width: auto; }
   .fish-time { width: 100%; min-width: 0; }
   .fish-time input { flex: 1; width: auto; }
-  .fish-legendary, .fish-distance, .fish-perfect, .fish-bobber { display: none; }
   .fish-quality-hint, .fish-ranking, .route-legend, .route-daynight, .map-note { display: none; }
-  .fish-quality-bar { gap: 8px 12px; padding: 9px 0; }
+  .fish-quality-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 9px 0;
+  }
+  .fish-quality-bar .fish-perk { min-width: 0; }
+  .fish-quality-bar .fish-perk > span { width: auto; flex: 1; }
+  .fish-quality-bar .fish-perk select { flex: 0 0 auto; }
+  .fish-quality-out { grid-column: 1 / -1; justify-self: start; }
+  .fish-legendary { width: 100%; min-width: 0; }
   .fish-layout { margin-top: 14px; gap: 18px; }
   .fish-route { margin-top: 20px; padding-top: 10px; }
   .fish-zone { margin-top: 20px; padding-top: 12px; }
   .route-catch { display: none; }
   .fishing-paper .footer-langs { display: none; }
+}
+@media (max-width: 360px) {
+  .fish-quality-bar { grid-template-columns: 1fr; }
 }
 
