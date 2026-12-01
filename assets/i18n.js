@@ -63,6 +63,7 @@ const I18N = (() => {
     'nav.planting': ['Mi plantación', 'My planting', 'La mia piantagione', 'Ma plantation', 'Meine Pflanzung'],
     'nav.xp': ['Nivel', 'Level', 'Livello', 'Niveau', 'Stufe'],    'nav.ledger': ["Tabla","Table","Tabella","Tableau","Tabelle"],
     'nav.notes': ['Cálculo', 'Method', 'Calcolo', 'Calcul', 'Rechnung'],
+    'nav.fishing': ['Pesca', 'Fishing', 'Pesca', 'Pêche', 'Angeln'],
     'nav.verdictTitle': ["Qué plantar hoy","What to plant today","Cosa piantare oggi","Quoi planter aujourd’hui","Was heute pflanzen"],
     'nav.chartsTitle': ['Las cuentas, en dibujo', 'The maths, drawn', 'I conti, disegnati', 'Les calculs, en dessin', 'Die Rechnungen, gezeichnet'],
     'nav.optimizerTitle': ['La parcela óptima', 'The optimal plot', 'L’appezzamento ottimale', 'La parcelle optimale', 'Das optimale Feld'],

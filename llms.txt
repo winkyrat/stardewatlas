@@ -15,6 +15,10 @@ Idiomas: es, en, it, fr, de (`?lang=en`, `?lang=it`, `?lang=fr`, `?lang=de`)
 - Plan de XP hacia un nivel objetivo, calculado desde la plantación del usuario.
 - Programación lineal visible: parcela óptima con tierra y oro, más un optimizador solo con oro.
 
+## Pesca
+
+- https://winkyrat.github.io/stardew-crops/fishing/ — mapa de pesca por estación, clima y hora, con los peces más caros por zona.
+
 ## Datos
 
 Los 41 valores de oro/día y los 44 valores de XP fueron contrastados con la Stardew Valley Wiki. La fórmula de XP es `16·ln(0,018·precio+1)`.

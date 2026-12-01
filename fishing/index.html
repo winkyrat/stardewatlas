@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Dónde pesco hoy? · Stardew Valley 1.6</title>
+  <meta name="description" content="Mapa de pesca de Stardew Valley 1.6: qué peces salen en cada zona según estación, clima y hora, y dónde están los más caros.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FBF6EC">
+  <link rel="canonical" href="https://winkyrat.github.io/stardew-crops/fishing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="¿Dónde pesco hoy? · Stardew Valley 1.6">
+  <meta property="og:description" content="Mapa de pesca: qué peces salen en cada zona según estación, clima y hora, y dónde están los más caros.">
+  <meta property="og:url" content="https://winkyrat.github.io/stardew-crops/fishing/">
+  <meta property="og:image" content="https://winkyrat.github.io/stardew-crops/assets/fishing/world-spring.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261128j">
+  <link rel="stylesheet" href="../assets/fishing/fishing.css?v=20261201d">
+</head>
+<body>
+<div class="paper fishing-paper">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>cuaderno de pesca · stardew valley 1.6</span>
+      <span class="kicker-right">datos de la wiki, revisados</span>
+    </div>
+    <div class="title-row">
+      <div>
+        <h1>¿Dónde pesco <em>hoy</em>?</h1>
+        <p class="dek">Elegí estación, clima y hora. El mapa marca la zona con el pez más caro disponible. Los precios son por captura.</p>
+      </div>
+      <div class="title-doodle">
+        <img src="../assets/fishing/fish/128.png" alt="">
+        <span>1.6</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="fish-controls">
+      <div class="season-tabs" role="tablist" aria-label="Estación">
+        <button class="season-tab is-active" data-season="spring" style="--tab:#DCE8D2;--tab-ink:#4F6A47">Primavera</button>
+        <button class="season-tab" data-season="summer" style="--tab:#F8E6B8;--tab-ink:#7A5B1E">Verano</button>
+        <button class="season-tab" data-season="fall" style="--tab:#F5D3C4;--tab-ink:#8A4A36">Otoño</button>
+        <button class="season-tab" data-season="winter" style="--tab:#D8E6EC;--tab-ink:#3F6270">Invierno</button>
+      </div>
+
+      <div class="fish-weather" role="tablist" aria-label="Clima">
+        <button class="weather-tab is-active" data-weather="sun">Sol</button>
+        <button class="weather-tab" data-weather="rain">Lluvia</button>
+      </div>
+
+      <label class="fish-time">
+        <span>Hora <output id="timeOut">12:00</output></span>
+        <input id="time" type="range" min="360" max="1500" step="60" value="720" aria-label="Hora del día">
+      </label>
+
+      <label class="fish-perk">
+        <span>Profesión</span>
+        <select id="profession">
+          <option value="none">Sin profesión</option>
+          <option value="fisher">Pescador +25%</option>
+          <option value="angler">Angler +50%</option>
+        </select>
+      </label>
+
+      <label class="switch fish-legendary"><input type="checkbox" id="legendary"> <span>Legendarios</span></label>
+    </div>
+
+    <div class="fish-layout">
+      <section class="fish-map-card" aria-label="Mapa de pesca">
+        <div class="map-frame">
+          <img id="mapImage" src="../assets/fishing/world-spring.png" alt="Mapa de Stardew Valley">
+          <div class="pins" id="pins"></div>
+        </div>
+        <p class="map-note">El mapa cambia con la estación. El brillo dorado marca la zona con el pez más caro ahora.</p>
+      </section>
+
+      <aside class="fish-side">
+        <div class="fish-best">
+          <span class="podium-kicker">mejor ahora</span>
+          <h2 id="bestZone">—</h2>
+          <p id="bestFish">—</p>
+        </div>
+        <div class="fish-ranking" id="ranking"></div>
+      </aside>
+    </div>
+
+    <section class="fish-zone" id="zonePanel" aria-live="polite"></section>
+
+    <div class="fish-help">
+      <h2>Cómo leerlo</h2>
+      <p>El clima no se puede saber de antemano: va con la semilla de cada partida. La página usa el clima que elijas. El TV del juego te dice el de mañana.</p>
+      <p>Los precios son la venta base de cada pez. No incluyen calidad ni cangrejos. La dificultad es la de la barra de pesca.</p>
+      <p><a href="../">Volver a la calculadora de cultivos</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <span>Hecho a mano con datos de la Stardew Valley Wiki. Versión 1.6.</span>
+    <span>Stardew Valley es de ConcernedApe. Página de fans, sin fines comerciales.</span>
+  </footer>
+</div>
+
+<script src="../assets/fishing/fish-data.js?v=20261201d"></script>
+<script src="../assets/fishing/fishing.js?v=20261201d"></script>
+</body>
+</html>
