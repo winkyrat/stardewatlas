@@ -169,6 +169,7 @@ const I18N = (() => {
     'table.processTitle': ['Precio por unidad procesada: B = barril, E = encurtidora. Sin Artisan.', 'Price per processed unit: K = keg, P = preserves jar. No Artisan.', 'Prezzo per unità lavorata: B = barile, V = vaso conserve. Senza Artisan.', 'Prix par unité transformée : F = fût, C = conserveuse. Sans Artisan.', 'Preis pro verarbeiteter Einheit: F = Fass, E = Einmachglas. Ohne Artisan.'],
     'table.perGrain': ['/grano', '/grain', '/chicco', '/grain', '/Korn'],
     'table.machineDays': ['{n} días de máquina', '{n} days in machine', '{n} giorni di macchina', '{n} jours de machine', '{n} Tage im Gerät'],
+    'table.artisan': ['Artisan ×1,4', 'Artisan ×1.4', 'Artisan ×1,4', 'Artisan ×1,4', 'Artisan ×1,4'],
     'table.badgeLimited': ['Limitada', 'Limited', 'Limitata', 'Limitée', 'Begrenzt'],
     'table.badgeLimitedTitle': ['Semilla de fuente limitada', 'Seed from a limited source', 'Seme da fonte limitata', 'Graine de source limitée', 'Saatgut aus begrenzter Quelle'],
     'table.badgeYear2': ['Año 2', 'Year 2', 'Anno 2', 'Année 2', 'Jahr 2'],

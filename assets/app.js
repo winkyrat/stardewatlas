@@ -1491,13 +1491,18 @@
       const seed = c.seed.buyable ? (c.seed.cost ? `${fmt(c.seed.cost)}g` : '0g') : '—';
       const grow = `${c.growth}d${c.regrow ? ` +${c.regrow}d` : ''}`;
       const q = r.plan.quality || { regular: 1, silver: 0, gold: 0, iridium: 0, avg: 1 };
-      const proc = ['keg', 'jar'].map((mode) => ({ mode, info: Calc.processInfo(c, mode) })).filter((o) => o.info);
+      const artisanFactor = state.artisan ? 1.4 : 1;
+      const proc = ['keg', 'jar'].map((mode) => {
+        const info = Calc.processInfo(c, mode);
+        return info ? { mode, info: { ...info, price: info.price * artisanFactor } } : null;
+      }).filter(Boolean);
       const procHtml = proc.length
         ? proc.map(({ mode, info }) => {
           const price = info.inputCount > 1 ? `${fmtG(info.price)}${T('table.perGrain')}` : fmtG(info.price);
           const name = T(mode === 'keg' ? 'proc.keg' : 'plant.jarShort');
           const product = processName(mode);
-          return `<span class="proc-line ${state.process === mode ? 'is-on' : ''}" title="${product}: ${productName(info.product)}, ${price} · ${formulaText(info.formula)} · ${T('table.machineDays', { n: fmt(info.timeDays, 2) })}"><span>${name}</span> <b>${price}</b></span>`;
+          const artisanTitle = state.artisan ? ` · ${T('table.artisan')}` : '';
+          return `<span class="proc-line ${state.process === mode ? 'is-on' : ''}" title="${product}: ${productName(info.product)}, ${price} · ${formulaText(info.formula)} · ${T('table.machineDays', { n: fmt(info.timeDays, 2) })}${artisanTitle}"><span>${name}</span> <b>${price}</b></span>`;
         }).join('')
         : '<span class="muted">—</span>';
       const goldDay = r.cycle ? fmt(r.cycle.goldPerDay, 2) : '—';
