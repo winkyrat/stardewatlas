@@ -1843,3 +1843,54 @@ button,
   position: relative;
   z-index: 90;
 }
+
+/* ---------- rail de proyectos ---------- */
+.project-rail {
+  position: fixed;
+  left: 4px;
+  top: 50%;
+  z-index: 25;
+  display: none;
+  flex-direction: column;
+  gap: 26px;
+  transform: translateY(-50%);
+}
+@media (min-width: 1200px) { .project-rail { display: flex; } }
+@media (min-width: 1450px) { .project-rail { left: 28px; gap: 34px; } }
+.project-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  opacity: .5;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.project-link.is-active,
+.project-link:hover { opacity: 1; }
+.project-link.is-active { color: var(--blush-ink); }
+.project-link:hover { transform: translateY(-2px); }
+.project-link img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.project-link span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+@media (min-width: 1450px) {
+  .project-link img { width: 52px; height: 52px; }
+  .project-link span { font-size: 10.5px; }
+}
+.project-link:focus-visible {
+  outline: 2px solid var(--blush);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
