@@ -236,8 +236,8 @@ h1 em {
 
 .season-tab {
   border: 1.5px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
+  background: var(--tab-soft, transparent);
+  color: var(--tab-ink, var(--ink));
   border-radius: 4px;
   padding: 7px 13px;
   font-size: 12px;
@@ -247,11 +247,15 @@ h1 em {
   transition: transform .12s ease, background .12s ease;
 }
 
+.season-tab[data-season="spring"] { --tab-soft: #E7F0DF; --tab-hover: #C3D6B4; }
+.season-tab[data-season="summer"] { --tab-soft: #FBF0D2; --tab-hover: #EBCF8A; }
+.season-tab[data-season="fall"] { --tab-soft: #F9E6DE; --tab-hover: #EAB8A3; }
+.season-tab[data-season="winter"] { --tab-soft: #E5F0F4; --tab-hover: #BBD3DD; }
 .season-tab:nth-child(2) { transform: rotate(-1.4deg); }
 .season-tab:nth-child(3) { transform: rotate(1deg); }
 .season-tab:nth-child(4) { transform: rotate(-.6deg); }
-.season-tab:hover { transform: translateY(-1px) rotate(0); }
-.season-tab.is-active { background: var(--tab, var(--sage)); color: var(--tab-ink, #fff); }
+.season-tab:hover { transform: translateY(-1px) rotate(0); background: var(--tab, var(--paper-2)); }
+.season-tab.is-active { background: var(--tab-hover, var(--tab, var(--sage))); color: var(--tab-ink, #fff); }
 
 .day-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .day-control label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
