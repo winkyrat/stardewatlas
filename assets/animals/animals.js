@@ -444,8 +444,7 @@
     let best = null;
     DATA.buildings.forEach((b) => {
       DATA.animals.forEach((a) => {
-        if (a.type !== b.type) return;
-        if (a.special && b.cap < 8) return;
+        if (a.type !== b.type || a.special) return;
         const cost = b.cost + a.price;
         if (!best || cost < best.cost) best = { b, a, cost };
       });
@@ -461,8 +460,7 @@
     DATA.animals.forEach((a) => values.set(a.id, statsFor(a)));
     DATA.buildings.forEach((b) => {
       DATA.animals.forEach((a) => {
-        if (a.type !== b.type) return;
-        if (a.special && b.cap < 8) return;
+        if (a.type !== b.type || a.special) return;
         const st = values.get(a.id);
         if (!(st.net > 0)) return;
         for (let n = 1; n <= b.cap; n++) {
