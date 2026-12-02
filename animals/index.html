@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){try{var t=localStorage.getItem('sdv-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <title>Which animal pays? · Stardew Valley 1.6</title>
+  <meta name="description" content="Stardew Valley 1.6 animal calculator: net gold per day, raw vs processed, feed cost and payback for every coop and barn animal.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FBF6EC">
+  <link rel="canonical" href="https://winkyrat.github.io/stardew-crops/animals/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Which animal pays? · Stardew Valley 1.6">
+  <meta property="og:description" content="Compare animals by net gold per day, processed value and payback.">
+  <meta property="og:url" content="https://winkyrat.github.io/stardew-crops/animals/">
+  <meta property="og:image" content="https://winkyrat.github.io/stardew-crops/assets/animals/og-animals.png?v=20261202l">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pastel Stardew Valley notebook with coop and barn animals and the title Which animal pays?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261202l">
+  <link rel="stylesheet" href="../assets/animals/animals.css?v=20261202l">
+  <link rel="stylesheet" href="../assets/theme.css?v=20261202l">
+</head>
+<body>
+<nav class="project-rail" aria-label="Proyectos" data-i18n-aria="project.nav">
+  <a class="project-link" href="../">
+    <img src="../assets/crops/pumpkin.png" alt="">
+    <span data-i18n="project.crops">Crops</span>
+  </a>
+  <a class="project-link" href="../fishing/">
+    <img src="../assets/fishing/fish/128.png" alt="">
+    <span data-i18n="project.fishing">Fishing</span>
+  </a>
+  <a class="project-link is-active" href="./" aria-current="page">
+    <img src="../assets/animals/animal-cow.png" alt="">
+    <span data-i18n="project.animals">Animals</span>
+  </a>
+</nav>
+<div class="paper animals-paper">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span data-i18n="animal.brand">animal notebook · stardew valley 1.6</span>
+      <div class="masthead-right">
+        <span class="kicker-right" data-i18n="kicker">wiki data</span>
+        <div class="theme-toggle" role="group" aria-label="Tema" data-i18n-aria="theme.label">
+          <button type="button" class="theme-option" data-theme="light" aria-pressed="true" aria-label="Día" title="Día" data-i18n-aria="theme.light" data-i18n-title="theme.light">
+            <svg class="theme-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M13.1 2.9l-1.4 1.4M4.3 11.7l-1.4 1.4"/></g></svg>
+          </button>
+          <button type="button" class="theme-option" data-theme="dark" aria-pressed="false" aria-label="Noche" title="Noche" data-i18n-aria="theme.dark" data-i18n-title="theme.dark">
+            <svg class="theme-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <details class="project-menu">
+          <summary aria-label="Proyectos" data-i18n-aria="project.nav"><span class="project-menu-caret" aria-hidden="true"></span></summary>
+          <div class="project-pop">
+            <a class="project-link" href="../">
+              <img src="../assets/crops/pumpkin.png" alt="">
+              <span data-i18n="project.crops">Crops</span>
+            </a>
+            <a class="project-link" href="../fishing/">
+              <img src="../assets/fishing/fish/128.png" alt="">
+              <span data-i18n="project.fishing">Fishing</span>
+            </a>
+            <a class="project-link is-active" href="./" aria-current="page">
+              <img src="../assets/animals/animal-cow.png" alt="">
+              <span data-i18n="project.animals">Animals</span>
+            </a>
+          </div>
+        </details>
+        <div class="lang-picker">
+          <span class="lang-picker-label" id="langLabel" data-i18n="label.lang">Language</span>
+          <div class="lang-menu">
+            <button type="button" class="lang-button" id="langButton" aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English">
+              <img class="lang-flag" id="langCurrentFlag" src="../assets/flags/en.png" alt="" width="22" height="15">
+              <span class="lang-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="lang-list" id="langList" role="listbox" aria-labelledby="langLabel" hidden>
+              <li class="lang-option" role="option" data-lang="es" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/es.png" alt="" width="22" height="15"><span>Español</span></li>
+              <li class="lang-option" role="option" data-lang="en" aria-selected="true" tabindex="-1"><img class="lang-flag" src="../assets/flags/en.png" alt="" width="22" height="15"><span>English</span></li>
+              <li class="lang-option" role="option" data-lang="it" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/it.png" alt="" width="22" height="15"><span>Italiano</span></li>
+              <li class="lang-option" role="option" data-lang="fr" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/fr.png" alt="" width="22" height="15"><span>Français</span></li>
+              <li class="lang-option" role="option" data-lang="de" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/de.png" alt="" width="22" height="15"><span>Deutsch</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="title-row">
+      <div>
+        <h1 data-i18n-html="animal.titleHtml">Which animal <em>pays</em>?</h1>
+        <p class="dek" data-i18n="animal.dek">Compare net gold per day, raw vs processed, feed and payback before filling a coop or barn.</p>
+      </div>
+      <div class="title-doodle animal-doodle">
+        <img src="../assets/animals/animal-pig.png" alt="">
+        <span>1.6</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="animal-controls">
+      <div class="season-tabs" role="group" aria-label="Season" data-i18n-aria="aria.season">
+        <button class="season-tab is-active" data-season="spring" aria-pressed="true" data-i18n="season.spring">Spring</button>
+        <button class="season-tab" data-season="summer" aria-pressed="false" data-i18n="season.summer">Summer</button>
+        <button class="season-tab" data-season="fall" aria-pressed="false" data-i18n="season.fall">Fall</button>
+        <button class="season-tab" data-season="winter" aria-pressed="false" data-i18n="season.winter">Winter</button>
+      </div>
+      <div class="animal-weather" role="group" aria-label="Weather" data-i18n-aria="fish.weather">
+        <button class="weather-tab is-active" data-weather="sun" aria-pressed="true" data-i18n="fish.sun">Sun</button>
+        <button class="weather-tab" data-weather="rain" aria-pressed="false" data-i18n="fish.rain">Rain</button>
+      </div>
+      <label class="animal-field">
+        <span data-i18n="animal.profession">Profession</span>
+        <select id="profession">
+          <option value="none" data-i18n="animal.none">No profession</option>
+          <option value="rancher" data-i18n="animal.rancher">Rancher +20% raw</option>
+          <option value="artisan" data-i18n="animal.artisan">Artisan +40% processed</option>
+        </select>
+      </label>
+      <label class="switch animal-botanist"><input type="checkbox" id="botanist"> <span data-i18n="animal.botanist">Botanist</span></label>
+      <label class="animal-field">
+        <span data-i18n="animal.hay">Hay</span>
+        <select id="hay">
+          <option value="0" data-i18n="animal.hayFree">Free grass</option>
+          <option value="25">25g</option>
+          <option value="50" selected>50g</option>
+        </select>
+      </label>
+      <label class="animal-field">
+        <span data-i18n="animal.friendship">Friendship</span>
+        <select id="hearts">
+          <option value="0">0 ♥</option><option value="1">1 ♥</option><option value="2">2 ♥</option><option value="3">3 ♥</option><option value="4">4 ♥</option><option value="5" selected>5 ♥</option>
+        </select>
+      </label>
+      <label class="animal-field">
+        <span data-i18n="animal.mode">Show</span>
+        <select id="mode">
+          <option value="best" data-i18n="animal.best">Best</option>
+          <option value="raw" data-i18n="animal.raw">Raw</option>
+          <option value="processed" data-i18n="animal.processed">Processed</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="animal-layout">
+      <section class="animal-building-card" aria-labelledby="buildingTitle">
+        <div class="animal-section-head">
+          <h2 id="buildingTitle" data-i18n="animal.buildingTitle">Building plan</h2>
+          <label class="animal-field animal-building-select">
+            <span data-i18n="animal.building">Building</span>
+            <select id="building"></select>
+          </label>
+        </div>
+        <div class="barn-visual">
+          <div class="barn-slots" id="barnSlots"></div>
+          <div class="barn-mix" id="barnMix"></div>
+        </div>
+        <div class="animal-metrics" id="barnMetrics"></div>
+        <p class="animal-warning" id="animalWarning" hidden></p>
+      </section>
+
+      <aside class="animal-best" aria-labelledby="bestTitle">
+        <span class="podium-kicker" data-i18n="animal.bestNow">best now</span>
+        <h2 id="bestTitle">—</h2>
+        <div id="bestAnimal"></div>
+        <div class="animal-top" id="animalTop"></div>
+      </aside>
+    </div>
+
+    <section class="animal-ranking-section" aria-labelledby="rankingTitle">
+      <div class="animal-section-head">
+        <h2 id="rankingTitle" data-i18n="animal.ranking">Animal ranking</h2>
+        <p data-i18n="animal.rankingHint">Sorted by net gold per day after feed.</p>
+      </div>
+      <div class="animal-grid" id="animalGrid"></div>
+    </section>
+
+    <section class="animal-detail" id="animalDetail" aria-live="polite"></section>
+    <section class="animal-plan" id="animalPlan"></section>
+    <p class="animal-assume" data-i18n="animal.assume">Assumes high friendship and mood. Hay cost and machines are calculated separately.</p>
+  </main>
+
+  <footer>
+    <nav class="footer-nav" aria-label="Sections" data-i18n-aria="aria.sections">
+      <a href="../" data-i18n="fish.backCalc">Back to the crop calculator</a>
+      <a href="../fishing/" data-i18n="nav.fishing">Fishing</a>
+      <a href="../privacidad.html" data-i18n="consent.more">Privacy</a>
+    </nav>
+    <div class="footer-langs">
+      <a href="?lang=es" hreflang="es" lang="es">Español</a>
+      <a href="?lang=en" hreflang="en" lang="en">English</a>
+      <a href="?lang=it" hreflang="it" lang="it">Italiano</a>
+      <a href="?lang=fr" hreflang="fr" lang="fr">Français</a>
+      <a href="?lang=de" hreflang="de" lang="de">Deutsch</a>
+    </div>
+    <span data-i18n="fish.footer1">Handmade with data from Stardew Valley 1.6 and the Stardew Valley Wiki.</span>
+    <span data-i18n="fish.footer2">Stardew Valley belongs to ConcernedApe. Fan page, non-commercial.</span>
+  </footer>
+</div>
+
+<aside class="consent" id="consentBanner" role="region" aria-label="Analytics" data-i18n-aria="consent.label" hidden>
+  <p data-i18n="consent.text">I count visits with Google Analytics to see which sections get used. No ads, no selling data. Accept?</p>
+  <div class="consent-actions">
+    <button type="button" class="consent-btn is-primary" id="consentAccept" data-i18n="consent.accept">Accept</button>
+    <button type="button" class="consent-btn" id="consentReject" data-i18n="consent.reject">Essential only</button>
+    <a class="consent-link" href="../privacidad.html" data-i18n="consent.more">Privacy</a>
+  </div>
+</aside>
+
+<script src="../assets/i18n.js?v=20261202l"></script>
+<script src="../assets/theme.js?v=20261202l"></script>
+<script src="../assets/animals/animal-data.js?v=20261202l"></script>
+<script src="../assets/animals/animals.js?v=20261202l"></script>
+<script src="../assets/analytics.js?v=20261128m"></script>
+</body>
+</html>
