@@ -21,7 +21,7 @@ Idiomas: es, en, it, fr, de (`?lang=en`, `?lang=it`, `?lang=fr`, `?lang=de`)
 
 ## Animales
 
-- https://winkyrat.github.io/stardew-crops/animals/ — calculadora de animales: oro neto por día, crudo vs procesado, heno, máquinas necesarias y payback para gallineros y establos.
+- https://winkyrat.github.io/stardew-crops/animals/ — calculadora de animales: oro neto por día, crudo vs procesado, heno, máquinas necesarias y payback para gallineros y establos, más “mi granero” para calcular lo que ya tenés.
 
 ## Datos
 

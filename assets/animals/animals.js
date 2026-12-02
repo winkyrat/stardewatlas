@@ -18,8 +18,10 @@
     hay: 50,
     hearts: 5,
     mode: 'best',
+    sort: 'net',
     building: 'deluxe-barn',
     animal: null,
+    barn: {},
   };
 
   function qualityProbs(friendship) {
@@ -207,12 +209,25 @@
     return n === 1 ? t('animal.machineOne') : t('animal.machineCount', { n });
   }
 
+  function investmentPerSlot(a) {
+    const costs = DATA.buildings.filter((b) => b.type === a.type).map((b) => b.cost / b.cap);
+    return costs.length ? Math.min(...costs) : 0;
+  }
+
+  function roiOf(st) {
+    const invested = st.a.price + investmentPerSlot(st.a);
+    return invested > 0 ? (st.net / invested) * 10000 : 0;
+  }
+
   function card(st) {
     const a = st.a;
     const building = DATA.buildings.find((b) => b.id === a.type) || { n: {} };
     const product = productName(a.product);
     const badge = a.special ? `<span class="animal-badge">${t('animal.special')}</span>` : '';
     const unavailable = a.pig && !pigAvailable() ? `<span class="animal-badge">${t('animal.noTruffles')}</span>` : '';
+    const footRight = state.sort === 'roi'
+      ? `${t('animal.roi')} ${t('animal.roiShort', { n: money(roiOf(st)) })}`
+      : `${t('animal.feedDay')} ${money(st.feed)}`;
     return `<button type="button" class="animal-card${state.animal === a.id ? ' is-selected' : ''}" data-animal="${a.id}">
       <span class="animal-card-top">
         <img src="../assets/animals/animal-${a.id}.png" alt="">
@@ -220,7 +235,7 @@
         <span class="animal-card-net">${money(st.net)}<small>${t('animal.netDay')}</small></span>
       </span>
       <span class="animal-card-meta"><span>${t('animal.raw')} <b>${money(st.rawDay)}</b></span><span>${t('animal.processed')} <b>${money(st.procDay)}</b></span></span>
-      <span class="animal-card-foot"><span>${t('animal.paybackAnimal')} ${paybackText(st.payback)}</span><span>${t('animal.feedDay')} ${money(st.feed)}</span></span>
+      <span class="animal-card-foot"><span>${t('animal.paybackAnimal')} ${paybackText(st.payback)}</span><span>${footRight}</span></span>
     </button>`;
   }
 
@@ -231,7 +246,16 @@
         if (DATA.buildings[i]) opt.textContent = nameOf(DATA.buildings[i]);
       });
     }
+    const asel = $('#barnAnimal');
+    if (asel) {
+      [...asel.options].forEach((opt, i) => {
+        if (DATA.animals[i]) opt.textContent = nameOf(DATA.animals[i]);
+      });
+    }
     const stats = DATA.animals.map(statsFor).sort((a, b) => b.net - a.net);
+    const ranked = state.sort === 'roi' ? [...stats].sort((a, b) => roiOf(b) - roiOf(a)) : stats;
+    const hint = $('#rankingHint');
+    if (hint) hint.textContent = state.sort === 'roi' ? t('animal.roiHint') : t('animal.rankingHint');
     if (!state.animal || !DATA.animals.some((a) => a.id === state.animal)) state.animal = stats[0].a.id;
     const b = DATA.buildings.find((x) => x.id === state.building) || DATA.buildings[0];
     const bs = buildingStats(b);
@@ -260,7 +284,7 @@
       <b>${money(st.net)}</b>
     </div>`).join('');
 
-    $('#animalGrid').innerHTML = stats.map(card).join('');
+    $('#animalGrid').innerHTML = ranked.map(card).join('');
 
     const slots = Array.from({ length: b.cap }, () => `<span class="barn-slot"><img src="../assets/animals/animal-${bs.best.a.id}.png" alt=""></span>`).join('');
     $('#barnSlots').innerHTML = slots;
@@ -280,8 +304,13 @@
     $('#animalWarning').innerHTML = warnings.join('<br>');
     $('#animalWarning').hidden = !warnings.length;
 
+    const planBtn = $('#barnPlan');
+    if (planBtn) planBtn.textContent = t('barn.fillWith', { n: b.cap, animal: nameOf(bs.best.a) });
+
     renderDetail(selected, b);
     renderPlan(selected, b);
+    renderBarn();
+    syncParams();
   }
 
   function primaryProduct(a) {
@@ -351,6 +380,139 @@
     }
     if (a.pig && !pigAvailable()) items.push(t('animal.planNoPig'));
     $('#animalPlan').innerHTML = `<h2>${t('animal.plan')}</h2><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  }
+
+  function barnEntries() {
+    return DATA.animals
+      .filter((a) => (state.barn[a.id] || 0) > 0)
+      .map((a) => ({ a, qty: state.barn[a.id], st: statsFor(a) }));
+  }
+
+  function renderBarn() {
+    const box = $('#barnResults');
+    if (!box) return;
+    const entries = barnEntries();
+    if (!entries.length) {
+      box.innerHTML = `<div class="empty-note"><span class="empty-doodle">+</span><p>${t('barn.empty')}</p></div>`;
+      return;
+    }
+    const count = entries.reduce((s, e) => s + e.qty, 0);
+    const grossRaw = entries.reduce((s, e) => s + e.st.rawDay * e.qty, 0);
+    const grossProc = entries.reduce((s, e) => s + e.st.procDay * e.qty, 0);
+    const feed = entries.reduce((s, e) => s + e.st.feed * e.qty, 0);
+    const net = entries.reduce((s, e) => s + e.st.net * e.qty, 0);
+    const invested = entries.reduce((s, e) => s + e.a.price * e.qty, 0);
+    const mature = entries.reduce((s, e) => s + e.a.mature * e.qty, 0) / count;
+    const payback = net > 0 ? invested / net + mature : Infinity;
+    const machines = new Map();
+    entries.forEach((e) => {
+      if (e.st.kind !== 'processed') return;
+      const product = DATA.products[e.a.product];
+      if (!product || !product.machine) return;
+      const n = machineCount(e.a, e.qty);
+      if (n > 0) machines.set(product.machine, (machines.get(product.machine) || 0) + n);
+    });
+    const machineHtml = machines.size
+      ? [...machines].map(([m, n]) => `${machineName(m)} ×${n}`).join(' · ')
+      : '—';
+    const warning = entries.some((e) => e.a.pig) && !pigAvailable() ? t('animal.pigWarning') : '';
+    const rows = entries.map(({ a, qty, st }) => `
+      <div class="barn-row">
+        <img src="../assets/animals/animal-${a.id}.png" alt="">
+        <div class="barn-row-name">
+          <b>${nameOf(a)}</b>
+          <small>${productName(primaryProduct(a))} · ${money(st.net)} ${t('animal.netDay')}</small>
+        </div>
+        <input class="barn-qty" type="number" min="0" max="999" step="1" value="${qty}" inputmode="numeric" data-barn-qty="${a.id}" aria-label="${t('barn.qty')}: ${nameOf(a)}">
+        <b class="barn-row-total">${money(st.net * qty)}</b>
+        <button type="button" class="barn-remove" data-barn-remove="${a.id}" aria-label="${t('barn.remove', { animal: nameOf(a) })}" title="${t('barn.remove', { animal: nameOf(a) })}">×</button>
+      </div>`).join('');
+    box.innerHTML = `
+      <div class="barn-metrics">
+        <div class="animal-metric"><span>${t('barn.animals')}</span><b>${count}</b></div>
+        <div class="animal-metric"><span>${t('animal.netDay')}</span><b>${money(net)}</b></div>
+        <div class="animal-metric"><span>${t('animal.feedDay')}</span><b>${money(feed)}</b></div>
+        <div class="animal-metric"><span>${t('barn.invested')}</span><b>${money(invested)}</b></div>
+        <div class="animal-metric"><span>${t('animal.paybackAnimal')}</span><b>${paybackText(payback)}</b></div>
+        <div class="animal-metric"><span>${t('animal.machines')}</span><b class="barn-machines">${machineHtml}</b></div>
+      </div>
+      <p class="barn-split">${t('barn.split', { raw: money(grossRaw), proc: money(grossProc) })}</p>
+      ${warning ? `<p class="animal-warning">${warning}</p>` : ''}
+      <div class="barn-list">${rows}</div>`;
+  }
+
+  function syncParams() {
+    try {
+      const url = new URL(location.href);
+      const p = url.searchParams;
+      const put = (k, v, def) => {
+        if (v === undefined || v === null || String(v) === String(def)) p.delete(k);
+        else p.set(k, v);
+      };
+      put('season', state.season, 'spring');
+      put('weather', state.weather, 'sun');
+      put('prof', state.profession, 'none');
+      put('bot', state.botanist ? '1' : '0', '0');
+      put('hay', state.hay, 50);
+      put('hearts', state.hearts, 5);
+      put('mode', state.mode, 'best');
+      put('sort', state.sort, 'net');
+      put('building', state.building, 'deluxe-barn');
+      put('animal', state.animal || '', '');
+      const barn = Object.keys(state.barn)
+        .filter((k) => state.barn[k] > 0)
+        .map((k) => `${k}:${state.barn[k]}`)
+        .join(',');
+      put('barn', barn, '');
+      document.querySelectorAll('.footer-langs a').forEach((link) => {
+        const lang = link.getAttribute('hreflang');
+        if (!lang) return;
+        const params = new URLSearchParams(p.toString());
+        params.set('lang', lang);
+        link.href = `${url.pathname}?${params.toString()}`;
+      });
+      history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch (e) { /* file:// */ }
+  }
+
+  function applyParams() {
+    const pick = (key, allowed, def) => {
+      const v = q.get(key);
+      return allowed.includes(v) ? v : def;
+    };
+    state.season = pick('season', ['spring', 'summer', 'fall', 'winter'], 'spring');
+    state.weather = pick('weather', ['sun', 'rain'], 'sun');
+    state.profession = pick('prof', ['none', 'rancher', 'artisan'], 'none');
+    state.mode = pick('mode', ['best', 'raw', 'processed'], 'best');
+    state.sort = pick('sort', ['net', 'roi'], 'net');
+    state.hay = Number(pick('hay', ['0', '25', '50'], '50'));
+    state.hearts = Number(pick('hearts', ['0', '1', '2', '3', '4', '5'], '5'));
+    state.botanist = q.get('bot') === '1';
+    const b = q.get('building');
+    if (b && DATA.buildings.some((x) => x.id === b)) state.building = b;
+    const a = q.get('animal');
+    if (a && DATA.animals.some((x) => x.id === a)) state.animal = a;
+    const barn = q.get('barn');
+    if (barn) {
+      barn.split(',').forEach((part) => {
+        const [id, n] = part.split(':');
+        if (!DATA.animals.some((x) => x.id === id)) return;
+        const qty = Math.max(0, Math.min(999, parseInt(n, 10) || 0));
+        if (qty > 0) state.barn[id] = qty;
+      });
+    }
+  }
+
+  function applyControls() {
+    const set = (id, v) => { const el = $(`#${id}`); if (el) el.value = v; };
+    set('profession', state.profession);
+    set('hay', String(state.hay));
+    set('hearts', String(state.hearts));
+    set('mode', state.mode);
+    set('sort', state.sort);
+    set('building', state.building);
+    const bot = $('#botanist');
+    if (bot) bot.checked = state.botanist;
   }
 
   function applyDocMeta() {
@@ -473,6 +635,7 @@
     return 'en';
   })();
   I18N.setLang(q.get('lang') || saved || browser);
+  applyParams();
 
   const bsel = $('#building');
   DATA.buildings.forEach((b) => {
@@ -481,7 +644,14 @@
     opt.textContent = nameOf(b);
     bsel.appendChild(opt);
   });
-  bsel.value = state.building;
+  const asel = $('#barnAnimal');
+  DATA.animals.forEach((a) => {
+    const opt = document.createElement('option');
+    opt.value = a.id;
+    opt.textContent = nameOf(a);
+    asel.appendChild(opt);
+  });
+  applyControls();
 
   I18N.apply(document);
   applyDocMeta();
@@ -498,7 +668,57 @@
   $('#hay').addEventListener('change', (e) => { state.hay = Number(e.target.value); render(); });
   $('#hearts').addEventListener('change', (e) => { state.hearts = Number(e.target.value); render(); });
   $('#mode').addEventListener('change', (e) => { state.mode = e.target.value; render(); });
+  $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
   $('#building').addEventListener('change', (e) => { state.building = e.target.value; render(); });
+  $('#resetAll').addEventListener('click', () => {
+    state.season = 'spring';
+    state.weather = 'sun';
+    state.profession = 'none';
+    state.botanist = false;
+    state.hay = 50;
+    state.hearts = 5;
+    state.mode = 'best';
+    state.sort = 'net';
+    state.building = 'deluxe-barn';
+    state.animal = null;
+    state.barn = {};
+    applyControls();
+    render();
+  });
+  $('#barnForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = $('#barnAnimal').value;
+    const qty = Math.max(1, Math.min(999, Math.floor(Number($('#barnQty').value) || 1)));
+    if (!id) return;
+    state.barn[id] = Math.min(999, (state.barn[id] || 0) + qty);
+    render();
+  });
+  $('#barnPlan').addEventListener('click', () => {
+    const b = DATA.buildings.find((x) => x.id === state.building) || DATA.buildings[0];
+    const bs = buildingStats(b);
+    if (!bs) return;
+    state.barn = { [bs.best.a.id]: b.cap };
+    render();
+  });
+  $('#barnClear').addEventListener('click', () => {
+    state.barn = {};
+    render();
+  });
+  $('#barnResults').addEventListener('change', (e) => {
+    const input = e.target.closest('[data-barn-qty]');
+    if (!input) return;
+    const id = input.dataset.barnQty;
+    const qty = Math.max(0, Math.min(999, Math.floor(Number(input.value) || 0)));
+    if (qty > 0) state.barn[id] = qty;
+    else delete state.barn[id];
+    render();
+  });
+  $('#barnResults').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-barn-remove]');
+    if (!btn) return;
+    delete state.barn[btn.dataset.barnRemove];
+    render();
+  });
   $('#animalGrid').addEventListener('click', (e) => {
     const card = e.target.closest('[data-animal]');
     if (!card) return;
