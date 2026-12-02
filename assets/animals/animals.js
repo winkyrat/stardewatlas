@@ -22,7 +22,10 @@
     building: 'deluxe-barn',
     animal: null,
     barn: {},
+    budget: 50000,
   };
+
+  const budgetCache = { key: null, sol: null };
 
   function qualityProbs(friendship) {
     const score = friendship / 1000 - (1 - 255 / 225);
@@ -246,12 +249,7 @@
         if (DATA.buildings[i]) opt.textContent = nameOf(DATA.buildings[i]);
       });
     }
-    const asel = $('#barnAnimal');
-    if (asel) {
-      [...asel.options].forEach((opt, i) => {
-        if (DATA.animals[i]) opt.textContent = nameOf(DATA.animals[i]);
-      });
-    }
+    updateBarnPicker();
     const stats = DATA.animals.map(statsFor).sort((a, b) => b.net - a.net);
     const ranked = state.sort === 'roi' ? [...stats].sort((a, b) => roiOf(b) - roiOf(a)) : stats;
     const hint = $('#rankingHint');
@@ -310,6 +308,7 @@
     renderDetail(selected, b);
     renderPlan(selected, b);
     renderBarn();
+    renderBudget();
     syncParams();
   }
 
@@ -441,6 +440,236 @@
       <div class="barn-list">${rows}</div>`;
   }
 
+  function budgetMinPackage() {
+    let best = null;
+    DATA.buildings.forEach((b) => {
+      DATA.animals.forEach((a) => {
+        if (a.type !== b.type) return;
+        if (a.special && b.cap < 8) return;
+        const cost = b.cost + a.price;
+        if (!best || cost < best.cost) best = { b, a, cost };
+      });
+    });
+    return best;
+  }
+
+  function solveBudget(budget) {
+    const unit = 50;
+    const B = Math.max(0, Math.floor(budget / unit));
+    const items = [];
+    const values = new Map();
+    DATA.animals.forEach((a) => values.set(a.id, statsFor(a)));
+    DATA.buildings.forEach((b) => {
+      DATA.animals.forEach((a) => {
+        if (a.type !== b.type) return;
+        if (a.special && b.cap < 8) return;
+        const st = values.get(a.id);
+        if (!(st.net > 0)) return;
+        for (let n = 1; n <= b.cap; n++) {
+          const cost = b.cost + n * a.price;
+          const units = Math.ceil(cost / unit);
+          if (units > B) continue;
+          items.push({ b: b.id, a: a.id, n, cost, units, value: n * st.net });
+        }
+      });
+    });
+    if (!B || !items.length) return { empty: true, picks: [] };
+    const dp = new Float64Array(B + 1);
+    const pick = new Int32Array(B + 1).fill(-1);
+    for (let cap = 1; cap <= B; cap++) {
+      let best = dp[cap - 1];
+      let bestI = -1;
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        if (it.units > cap) continue;
+        const v = dp[cap - it.units] + it.value;
+        if (v > best + 1e-9) {
+          best = v;
+          bestI = i;
+        }
+      }
+      dp[cap] = best;
+      pick[cap] = bestI;
+    }
+    const picks = [];
+    let cap = B;
+    while (cap > 0) {
+      const i = pick[cap];
+      if (i < 0) {
+        cap -= 1;
+        continue;
+      }
+      picks.push(items[i]);
+      cap -= items[i].units;
+    }
+    return { empty: !picks.length, picks };
+  }
+
+  function renderBudget() {
+    const box = $('#budgetResults');
+    if (!box) return;
+    const budget = Math.max(0, Math.min(2000000, Math.floor(Number(state.budget) || 0)));
+    const key = [state.season, state.weather, state.profession, state.botanist ? 1 : 0, state.hay, state.hearts, state.mode, budget].join('|');
+    if (budgetCache.key !== key) {
+      budgetCache.key = key;
+      budgetCache.sol = solveBudget(budget);
+    }
+    const sol = budgetCache.sol;
+    if (!sol || sol.empty) {
+      const min = budgetMinPackage();
+      const minText = min ? `${money(min.cost)} (${nameOf(min.b)} + ${nameOf(min.a)})` : '—';
+      box.innerHTML = `<div class="empty-note"><span class="empty-doodle">+</span><p>${t('budget.min', { gold: money(budget), min: minText })}</p></div>`;
+      return;
+    }
+    const buildings = new Map();
+    const animals = new Map();
+    let spent = 0;
+    let net = 0;
+    let count = 0;
+    sol.picks.forEach((p) => {
+      buildings.set(p.b, (buildings.get(p.b) || 0) + 1);
+      animals.set(p.a, (animals.get(p.a) || 0) + p.n);
+      spent += p.cost;
+      net += p.value;
+      count += p.n;
+    });
+    const bCount = [...buildings.values()].reduce((s, n) => s + n, 0);
+    const machines = new Map();
+    let matureSum = 0;
+    animals.forEach((n, id) => {
+      const a = DATA.animals.find((x) => x.id === id);
+      const st = statsFor(a);
+      matureSum += a.mature * n;
+      if (st.kind !== 'processed') return;
+      const product = DATA.products[a.product];
+      if (!product || !product.machine) return;
+      const m = machineCount(a, n);
+      if (m > 0) machines.set(product.machine, (machines.get(product.machine) || 0) + m);
+    });
+    const left = Math.max(0, budget - spent);
+    const payback = net > 0 ? spent / net + matureSum / count : Infinity;
+    const bHtml = [...buildings.entries()].map(([id, n]) => {
+      const b = DATA.buildings.find((x) => x.id === id);
+      return `${n} × ${nameOf(b)}`;
+    }).join(' · ');
+    const aHtml = [...animals.entries()].map(([id, n]) => {
+      const a = DATA.animals.find((x) => x.id === id);
+      return `${n} × ${nameOf(a)}`;
+    }).join(' · ');
+    const mHtml = machines.size
+      ? [...machines].map(([m, n]) => `${machineName(m)} ×${n}`).join(' · ')
+      : '—';
+    box.innerHTML = `
+      <div class="budget-hero">
+        <span class="podium-kicker">${t('budget.best')}</span>
+        <h3>${money(net)} <small>${t('animal.netDay')}</small></h3>
+        <p>${t('budget.line', { animals: count, buildings: bCount })}</p>
+      </div>
+      <div class="barn-metrics">
+        <div class="animal-metric"><span>${t('barn.animals')}</span><b>${count}</b></div>
+        <div class="animal-metric"><span>${t('animal.netDay')}</span><b>${money(net)}</b></div>
+        <div class="animal-metric"><span>${t('budget.spent')}</span><b>${money(spent)}</b></div>
+        <div class="animal-metric"><span>${t('budget.left')}</span><b>${money(left)}</b></div>
+        <div class="animal-metric"><span>${t('animal.payback')}</span><b>${paybackText(payback)}</b></div>
+        <div class="animal-metric"><span>${t('animal.machines')}</span><b class="barn-machines">${mHtml}</b></div>
+      </div>
+      <div class="budget-plan">
+        <div class="budget-group"><h3>${t('budget.buildings')}</h3><p>${bHtml}</p></div>
+        <div class="budget-group"><h3>${t('barn.animals')}</h3><p>${aHtml}</p></div>
+      </div>`;
+  }
+
+  function setBudget(v) {
+    const n = Number(v);
+    state.budget = Math.max(1000, Math.min(2000000, Number.isFinite(n) ? Math.floor(n) : 50000));
+    const el = $('#budgetGold');
+    if (el) el.value = String(state.budget);
+  }
+
+  function barnPickId() {
+    const input = $('#barnAnimal');
+    return input && DATA.animals.some((a) => a.id === input.value) ? input.value : DATA.animals[0].id;
+  }
+
+  function updateBarnPicker() {
+    const id = barnPickId();
+    const a = DATA.animals.find((x) => x.id === id) || DATA.animals[0];
+    const icon = $('#barnAnimalIcon');
+    if (icon) icon.src = `../assets/animals/animal-${a.id}.png`;
+    const name = $('#barnAnimalName');
+    if (name) name.textContent = nameOf(a);
+    const list = $('#barnAnimalList');
+    if (!list) return;
+    list.innerHTML = DATA.animals.map((x) => `<li role="option" data-animal-id="${x.id}" aria-selected="${x.id === a.id}" tabindex="-1"><img src="../assets/animals/animal-${x.id}.png" alt=""><span>${nameOf(x)}</span></li>`).join('');
+  }
+
+  function closeBarnPicker(focus) {
+    const btn = $('#barnAnimalBtn');
+    const list = $('#barnAnimalList');
+    if (!btn || !list || list.hidden) return;
+    list.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (focus) btn.focus({ preventScroll: true });
+  }
+
+  function openBarnPicker() {
+    const btn = $('#barnAnimalBtn');
+    const list = $('#barnAnimalList');
+    if (!btn || !list) return;
+    list.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const opts = [...list.querySelectorAll('[data-animal-id]')];
+    if (!opts.length) return;
+    const sel = opts.find((o) => o.getAttribute('aria-selected') === 'true') || opts[0];
+    sel.focus({ preventScroll: true });
+  }
+
+  function pickBarnAnimal(id) {
+    if (!DATA.animals.some((a) => a.id === id)) return;
+    const input = $('#barnAnimal');
+    if (input) input.value = id;
+    updateBarnPicker();
+    closeBarnPicker(true);
+  }
+
+  function initBarnPicker() {
+    const btn = $('#barnAnimalBtn');
+    const list = $('#barnAnimalList');
+    if (!btn || !list) return;
+    btn.addEventListener('click', () => (list.hidden ? openBarnPicker() : closeBarnPicker()));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        openBarnPicker();
+      }
+    });
+    list.addEventListener('click', (e) => {
+      const opt = e.target.closest('[data-animal-id]');
+      if (opt) pickBarnAnimal(opt.dataset.animalId);
+    });
+    list.addEventListener('keydown', (e) => {
+      const opts = [...list.querySelectorAll('[data-animal-id]')];
+      const i = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        opts[(i + step + opts.length) % opts.length].focus({ preventScroll: true });
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        opts[e.key === 'Home' ? 0 : opts.length - 1].focus({ preventScroll: true });
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (opts[i]) pickBarnAnimal(opts[i].dataset.animalId);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeBarnPicker(true);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#barnPicker')) closeBarnPicker();
+    });
+  }
+
   function syncParams() {
     try {
       const url = new URL(location.href);
@@ -458,6 +687,7 @@
       put('mode', state.mode, 'best');
       put('sort', state.sort, 'net');
       put('building', state.building, 'deluxe-barn');
+      put('budget', Math.max(1000, state.budget), 50000);
       put('animal', state.animal || '', '');
       const barn = Object.keys(state.barn)
         .filter((k) => state.barn[k] > 0)
@@ -485,6 +715,8 @@
     state.profession = pick('prof', ['none', 'rancher', 'artisan'], 'none');
     state.mode = pick('mode', ['best', 'raw', 'processed'], 'best');
     state.sort = pick('sort', ['net', 'roi'], 'net');
+    const budget = parseInt(q.get('budget'), 10);
+    if (Number.isFinite(budget)) state.budget = Math.max(1000, Math.min(2000000, budget));
     state.hay = Number(pick('hay', ['0', '25', '50'], '50'));
     state.hearts = Number(pick('hearts', ['0', '1', '2', '3', '4', '5'], '5'));
     state.botanist = q.get('bot') === '1';
@@ -511,6 +743,7 @@
     set('mode', state.mode);
     set('sort', state.sort);
     set('building', state.building);
+    set('budgetGold', String(state.budget));
     const bot = $('#botanist');
     if (bot) bot.checked = state.botanist;
   }
@@ -644,18 +877,12 @@
     opt.textContent = nameOf(b);
     bsel.appendChild(opt);
   });
-  const asel = $('#barnAnimal');
-  DATA.animals.forEach((a) => {
-    const opt = document.createElement('option');
-    opt.value = a.id;
-    opt.textContent = nameOf(a);
-    asel.appendChild(opt);
-  });
   applyControls();
 
   I18N.apply(document);
   applyDocMeta();
   initLangMenu();
+  initBarnPicker();
 
   document.querySelectorAll('[data-season]').forEach((el) => {
     el.addEventListener('click', () => { state.season = el.dataset.season; render(); });
@@ -682,6 +909,7 @@
     state.building = 'deluxe-barn';
     state.animal = null;
     state.barn = {};
+    state.budget = 50000;
     applyControls();
     render();
   });
@@ -703,6 +931,27 @@
   $('#barnClear').addEventListener('click', () => {
     state.barn = {};
     render();
+  });
+  let budgetTimer = 0;
+  $('#budgetGold').addEventListener('input', (e) => {
+    state.budget = Math.max(0, Math.min(2000000, Math.floor(Number(e.target.value) || 0)));
+    clearTimeout(budgetTimer);
+    budgetTimer = setTimeout(() => {
+      renderBudget();
+      syncParams();
+    }, 160);
+  });
+  $('#budgetGold').addEventListener('change', (e) => {
+    setBudget(e.target.value);
+    renderBudget();
+    syncParams();
+  });
+  document.querySelectorAll('[data-budget]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setBudget(btn.dataset.budget);
+      renderBudget();
+      syncParams();
+    });
   });
   $('#barnResults').addEventListener('change', (e) => {
     const input = e.target.closest('[data-barn-qty]');

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/style.css?v=20261202m">
-  <link rel="stylesheet" href="../assets/animals/animals.css?v=20261202m">
+  <link rel="stylesheet" href="../assets/animals/animals.css?v=20261202n">
   <link rel="stylesheet" href="../assets/theme.css?v=20261202m">
 </head>
 <body>
@@ -107,10 +107,10 @@
   <main>
     <div class="animal-controls">
       <div class="season-tabs" role="group" aria-label="Season" data-i18n-aria="aria.season">
-        <button class="season-tab is-active" data-season="spring" aria-pressed="true" data-i18n="season.spring">Spring</button>
-        <button class="season-tab" data-season="summer" aria-pressed="false" data-i18n="season.summer">Summer</button>
-        <button class="season-tab" data-season="fall" aria-pressed="false" data-i18n="season.fall">Fall</button>
-        <button class="season-tab" data-season="winter" aria-pressed="false" data-i18n="season.winter">Winter</button>
+        <button class="season-tab is-active" data-season="spring" aria-pressed="true" style="--tab:#DCE8D2;--tab-ink:#4F6A47" data-i18n="season.spring">Spring</button>
+        <button class="season-tab" data-season="summer" aria-pressed="false" style="--tab:#F8E6B8;--tab-ink:#7A5B1E" data-i18n="season.summer">Summer</button>
+        <button class="season-tab" data-season="fall" aria-pressed="false" style="--tab:#F5D3C4;--tab-ink:#8A4A36" data-i18n="season.fall">Fall</button>
+        <button class="season-tab" data-season="winter" aria-pressed="false" style="--tab:#D8E6EC;--tab-ink:#3F6270" data-i18n="season.winter">Winter</button>
       </div>
       <div class="animal-weather" role="group" aria-label="Weather" data-i18n-aria="fish.weather">
         <button class="weather-tab is-active" data-weather="sun" aria-pressed="true" data-i18n="fish.sun">Sun</button>
@@ -163,6 +163,7 @@
       <a href="#buildingPlan" data-i18n="animal.jumpPlan">Plan</a>
       <a href="#ranking" data-i18n="animal.jumpRanking">Ranking</a>
       <a href="#barn" data-i18n="animal.jumpBarn">My barn</a>
+      <a href="#budget" data-i18n="animal.jumpBudget">Budget</a>
       <a href="#animalDetail" data-i18n="animal.jumpDetail">Detail</a>
     </nav>
 
@@ -207,10 +208,18 @@
       <div class="barn-layout">
         <aside class="barn-inputs">
           <form id="barnForm">
-            <label class="animal-field">
-              <span data-i18n="barn.animal">Animal</span>
-              <select id="barnAnimal"></select>
-            </label>
+            <div class="animal-field animal-picker-field">
+              <span id="barnAnimalLabel" data-i18n="barn.animal">Animal</span>
+              <div class="animal-picker" id="barnPicker">
+                <button type="button" class="animal-picker-btn" id="barnAnimalBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="barnAnimalLabel barnAnimalName">
+                  <img id="barnAnimalIcon" src="../assets/animals/animal-chicken.png" alt="">
+                  <span id="barnAnimalName">Chicken</span>
+                  <span class="animal-picker-caret" aria-hidden="true"></span>
+                </button>
+                <ul class="animal-picker-list" id="barnAnimalList" role="listbox" aria-labelledby="barnAnimalLabel" hidden></ul>
+                <input type="hidden" id="barnAnimal" value="chicken">
+              </div>
+            </div>
             <label class="animal-field">
               <span data-i18n="barn.qty">How many</span>
               <input id="barnQty" type="number" min="1" max="999" step="1" value="1" inputmode="numeric">
@@ -224,6 +233,28 @@
           <p class="barn-note" data-i18n="barn.note">Animals only: buildings and machines are not included.</p>
         </aside>
         <div class="barn-results" id="barnResults" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="animal-budget" id="budget" aria-labelledby="budgetTitle">
+      <div class="animal-section-head">
+        <h2 id="budgetTitle" data-i18n="budget.title">Budget plan</h2>
+        <p data-i18n="budget.hint">the best mix for your gold</p>
+      </div>
+      <div class="barn-layout">
+        <aside class="barn-inputs">
+          <label class="animal-field">
+            <span data-i18n="budget.amount">Budget</span>
+            <input id="budgetGold" type="number" min="1000" max="2000000" step="500" value="50000" inputmode="numeric">
+          </label>
+          <div class="presets">
+            <button type="button" data-budget="10000">10k</button>
+            <button type="button" data-budget="50000">50k</button>
+            <button type="button" data-budget="200000">200k</button>
+          </div>
+          <p class="barn-note" data-i18n="budget.note">From scratch: buildings + animals. Machines and space are not included.</p>
+        </aside>
+        <div class="barn-results" id="budgetResults" aria-live="polite"></div>
       </div>
     </section>
 
@@ -258,10 +289,10 @@
   </div>
 </aside>
 
-<script src="../assets/i18n.js?v=20261202m"></script>
+<script src="../assets/i18n.js?v=20261202n"></script>
 <script src="../assets/theme.js?v=20261202m"></script>
 <script src="../assets/animals/animal-data.js?v=20261202m"></script>
-<script src="../assets/animals/animals.js?v=20261202m"></script>
+<script src="../assets/animals/animals.js?v=20261202n"></script>
 <script src="../assets/analytics.js?v=20261128m"></script>
 </body>
 </html>
