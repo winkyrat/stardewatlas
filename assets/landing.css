@@ -3,7 +3,15 @@
   min-height: 100vh;
   margin: 0;
   background: var(--paper);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
 }
+.landing-body a,
+.landing-body button,
+.landing-body .lang-option { cursor: pointer; }
+.landing-body input,
+.landing-body textarea { -webkit-user-select: text; user-select: text; cursor: text; }
 
 .landing-bg {
   position: fixed;
@@ -163,21 +171,22 @@ html[data-theme="dark"] .landing-paper {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 14px 15px 13px;
-  background: var(--paper-2);
-  border: 1.5px solid var(--ink);
-  border-top: 6px solid var(--accent);
+  padding: 10px 12px 11px;
+  background: transparent;
+  border: 0;
   border-radius: 9px;
-  box-shadow: 4px 4px 0 var(--line);
   color: var(--ink);
   text-decoration: none;
-  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  transition: transform .14s ease, background-color .14s ease;
 }
 .landing-card:hover,
 .landing-card:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 7px 8px 0 var(--line);
-  border-color: var(--ink);
+  transform: translateY(-3px);
+  background: var(--hover);
+}
+.landing-card:focus-visible {
+  outline: 2px solid var(--blush);
+  outline-offset: 2px;
 }
 .landing-card.is-crops { --accent: var(--sage); --accent-ink: var(--sage-ink); }
 .landing-card.is-fishing { --accent: var(--sky); --accent-ink: #2F5361; }
