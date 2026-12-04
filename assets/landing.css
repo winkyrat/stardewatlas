@@ -55,14 +55,30 @@ html[data-theme="dark"] .landing-paper {
   gap: 12px 20px;
   flex-wrap: wrap;
   padding-bottom: 10px;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 0;
 }
 .landing-head .brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--muted);
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  padding: 2.75px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  box-sizing: border-box;
+  background: var(--paper-2);
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 1px 2px 0 rgba(51, 48, 43, .10);
+  image-rendering: pixelated;
 }
 .landing-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .landing-tools .kicker-right { margin: 0; }

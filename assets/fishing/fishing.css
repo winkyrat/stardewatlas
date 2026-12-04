@@ -377,3 +377,8 @@
   .fish-quality-bar { grid-template-columns: 1fr; }
 }
 
+
+/* Cabecera: sin barra solida entre el titulo y los controles. */
+.fishing-paper .masthead { border-bottom: 0; }
+.fishing-paper .fish-controls { margin-top: 10px; border-top: 0; border-bottom: 0; }
+

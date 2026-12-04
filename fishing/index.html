@@ -72,9 +72,11 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png?v=20261204d">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20261204d">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png?v=20261204d">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png?v=20261204d">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png?v=20261204d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -82,8 +84,8 @@
   <link rel="preload" as="image" href="../assets/fishing/world-summer.png?v=20261202k" fetchpriority="low">
   <link rel="preload" as="image" href="../assets/fishing/world-fall.png?v=20261202k" fetchpriority="low">
   <link rel="preload" as="image" href="../assets/fishing/world-winter.png?v=20261202k" fetchpriority="low">
-  <link rel="stylesheet" href="../assets/style.css?v=20261204c">
-  <link rel="stylesheet" href="../assets/fishing/fishing.css?v=20261202k">
+  <link rel="stylesheet" href="../assets/style.css?v=20261204d">
+  <link rel="stylesheet" href="../assets/fishing/fishing.css?v=20261204a">
   <link rel="stylesheet" href="../assets/theme.css?v=20261203b">
 </head>
 <body>
@@ -181,15 +183,22 @@
         <input id="time" type="range" min="360" max="1500" step="60" value="720" aria-label="Time of day">
       </label>
 
-      <label class="fish-perk">
+      <div class="fish-perk">
         <span data-i18n="fish.profession">Profession</span>
-        <img id="profIcon" class="prof-icon" src="../assets/professions/fisher.png" alt="" hidden>
-        <select id="profession">
-          <option value="none" data-i18n="fish.none">No profession</option>
-          <option value="fisher" data-i18n="fish.fisher">Fisher +25%</option>
-          <option value="angler" data-i18n="fish.angler">Angler +50%</option>
-        </select>
-      </label>
+        <div class="prof-picker" data-prof-picker data-icon-base="../assets/professions/">
+          <button type="button" class="prof-picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Profession: No profession">
+            <img class="prof-picker-icon" src="../assets/professions/fisher.png" alt="" hidden>
+            <span class="prof-picker-label">No profession</span>
+            <span class="prof-picker-caret" aria-hidden="true"></span>
+          </button>
+          <ul class="prof-picker-list" role="listbox" hidden></ul>
+          <select id="profession" class="prof-native" tabindex="-1" aria-hidden="true">
+            <option value="none" data-i18n="fish.none">No profession</option>
+            <option value="fisher" data-i18n="fish.fisher">Fisher +25%</option>
+            <option value="angler" data-i18n="fish.angler">Angler +50%</option>
+          </select>
+        </div>
+      </div>
 
       <label class="switch fish-legendary"><input type="checkbox" id="legendary"> <span data-i18n="fish.legendary">Legendaries</span></label>
     </div>
@@ -322,6 +331,7 @@
 <script src="../assets/fishing/fish-data.js?v=20261202k"></script>
 <script src="../assets/fishing/fish-spawn.js?v=20261202k"></script>
 <script src="../assets/fishing/fishing.js?v=20261204a"></script>
+<script src="../assets/prof-picker.js?v=20261204a"></script>
 <script src="../assets/analytics.js?v=20261128m"></script>
 </body>
 </html>

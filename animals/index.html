@@ -75,14 +75,16 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png?v=20261204d">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=20261204d">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png?v=20261204d">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png?v=20261204d">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png?v=20261204d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261204c">
-  <link rel="stylesheet" href="../assets/animals/animals.css?v=20261202o">
+  <link rel="stylesheet" href="../assets/style.css?v=20261204d">
+  <link rel="stylesheet" href="../assets/animals/animals.css?v=20261204a">
   <link rel="stylesheet" href="../assets/theme.css?v=20261203b">
 </head>
 <body>
@@ -173,15 +175,22 @@
         <button class="weather-tab is-active" data-weather="sun" aria-pressed="true" data-i18n="fish.sun">Sun</button>
         <button class="weather-tab" data-weather="rain" aria-pressed="false" data-i18n="fish.rain">Rain</button>
       </div>
-      <label class="animal-field">
+      <div class="animal-field">
         <span data-i18n="animal.profession">Profession</span>
-        <img id="profIcon" class="prof-icon" src="../assets/professions/rancher.png" alt="" hidden>
-        <select id="profession">
-          <option value="none" data-i18n="animal.none">No profession</option>
-          <option value="rancher" data-i18n="animal.rancher">Rancher +20% raw</option>
-          <option value="artisan" data-i18n="animal.artisan">Artisan +40% processed</option>
-        </select>
-      </label>
+        <div class="prof-picker" data-prof-picker data-icon-base="../assets/professions/">
+          <button type="button" class="prof-picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Profession: No profession">
+            <img class="prof-picker-icon" src="../assets/professions/rancher.png" alt="" hidden>
+            <span class="prof-picker-label">No profession</span>
+            <span class="prof-picker-caret" aria-hidden="true"></span>
+          </button>
+          <ul class="prof-picker-list" role="listbox" hidden></ul>
+          <select id="profession" class="prof-native" tabindex="-1" aria-hidden="true">
+            <option value="none" data-i18n="animal.none">No profession</option>
+            <option value="rancher" data-i18n="animal.rancher">Rancher +20% raw</option>
+            <option value="artisan" data-i18n="animal.artisan">Artisan +40% processed</option>
+          </select>
+        </div>
+      </div>
       <label class="switch animal-botanist"><input type="checkbox" id="botanist"> <span data-i18n="animal.botanist">Botanist</span></label>
       <label class="animal-field">
         <span data-i18n="animal.hay">Hay</span>
@@ -386,6 +395,7 @@
 <script src="../assets/theme.js?v=20261202m"></script>
 <script src="../assets/animals/animal-data.js?v=20261202m"></script>
 <script src="../assets/animals/animals.js?v=20261204a"></script>
+<script src="../assets/prof-picker.js?v=20261204a"></script>
 <script src="../assets/analytics.js?v=20261128m"></script>
 </body>
 </html>
