@@ -48,7 +48,7 @@ html[data-theme="dark"] .landing-bg {
   margin: 46px auto;
   padding: 26px 56px 24px;
   background: rgba(255, 253, 248, .93);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--line);
   border-radius: 12px;
   box-shadow: 8px 10px 0 rgba(51, 48, 43, .12);
 }
