@@ -1,6 +1,15 @@
 /* Landing de Stardew Atlas */
+html {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 .landing-body {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
   margin: 0;
   background: var(--paper);
   -webkit-user-select: none;
