@@ -72,3 +72,30 @@ No se hizo ahora para no romper los enlaces compartidos ni el estado de la app.
 - `robots.txt`: <https://winkyrat.github.io/stardew-crops/robots.txt>
 - `sitemap.xml`: <https://winkyrat.github.io/stardew-crops/sitemap.xml>
 - `llms.txt`: <https://winkyrat.github.io/stardew-crops/llms.txt>
+
+## Actualización 2026-12-03
+
+- **Títulos y descripciones con intención de búsqueda** en las tres herramientas y en los 5 idiomas:
+  - Cultivos: «Calculadora de cultivos Stardew Valley 1.6 | Oro y XP».
+  - Pesca: «Mapa de pesca Stardew Valley 1.6 | Mejor pez y oro».
+  - Animales: «Calculadora de animales Stardew Valley 1.6 | Oro y payback».
+- **Guías/FAQ visibles al pie** de cada herramienta (5-6 preguntas), traducidas a los 5 idiomas, con respuesta corta, cifras concretas y enlace interno a las otras herramientas. Añaden contenido textual indexable a páginas que antes eran casi solo interfaz.
+- **JSON-LD** WebApplication + BreadcrumbList + WebPage en pesca y animales (la home ya tenía WebApplication + WebSite).
+- **Open Graph y Twitter Card completos** en las tres páginas.
+- **Sitemap** con las 4 URLs y lastmod real (sin priority/changefreq, que Google ignora); **robots.txt** con .agents/, docs/ y 	ools/ fuera del rastreo.
+- **IndexNow**: archivo de clave 8095a1d04124210b7d48be167d44c6b.txt en la raíz del proyecto.
+- **Enlaces internos con anclas descriptivas** en los pies: calculadora de cultivos, mapa de pesca y calculadora de animales.
+
+### Pendiente (requiere cuenta o decisión)
+
+1. **Search Console**: enviar sitemap.xml y pedir indexación de /fishing/ y /animals/ (la home ya está indexada). Bing Webmaster: importar desde Search Console.
+2. **Idiomas**: los idiomas siguen en ?lang=, no en rutas propias. Para competir por separado en inglés, italiano, francés y alemán conviene generar /en/, /it/, /fr/, /de/ con canonical y hreflang propios. No se hizo para no romper enlaces ni el estado de la app.
+3. **Enlaces reales**: publicar la calculadora en r/StardewValley, r/StardewValleyExpanded, Discord de mods y foros en español, aportando la respuesta y no solo el enlace. Es lo que más mueve la aguja a corto plazo.
+4. **Medición**: GA4 (G-FBY9Z80VX9) para visitas; Search Console para consultas, clics y posición media. Objetivo: 100 visitas/mes.
+
+### Cómo comprobar
+
+- Rich Results: <https://search.google.com/test/rich-results?url=https://winkyrat.github.io/stardew-crops/animals/>
+- PageSpeed: <https://pagespeed.web.dev/analysis?url=https://winkyrat.github.io/stardew-crops/animals/>
+- Sitemap: <https://winkyrat.github.io/stardew-crops/sitemap.xml>
+- Robots: <https://winkyrat.github.io/stardew-crops/robots.txt>

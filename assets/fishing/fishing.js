@@ -558,14 +558,20 @@
     b.addEventListener('focus', warm, { once: true });
     b.addEventListener('click', () => {
       state.season = b.dataset.season;
-      document.querySelectorAll('[data-season]').forEach((x) => x.classList.toggle('is-active', x === b));
+      document.querySelectorAll('[data-season]').forEach((x) => {
+        x.classList.toggle('is-active', x === b);
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
       render();
     });
   });
   document.querySelectorAll('[data-weather]').forEach((b) => {
     b.addEventListener('click', () => {
       state.weather = b.dataset.weather;
-      document.querySelectorAll('[data-weather]').forEach((x) => x.classList.toggle('is-active', x === b));
+      document.querySelectorAll('[data-weather]').forEach((x) => {
+        x.classList.toggle('is-active', x === b);
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
       render();
     });
   });

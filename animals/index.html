@@ -4,29 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){try{var t=localStorage.getItem('sdv-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
-  <title>Which animal pays? · Stardew Valley 1.6</title>
-  <meta name="description" content="Stardew Valley 1.6 animal calculator: net gold per day, raw vs processed, feed cost and payback for every coop and barn animal.">
+  <title>Stardew Valley 1.6 Animal Profit Calculator | Coop &amp; Barn</title>
+  <meta name="description" content="Stardew Valley 1.6 animal profit calculator: net gold per day, raw vs processed, feed, machines, payback and a budget planner for coops and barns.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FBF6EC">
   <link rel="canonical" href="https://winkyrat.github.io/stardew-crops/animals/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Which animal pays? · Stardew Valley 1.6">
-  <meta property="og:description" content="Compare animals by net gold per day, processed value and payback.">
+  <meta property="og:title" content="Stardew Valley 1.6 Animal Profit Calculator | Coop &amp; Barn">
+  <meta property="og:description" content="Compare animals by net gold per day, raw vs processed, feed, payback and a budget planner.">
   <meta property="og:url" content="https://winkyrat.github.io/stardew-crops/animals/">
   <meta property="og:image" content="https://winkyrat.github.io/stardew-crops/assets/animals/og-animals.png?v=20261202m">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pastel Stardew Valley notebook with coop and barn animals and the title Which animal pays?">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stardew Valley 1.6 Animal Profit Calculator">
+  <meta name="twitter:description" content="Net gold per day, raw vs processed, feed, payback and a budget planner for every coop and barn animal.">
+  <meta name="twitter:image" content="https://winkyrat.github.io/stardew-crops/assets/animals/og-animals.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://winkyrat.github.io/stardew-crops/animals/#app",
+        "name": "Stardew Valley 1.6 Animal Profit Calculator",
+        "url": "https://winkyrat.github.io/stardew-crops/animals/",
+        "description": "Stardew Valley 1.6 animal profit calculator: net gold per day, raw vs processed, feed, machines, payback and a budget planner for coops and barns.",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Calculator",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["en", "es", "it", "fr", "de"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "featureList": [
+          "Net gold per day for every coop and barn animal",
+          "Raw vs processed value, feed cost and payback",
+          "Building plan with machines and animal costs",
+          "My barn: profit for the animals you already own",
+          "Budget planner: best animals and buildings for a given gold budget",
+          "Five languages"
+        ],
+        "isBasedOn": "https://stardewvalleywiki.com/Animals",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Stardew Valley calculators", "item": "https://winkyrat.github.io/stardew-crops/" },
+          { "@type": "ListItem", "position": 2, "name": "Animal profit calculator", "item": "https://winkyrat.github.io/stardew-crops/animals/" }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://winkyrat.github.io/stardew-crops/animals/#page",
+        "url": "https://winkyrat.github.io/stardew-crops/animals/",
+        "name": "Stardew Valley 1.6 Animal Profit Calculator",
+        "isPartOf": { "@id": "https://winkyrat.github.io/stardew-crops/#website" },
+        "about": { "@id": "https://winkyrat.github.io/stardew-crops/animals/#app" },
+        "inLanguage": "en",
+        "dateModified": "2026-12-03"
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261202m">
+  <link rel="stylesheet" href="../assets/style.css?v=20261203b">
   <link rel="stylesheet" href="../assets/animals/animals.css?v=20261202o">
-  <link rel="stylesheet" href="../assets/theme.css?v=20261202m">
+  <link rel="stylesheet" href="../assets/theme.css?v=20261203b">
 </head>
 <body>
 <nav class="project-rail" aria-label="Proyectos" data-i18n-aria="project.nav">
@@ -260,12 +311,47 @@
 
     <section class="animal-detail" id="animalDetail" aria-live="polite"></section>
     <section class="animal-plan" id="animalPlan"></section>
+
+    <section class="seo-guide" id="animalGuide" aria-labelledby="animalGuideTitle">
+      <div class="animal-section-head">
+        <h2 id="animalGuideTitle" data-i18n="guideAnimals.title">Stardew Valley 1.6 animal profit guide</h2>
+        <p data-i18n="guideAnimals.hint">quick answers and real numbers</p>
+      </div>
+      <p class="seo-answer" data-i18n="guideAnimals.short">Short answer: pigs earn the most. At 5 hearts a pig produces about 3 truffles a day — 1,875g raw or 3,195g as truffle oil without a profession, and about 4,423g with Artisan. Pigs stop producing in winter and rain.</p>
+      <div class="seo-faq">
+        <div class="seo-qa">
+          <h3 data-i18n="guideAnimals.q1">What is the most profitable animal in Stardew Valley 1.6?</h3>
+          <p data-i18n="guideAnimals.a1">Pigs. At 5 hearts they dig up about 3 truffles per day, worth 1,875g raw or 3,195g processed into truffle oil without a profession. With Artisan, one pig nets about 4,423g per day. They do not produce in winter or on rainy days.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideAnimals.q2">Which animal gives steady daily income?</h3>
+          <p data-i18n="guideAnimals.a2">Cows and chickens. A cow's large milk becomes gold cheese for about 295g net per day (433g with Artisan); a chicken's large egg becomes gold mayonnaise for about 235g (349g with Artisan). Both produce every day, all year.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideAnimals.q3">Is Artisan or Rancher better for animals?</h3>
+          <p data-i18n="guideAnimals.a3">Artisan, for processed goods: cheese, mayonnaise, cloth and truffle oil get +40%. Rancher adds +20% only to raw animal products and does not affect truffles. You cannot have both; Artisan usually wins unless you sell iridium wool or large milk raw.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideAnimals.q4">How long does an animal take to pay for itself?</h3>
+          <p data-i18n="guideAnimals.a4">Animal only, at 5 hearts: chicken about 7 days, cow 11, pig 16, goat 21, sheep 41, rabbit 66. Buildings add to that: a deluxe barn with 12 pigs pays back in about 17 days. The calculator shows both numbers.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideAnimals.q5">Do pigs produce truffles in winter or rain?</h3>
+          <p data-i18n="guideAnimals.a5">No. Pigs stay inside in winter and on rainy days, and they still eat hay, so they earn nothing that day. Plan another income source for winter.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideAnimals.q6">How many machines do I need?</h3>
+          <p data-i18n="guideAnimals.a6">One mayonnaise machine handles 8 items per day, a cheese press 7, a loom 6 and an oil maker 4. Multiply your daily production by those rates; the calculator gives the exact count for your barn.</p>
+        </div>
+      </div>
+      <p class="seo-updated" data-i18n="seo.updated">Updated December 2026 · Stardew Valley 1.6</p>
+    </section>
   </main>
 
   <footer>
     <nav class="footer-nav" aria-label="Sections" data-i18n-aria="aria.sections">
-      <a href="../" data-i18n="fish.backCalc">Back to the crop calculator</a>
-      <a href="../fishing/" data-i18n="nav.fishing">Fishing</a>
+      <a href="../" data-i18n="more.crops">Crop calculator: gold and XP</a>
+      <a href="../fishing/" data-i18n="more.fishing">Fishing map by season and weather</a>
       <a href="../privacidad.html" data-i18n="consent.more">Privacy</a>
     </nav>
     <div class="footer-langs">
@@ -289,7 +375,7 @@
   </div>
 </aside>
 
-<script src="../assets/i18n.js?v=20261202o"></script>
+<script src="../assets/i18n.js?v=20261203t"></script>
 <script src="../assets/theme.js?v=20261202m"></script>
 <script src="../assets/animals/animal-data.js?v=20261202m"></script>
 <script src="../assets/animals/animals.js?v=20261202o"></script>

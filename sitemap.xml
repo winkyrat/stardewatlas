@@ -2,26 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://winkyrat.github.io/stardew-crops/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://winkyrat.github.io/stardew-crops/fishing/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://winkyrat.github.io/stardew-crops/animals/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://winkyrat.github.io/stardew-crops/privacidad.html</loc>
     <lastmod>2026-11-30</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
   </url>
 </urlset>

@@ -1,37 +1,34 @@
-# ¿Qué siembro hoy? — Calculadora de cultivos de Stardew Valley 1.6
+# Calculadoras de Stardew Valley 1.6 — cultivos, pesca y animales
 
-> Calculadora de cultivos de Stardew Valley 1.6 en español, inglés, italiano, francés y alemán. Calcula oro y XP por parcela, por día y por temporada, con calendario, precios de barril y encurtidora, fertilizante, calidad y plan de XP hacia un nivel objetivo.
+> Tres calculadoras de Stardew Valley 1.6 en español, inglés, italiano, francés y alemán: cultivos (oro, XP, calendario, barril y encurtidora), pesca (mapa por estación, clima y hora, oro esperado por lance) y animales (oro neto por día, crudo vs procesado, payback, “mi granero” y plan con presupuesto). Cada herramienta incluye una guía con respuestas rápidas y números reales.
 
 URL: https://winkyrat.github.io/stardew-crops/
 Idiomas: es, en, it, fr, de (`?lang=en`, `?lang=it`, `?lang=fr`, `?lang=de`)
+Actualizado: 2026-12-03
 
-## Qué incluye
+## Cultivos
 
-- Oro y XP por cultivo, por parcela y por día, con tablas, barras y dispersión.
-- Calendario de siembra y cosecha por estación, incluidas cosechas que cruzan de estación.
-- Precios de procesado: barril (vino, zumo, cerveza, café, té verde) y encurtidora (gelatina, encurtidos).
-- Fertilizante básico, de calidad y delujo, con probabilidades de plata/oro/iridio según el nivel de Farming.
-- Mi plantación: cantidad de plantas, día de siembra, calendario combinado y mejor destino de venta.
-- Plan de XP hacia un nivel objetivo, calculado desde la plantación del usuario.
-- Programación lineal visible: parcela óptima con tierra y oro, más un optimizador solo con oro.
+- https://winkyrat.github.io/stardew-crops/ — oro y XP por cultivo, parcela y día; calendario de siembra y cosecha; precios de barril y encurtidora; fertilizante y calidad; mi plantación; plan de XP; parcela óptima.
 
 ## Pesca
 
-- https://winkyrat.github.io/stardew-crops/fishing/ — mapa de pesca por estación, clima y hora, con oro esperado por lance y ruta del día.
+- https://winkyrat.github.io/stardew-crops/fishing/ — mapa de pesca por estación, clima y hora, con oro esperado por lance, ruta del día y guía de zonas.
 
 ## Animales
 
-- https://winkyrat.github.io/stardew-crops/animals/ — calculadora de animales: oro neto por día, crudo vs procesado, heno, máquinas necesarias y payback para gallineros y establos, “mi granero” para calcular lo que ya tenés y un plan con presupuesto que busca la mejor combinación de animales y edificios.
+- https://winkyrat.github.io/stardew-crops/animals/ — calculadora de animales: oro neto por día, crudo vs procesado, heno, máquinas, payback, “mi granero” y plan con presupuesto para la mejor combinación de animales y edificios.
 
 ## Datos
 
-Los 41 valores de oro/día y los 44 valores de XP fueron contrastados con la Stardew Valley Wiki. La fórmula de XP es `16·ln(0,018·precio+1)`.
+Los valores de oro/día y XP de cultivos, los peces y los animales fueron contrastados con la Stardew Valley Wiki. La fórmula de XP es `16·ln(0,018·precio+1)`.
 
 Fuentes:
 - https://stardewvalleywiki.com/Crops
 - https://stardewvalleywiki.com/Farming
 - https://stardewvalleywiki.com/Keg
 - https://stardewvalleywiki.com/Preserves_Jar
+- https://stardewvalleywiki.com/Fishing
+- https://stardewvalleywiki.com/Animals
 
 ## Notas
 

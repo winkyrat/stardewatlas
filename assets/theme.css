@@ -108,3 +108,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-track { background: var(--paper); }
 html[data-theme="dark"] .fish-perk select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M1 1l3 3 3-3' fill='none' stroke='%23F1E7D6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
+
+/* Contraste de pestañas activas en modo noche. */
+html[data-theme="dark"] .process-tab.is-active { color: #2E2410; }
+

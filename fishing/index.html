@@ -4,17 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){try{var t=localStorage.getItem('sdv-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
-  <title>Where do I fish today? · Stardew Valley 1.6</title>
-  <meta name="description" content="Stardew Valley 1.6 fishing map: which fish spawn in each area by season, weather and time, and where to fish for the best expected gold per cast.">
+  <title>Stardew Valley 1.6 Fishing Map &amp; Calculator | Best Fish</title>
+  <meta name="description" content="Stardew Valley 1.6 fishing map and calculator: which fish spawn in each area by season, weather and time, and the best expected gold per cast.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FBF6EC">
   <link rel="canonical" href="https://winkyrat.github.io/stardew-crops/fishing/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Where do I fish today? · Stardew Valley 1.6">
-  <meta property="og:description" content="Fishing map: which fish spawn in each area, and where to fish for the best expected gold per cast.">
+  <meta property="og:title" content="Stardew Valley 1.6 Fishing Map &amp; Calculator | Best Fish">
+  <meta property="og:description" content="Fishing map and calculator: which fish spawn in each area, and where to fish for the best expected gold per cast.">
   <meta property="og:url" content="https://winkyrat.github.io/stardew-crops/fishing/">
   <meta property="og:image" content="https://winkyrat.github.io/stardew-crops/assets/fishing/world-spring.png?v=20261202k">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stardew Valley 1.6 Fishing Map &amp; Calculator">
+  <meta name="twitter:description" content="Which fish spawn in each area by season, weather and time, and the best expected gold per cast.">
+  <meta name="twitter:image" content="https://winkyrat.github.io/stardew-crops/assets/fishing/world-spring.png?v=20261202k">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://winkyrat.github.io/stardew-crops/fishing/#app",
+        "name": "Stardew Valley 1.6 Fishing Map & Calculator",
+        "url": "https://winkyrat.github.io/stardew-crops/fishing/",
+        "description": "Stardew Valley 1.6 fishing map and calculator: which fish spawn in each area by season, weather and time, and the best expected gold per cast.",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Calculator",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["en", "es", "it", "fr", "de"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "featureList": [
+          "Interactive Stardew Valley map by season",
+          "Fish spawn by area, weather and time",
+          "Expected gold per cast and per catch",
+          "Day route with the best area every two hours",
+          "Five languages"
+        ],
+        "isBasedOn": "https://stardewvalleywiki.com/Fishing",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Stardew Valley calculators", "item": "https://winkyrat.github.io/stardew-crops/" },
+          { "@type": "ListItem", "position": 2, "name": "Fishing map and calculator", "item": "https://winkyrat.github.io/stardew-crops/fishing/" }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://winkyrat.github.io/stardew-crops/fishing/#page",
+        "url": "https://winkyrat.github.io/stardew-crops/fishing/",
+        "name": "Stardew Valley 1.6 Fishing Map & Calculator",
+        "isPartOf": { "@id": "https://winkyrat.github.io/stardew-crops/#website" },
+        "about": { "@id": "https://winkyrat.github.io/stardew-crops/fishing/#app" },
+        "inLanguage": "en",
+        "dateModified": "2026-12-03"
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png">
@@ -25,9 +75,9 @@
   <link rel="preload" as="image" href="../assets/fishing/world-summer.png?v=20261202k" fetchpriority="low">
   <link rel="preload" as="image" href="../assets/fishing/world-fall.png?v=20261202k" fetchpriority="low">
   <link rel="preload" as="image" href="../assets/fishing/world-winter.png?v=20261202k" fetchpriority="low">
-  <link rel="stylesheet" href="../assets/style.css?v=20261202k">
+  <link rel="stylesheet" href="../assets/style.css?v=20261203b">
   <link rel="stylesheet" href="../assets/fishing/fishing.css?v=20261202k">
-  <link rel="stylesheet" href="../assets/theme.css?v=20261202k">
+  <link rel="stylesheet" href="../assets/theme.css?v=20261203b">
 </head>
 <body>
 <nav class="project-rail" aria-label="Proyectos" data-i18n-aria="project.nav">
@@ -107,16 +157,16 @@
 
   <main>
     <div class="fish-controls">
-      <div class="season-tabs" role="tablist" aria-label="Season" data-i18n-aria="aria.season">
-        <button class="season-tab is-active" data-season="spring" style="--tab:#DCE8D2;--tab-ink:#4F6A47" data-i18n="season.spring">Spring</button>
-        <button class="season-tab" data-season="summer" style="--tab:#F8E6B8;--tab-ink:#7A5B1E" data-i18n="season.summer">Summer</button>
-        <button class="season-tab" data-season="fall" style="--tab:#F5D3C4;--tab-ink:#8A4A36" data-i18n="season.fall">Fall</button>
-        <button class="season-tab" data-season="winter" style="--tab:#D8E6EC;--tab-ink:#3F6270" data-i18n="season.winter">Winter</button>
+      <div class="season-tabs" role="group" aria-label="Season" data-i18n-aria="aria.season">
+        <button class="season-tab is-active" data-season="spring" aria-pressed="true" style="--tab:#DCE8D2;--tab-ink:#4F6A47" data-i18n="season.spring">Spring</button>
+        <button class="season-tab" data-season="summer" aria-pressed="false" style="--tab:#F8E6B8;--tab-ink:#7A5B1E" data-i18n="season.summer">Summer</button>
+        <button class="season-tab" data-season="fall" aria-pressed="false" style="--tab:#F5D3C4;--tab-ink:#8A4A36" data-i18n="season.fall">Fall</button>
+        <button class="season-tab" data-season="winter" aria-pressed="false" style="--tab:#D8E6EC;--tab-ink:#3F6270" data-i18n="season.winter">Winter</button>
       </div>
 
-      <div class="fish-weather" role="tablist" aria-label="Weather" data-i18n-aria="fish.weather">
-        <button class="weather-tab is-active" data-weather="sun" data-i18n="fish.sun">Sun</button>
-        <button class="weather-tab" data-weather="rain" data-i18n="fish.rain">Rain</button>
+      <div class="fish-weather" role="group" aria-label="Weather" data-i18n-aria="fish.weather">
+        <button class="weather-tab is-active" data-weather="sun" aria-pressed="true" data-i18n="fish.sun">Sun</button>
+        <button class="weather-tab" data-weather="rain" aria-pressed="false" data-i18n="fish.rain">Rain</button>
       </div>
 
       <label class="fish-time">
@@ -199,11 +249,43 @@
 
     <section class="fish-zone" id="zonePanel" aria-live="polite"></section>
 
+    <section class="seo-guide" id="fishGuide" aria-labelledby="fishGuideTitle">
+      <div class="seo-head">
+        <h2 id="fishGuideTitle" data-i18n="guideFish.title">Stardew Valley 1.6 fishing guide</h2>
+        <p class="seo-hint" data-i18n="guideFish.hint">where to fish and what to expect</p>
+      </div>
+      <p class="seo-answer" data-i18n="guideFish.short">Short answer: at noon with no profession, the map's best area is the Mountain Lake in spring (~81g per cast) and winter (~129g), the Beach and ocean in summer (~145g), and the Town River in fall (~96g). Rain, time and profession change the ranking.</p>
+      <div class="seo-faq">
+        <div class="seo-qa">
+          <h3 data-i18n="guideFish.q1">Where should I fish in Stardew Valley?</h3>
+          <p data-i18n="guideFish.a1">It depends on the season, weather and time. The map ranks areas by expected gold per cast, so today's best is the first one. At noon with no profession, the Mountain Lake usually wins in spring and winter, the Beach in summer and the River in fall.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideFish.q2">What is the most valuable fish?</h3>
+          <p data-i18n="guideFish.a2">Legendary fish (Legend, Crimsonfish, Angler, Glacierfish, Mutant Carp) pay the most, but you can only catch each one once per save. For repeatable income, target sturgeon, catfish, eel, super cucumber, lava eel or blobfish.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideFish.q3">Do fish bite in the rain?</h3>
+          <p data-i18n="guideFish.a3">Yes. Rain unlocks fish such as catfish, eel, red snapper and walleye, and changes the spawn table. Use the Rain tab to see the exact list.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideFish.q4">What time should I fish?</h3>
+          <p data-i18n="guideFish.a4">Most fish are available from 6:00 to 2:00; night fish appear after 6:00 PM or 10:00 PM. The map filters by time and the day route marks the best area every two hours.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideFish.q5">How is expected gold per cast calculated?</h3>
+          <p data-i18n="guideFish.a5">It multiplies each fish's spawn chance by its sell price and quality, then ranks areas and times. It is an average: a single catch can pay more or less.</p>
+        </div>
+      </div>
+      <p class="seo-updated" data-i18n="seo.updated">Updated December 2026 · Stardew Valley 1.6</p>
+    </section>
+
   </main>
 
   <footer>
     <nav class="footer-nav" aria-label="Sections" data-i18n-aria="aria.sections">
-      <a href="../" data-i18n="fish.backCalc">Back to the crop calculator</a>
+      <a href="../" data-i18n="more.crops">Crop calculator: gold and XP</a>
+      <a href="../animals/" data-i18n="more.animals">Animal profit and payback</a>
       <a href="../privacidad.html" data-i18n="consent.more">Privacy</a>
     </nav>
     <div class="footer-langs">
@@ -227,11 +309,11 @@
   </div>
 </aside>
 
-<script src="../assets/i18n.js?v=20261202m"></script>
+<script src="../assets/i18n.js?v=20261203t"></script>
 <script src="../assets/theme.js?v=20261202k"></script>
 <script src="../assets/fishing/fish-data.js?v=20261202k"></script>
 <script src="../assets/fishing/fish-spawn.js?v=20261202k"></script>
-<script src="../assets/fishing/fishing.js?v=20261202k"></script>
+<script src="../assets/fishing/fishing.js?v=20261203b"></script>
 <script src="../assets/analytics.js?v=20261128m"></script>
 </body>
 </html>
