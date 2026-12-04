@@ -34,10 +34,10 @@
   };
 
   const MAPS = {
-    spring: '../assets/fishing/world-spring.png?v=20261201y',
-    summer: '../assets/fishing/world-summer.png?v=20261201y',
-    fall: '../assets/fishing/world-fall.png?v=20261201y',
-    winter: '../assets/fishing/world-winter.png?v=20261201y',
+    spring: '../assets/fishing/world-spring.png?v=20261202k',
+    summer: '../assets/fishing/world-summer.png?v=20261202k',
+    fall: '../assets/fishing/world-fall.png?v=20261202k',
+    winter: '../assets/fishing/world-winter.png?v=20261202k',
   };
 
   const warmedMaps = new Set();
