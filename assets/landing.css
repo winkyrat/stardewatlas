@@ -1,0 +1,267 @@
+/* Landing de Stardew Atlas */
+.landing-body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+}
+
+.landing-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(180deg, rgba(251, 246, 236, .70), rgba(251, 246, 236, .93) 58%, #FBF6EC 100%),
+    url("fishing/world-spring.png");
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+html[data-theme="dark"] .landing-bg {
+  background-image:
+    linear-gradient(180deg, rgba(27, 26, 23, .78), rgba(27, 26, 23, .96) 58%, #1B1A17 100%),
+    url("fishing/world-spring.png");
+}
+
+.landing-paper {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 48px));
+  margin: 46px auto;
+  padding: 24px 38px 22px;
+  background: rgba(255, 253, 248, .93);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 8px 10px 0 rgba(51, 48, 43, .12);
+}
+html[data-theme="dark"] .landing-paper {
+  background: rgba(27, 26, 23, .93);
+  box-shadow: 8px 10px 0 rgba(0, 0, 0, .35);
+}
+
+.landing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.landing-head .brand-link {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.landing-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.landing-tools .kicker-right { margin: 0; }
+
+.landing-main { padding: 30px 0 0; }
+.landing-hero { position: relative; text-align: center; padding: 8px 0 4px; }
+.landing-kicker {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.landing-hero h1 {
+  margin: 6px 0 0;
+  font-family: var(--display);
+  font-size: clamp(56px, 9.4vw, 108px);
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.035em;
+}
+.landing-hero h1 em { color: var(--blush-ink); font-style: italic; }
+.landing-hero h1::after {
+  content: "";
+  display: block;
+  width: 220px;
+  height: 12px;
+  margin: 14px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='12' viewBox='0 0 220 12'%3E%3Cpath d='M2 8c18-8 36 4 54-1s36-6 54 0 36 5 54-1 36-4 54 1' fill='none' stroke='%23E7A3A0' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.landing-tagline {
+  max-width: 620px;
+  margin: 14px auto 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.landing-lead {
+  margin: 10px 0 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--blush-ink);
+}
+
+.landing-floats { position: absolute; inset: 0; pointer-events: none; }
+.landing-floats img {
+  position: absolute;
+  width: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 0 rgba(51, 48, 43, .16));
+}
+.landing-floats .f1 { left: 4%; top: 18%; height: 50px; transform: rotate(-9deg); }
+.landing-floats .f2 { right: 4%; top: 12%; height: 54px; transform: rotate(7deg); }
+.landing-floats .f3 { left: 8%; bottom: -2%; height: 54px; transform: rotate(4deg); }
+.landing-floats .f4 { right: 7%; bottom: -4%; height: 52px; transform: rotate(-5deg); }
+
+.landing-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+.landing-card {
+  --accent: var(--sage);
+  --accent-ink: var(--sage-ink);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 15px 13px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--ink);
+  border-top: 6px solid var(--accent);
+  border-radius: 9px;
+  box-shadow: 4px 4px 0 var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.landing-card:hover,
+.landing-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 7px 8px 0 var(--line);
+  border-color: var(--ink);
+}
+.landing-card.is-crops { --accent: var(--sage); --accent-ink: var(--sage-ink); }
+.landing-card.is-fishing { --accent: var(--sky); --accent-ink: #2F5361; }
+.landing-card.is-animals { --accent: var(--blush); --accent-ink: var(--blush-ink); }
+
+.landing-sprites {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  min-height: 96px;
+  margin: 2px 0 6px;
+}
+.landing-sprites img {
+  width: auto;
+  height: 56px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(1px 2px 0 rgba(51, 48, 43, .14));
+}
+.landing-sprites img:nth-child(1) { height: 74px; transform: rotate(-3deg); }
+.landing-sprites img:nth-child(2) { height: 60px; transform: translateY(2px); }
+.landing-sprites img:nth-child(3) { height: 48px; transform: rotate(3deg); }
+
+.landing-card-body { display: block; }
+.landing-card-kicker {
+  display: block;
+  font-family: var(--hand);
+  font-size: 19px;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.landing-card strong {
+  display: block;
+  margin: 2px 0 4px;
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+.landing-card small {
+  display: block;
+  min-height: 38px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.landing-open {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 10px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid currentColor;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.landing-card:hover .landing-open { color: var(--ink); }
+
+.landing-note {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.landing-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--line);
+  font-size: 10px;
+  color: var(--muted);
+}
+.landing-foot .footer-langs { display: flex; gap: 10px; flex-wrap: wrap; }
+.landing-foot a { color: var(--muted); }
+.landing-foot a:hover { color: var(--ink); }
+.landing-foot-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+@media (max-width: 860px) {
+  .landing-cards { grid-template-columns: 1fr; gap: 12px; }
+  .landing-card { flex-direction: row; align-items: center; gap: 14px; padding: 10px 14px; }
+  .landing-sprites { flex: 0 0 112px; min-height: 0; margin: 0; }
+  .landing-sprites img { height: 48px; }
+  .landing-sprites img:nth-child(1) { height: 60px; }
+  .landing-sprites img:nth-child(2) { height: 50px; }
+  .landing-sprites img:nth-child(3) { height: 42px; }
+  .landing-card-body { flex: 1; }
+  .landing-card small { min-height: 0; }
+  .landing-card strong { font-size: 24px; }
+}
+
+@media (max-width: 620px) {
+  .landing-paper { width: calc(100% - 24px); margin: 14px auto; padding: 16px 16px 14px; border-radius: 9px; }
+  .landing-head { gap: 8px; }
+  .landing-tools .kicker-right { display: none; }
+  .landing-main { padding-top: 22px; }
+  .landing-hero h1 { font-size: clamp(46px, 15vw, 66px); }
+  .landing-hero h1::after { width: 160px; margin-top: 10px; }
+  .landing-tagline { font-size: 13px; }
+  .landing-floats { display: none; }
+  .landing-cards { margin-top: 22px; }
+  .landing-card { padding: 9px 11px; gap: 10px; }
+  .landing-sprites { flex-basis: 84px; }
+  .landing-sprites img { height: 40px; }
+  .landing-sprites img:nth-child(1) { height: 50px; }
+  .landing-sprites img:nth-child(2) { height: 42px; }
+  .landing-sprites img:nth-child(3) { height: 34px; }
+  .landing-card-kicker { font-size: 16px; }
+  .landing-card strong { font-size: 22px; }
+  .landing-card small { font-size: 11px; }
+  .landing-open { margin-top: 6px; }
+  .landing-foot { align-items: flex-start; flex-direction: column; }
+}
+
+html[data-theme="dark"] .landing-card.is-fishing { --accent-ink: #B7D8EA; }
+

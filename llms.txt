@@ -1,14 +1,18 @@
-# StardewAtlas — calculadoras de Stardew Valley 1.6
+# Stardew Atlas — calculadoras de Stardew Valley 1.6
 
-> StardewAtlas reúne tres calculadoras de Stardew Valley 1.6 en español, inglés, italiano, francés y alemán: cultivos (oro, XP, calendario, barril y encurtidora), pesca (mapa por estación, clima y hora, oro esperado por lance) y animales (oro neto por día, crudo vs procesado, payback, “mi granero” y plan con presupuesto). Cada herramienta incluye una guía con respuestas rápidas y números reales.
+> Stardew Atlas reúne tres calculadoras de Stardew Valley 1.6 en español, inglés, italiano, francés y alemán: cultivos (oro, XP, calendario, barril y encurtidora), pesca (mapa por estación, clima y hora, oro esperado por lance) y animales (oro neto por día, crudo vs procesado, payback, “mi granero” y plan con presupuesto). Cada herramienta incluye una guía con respuestas rápidas y números reales.
 
 URL: https://winkyrat.github.io/stardewatlas/
 Idiomas: es, en, it, fr, de (`?lang=en`, `?lang=it`, `?lang=fr`, `?lang=de`)
-Actualizado: 2026-12-03
+Actualizado: 2026-12-04
+
+## Inicio
+
+- https://winkyrat.github.io/stardewatlas/ — landing con las tres calculadoras: cultivos, pesca y animales.
 
 ## Cultivos
 
-- https://winkyrat.github.io/stardewatlas/ — oro y XP por cultivo, parcela y día; calendario de siembra y cosecha; precios de barril y encurtidora; fertilizante y calidad; mi plantación; plan de XP; parcela óptima.
+- https://winkyrat.github.io/stardewatlas/crops/ — oro y XP por cultivo, parcela y día; calendario de siembra y cosecha; precios de barril y encurtidora; fertilizante y calidad; mi plantación; plan de XP; parcela óptima.
 
 ## Pesca
 

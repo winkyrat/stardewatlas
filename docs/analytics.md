@@ -5,7 +5,7 @@ La página ya trae el código y el ID está activo (`G-FBY9Z80VX9`). El banner d
 ## 1. Crear la propiedad (2 minutos, una sola vez)
 
 1. Entrá a <https://analytics.google.com> con tu cuenta de Google.
-2. **Administrar → Crear → Propiedad**. Nombre: `StardewAtlas`. Zona horaria: la tuya. Moneda: EUR.
+2. **Administrar → Crear → Propiedad**. Nombre: `Stardew Atlas`. Zona horaria: la tuya. Moneda: EUR.
 3. Elegí **Web** como plataforma.
 4. URL del sitio: `https://winkyrat.github.io/stardewatlas/`
    Nombre del flujo: `GitHub Pages`.

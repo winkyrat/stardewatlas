@@ -8,6 +8,7 @@ El SEO técnico ya está: títulos, descripciones, guías/FAQ, JSON-LD, sitemap,
 2. **Sitemaps** → enviar `sitemap.xml`.
 3. **Inspección de URL** → pegar y pedir indexación para:
    - `https://winkyrat.github.io/stardewatlas/`
+   - `https://winkyrat.github.io/stardewatlas/crops/`
    - `https://winkyrat.github.io/stardewatlas/fishing/`
    - `https://winkyrat.github.io/stardewatlas/animals/`
 4. En 3-7 días mirar **Páginas** (indexadas) y **Rendimiento** (consultas). Las consultas reales dicen qué contenido ampliar.
@@ -23,11 +24,11 @@ Reglas: leer las normas del subreddit, participar antes, no publicar solo el enl
 
 **r/StardewValley (inglés)** — post de texto:
 
-> **I made StardewAtlas, a free animal profit calculator for 1.6 (payback, raw vs processed, budget planner)**
+> **I made Stardew Atlas, a free animal profit calculator for 1.6 (payback, raw vs processed, budget planner)**
 >
 > I kept doing the same math for “is a pig worth it if I only have 50k?” so I built a calculator. It shows net gold/day after hay, raw vs processed (cheese, mayo, cloth, truffle oil), animal and building payback, how many machines you need, and a budget mode that finds the best mix of animals + buildings for a given amount of gold. It also has a “my barn” mode for the animals you already own.
 >
-> StardewAtlas also has crop and fishing calculators, in English/Spanish/Italian/French/German. No ads, no account.
+> Stardew Atlas also has crop and fishing calculators, in English/Spanish/Italian/French/German. No ads, no account.
 >
 > https://winkyrat.github.io/stardewatlas/animals/
 >
@@ -40,7 +41,7 @@ Reglas: leer las normas del subreddit, participar antes, no publicar solo el enl
 - Buscar “Stardew Valley español” en Reddit, Discord y grupos de Facebook; muchas permiten compartir herramientas en un canal de recursos.
 - Post corto:
 
-> **StardewAtlas: calculadora de animales de Stardew 1.6 (gratis, sin ads)**
+> **Stardew Atlas: calculadora de animales de Stardew 1.6 (gratis, sin ads)**
 >
 > Calcula oro neto/día después del heno, crudo vs procesado, payback del animal y del edificio, máquinas necesarias y la mejor combinación para un presupuesto. También tiene “mi granero” para lo que ya tenés, y calculadoras de cultivos y pesca.
 >
@@ -54,7 +55,7 @@ Reglas: leer las normas del subreddit, participar antes, no publicar solo el enl
 
 Texto corto + captura (la OG image ya está):
 
-> Pig math for Stardew 1.6: ~3,145g/day at 5 hearts (truffle oil, no profession), ~4,423g with Artisan. It stops in winter/rain. I built StardewAtlas with payback, machines and a budget planner: https://winkyrat.github.io/stardewatlas/animals/
+> Pig math for Stardew 1.6: ~3,145g/day at 5 hearts (truffle oil, no profession), ~4,423g with Artisan. It stops in winter/rain. I built Stardew Atlas with payback, machines and a budget planner: https://winkyrat.github.io/stardewatlas/animals/
 
 ## 7. Foros y wikis
 

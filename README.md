@@ -1,7 +1,8 @@
-# StardewAtlas — calculadoras de Stardew Valley 1.6
+# Stardew Atlas — calculadoras de Stardew Valley 1.6
 
-Tres calculadoras de Stardew Valley 1.6 con estética de cuaderno pastel: cultivos, pesca y animales.
+Una landing con tres calculadoras de Stardew Valley 1.6 con estética de cuaderno pastel: cultivos, pesca y animales.
 
+- Landing en `/` con las tres herramientas y el fondo del mapa del juego.
 - Oro y XP por parcela, por día y por temporada, con tablas, barras y dispersión.
 - Programación lineal visible (oro y XP) con precios sombra y tabla simplex.
 - Mi plantación: plantas, día de siembra, destino crudo / barril / encurtidora y calendario combinado.
@@ -31,15 +32,15 @@ npx serve .
 ## Estructura
 
 ```
-index.html            calculadora de cultivos (7 secciones)
+index.html            landing con las tres calculadoras
+crops/index.html      calculadora de cultivos (7 secciones)
 fishing/index.html    mapa de pesca por estación, clima y hora
 animals/index.html    calculadora de animales y plan con presupuesto
 privacidad.html       política de privacidad y consentimiento
 assets/               estilos, datos, cálculo, i18n, analítica y sprites
 tools/                verificadores de datos
 docs/                 guías de analítica, SEO y lanzamiento
-docs/                 guías de analítica y SEO
 robots.txt            rastreo + sitemap
-sitemap.xml           las 4 páginas públicas
+sitemap.xml           las 5 páginas públicas
 llms.txt              resumen para asistentes de IA
 ```

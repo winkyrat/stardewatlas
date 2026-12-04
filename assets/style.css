@@ -1991,7 +1991,15 @@ button,
 .seo-qa p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 .seo-updated { margin: 12px 0 0; font-size: 10.5px; color: var(--muted); }
 
+.brand-link { color: inherit; text-decoration: none; }
+.brand-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
 /* Iconos de profesiones */
 .perk-icon, .prof-icon { width: 22px; height: 22px; object-fit: contain; image-rendering: pixelated; flex: 0 0 auto; }
 .prof-icon[hidden] { display: none; }
 @media (max-width: 700px) { .seo-faq { grid-template-columns: 1fr; } }
+
+/* Contraste del navegador de secciones en la calculadora de cultivos. */
+.section-tab { color: #6B6256; }
+html[data-theme="dark"] .section-tab { color: var(--muted); }
+

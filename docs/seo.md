@@ -7,11 +7,11 @@ Aplicado con la skill [`AgriciDaniel/claude-seo`](https://github.com/AgriciDanie
 - **Title y description orientados a búsqueda**, traducidos a los 5 idiomas:
   - ES: `Calculadora de cultivos Stardew Valley 1.6 | Oro y XP`
   - EN: `Stardew Valley 1.6 Crop Calculator | Gold & XP`
-- **Canonical** a `https://winkyrat.github.io/stardewatlas/`.
+- **Canonical** de la landing a `https://winkyrat.github.io/stardewatlas/`; la calculadora de cultivos vive en `https://winkyrat.github.io/stardewatlas/crops/` con su propio canonical.
 - **Open Graph y Twitter Card** con imagen 1200×630 (`assets/og.png`) para que el link se vea lindo en WhatsApp, Discord, X y Reddit.
 - **Datos estructurados JSON-LD**: `WebApplication` + `WebSite`, con `inLanguage`, `featureList` y `isBasedOn`.
 - **`robots.txt`** con el sitemap declarado.
-- **`sitemap.xml`** con la home y la página de privacidad.
+- **`sitemap.xml`** con la landing, `/crops/`, `/fishing/`, `/animals/` y la página de privacidad.
 - **`llms.txt`** para que los asistentes de IA (ChatGPT, Claude, Perplexity) entiendan y citen la página.
 - **Navegación crawlable en el footer**: enlaces a las 7 secciones, a los 5 idiomas y a privacidad.
 - **`privacidad.html`** con política de cookies/analítica y botón para revocar el consentimiento.
@@ -27,7 +27,7 @@ Aplicado con la skill [`AgriciDaniel/claude-seo`](https://github.com/AgriciDanie
 3. Verificá con **etiqueta HTML**: te da un `<meta name="google-site-verification" content="...">`. Pegalo en el `<head>` de `index.html` y hacé push.
 4. Volvé a Search Console y tocá **Verificar**.
 5. En **Sitemaps**, enviá: `sitemap.xml`.
-6. En **Inspección de URL**, pegá la home y pedí **Solicitar indexación**.
+6. En **Inspección de URL**, pegá la landing y pedí **Solicitar indexación**. Repetí con `/crops/`, `/fishing/` y `/animals/`.
 
 Sin este paso Google igual puede encontrar la página por enlaces, pero tarda semanas. Con Search Console tarda días.
 
@@ -82,13 +82,13 @@ No se hizo ahora para no romper los enlaces compartidos ni el estado de la app.
 - **Guías/FAQ visibles al pie** de cada herramienta (5-6 preguntas), traducidas a los 5 idiomas, con respuesta corta, cifras concretas y enlace interno a las otras herramientas. Añaden contenido textual indexable a páginas que antes eran casi solo interfaz.
 - **JSON-LD** WebApplication + BreadcrumbList + WebPage en pesca y animales (la home ya tenía WebApplication + WebSite).
 - **Open Graph y Twitter Card completos** en las tres páginas.
-- **Sitemap** con las 4 URLs y lastmod real (sin priority/changefreq, que Google ignora); **robots.txt** con .agents/, docs/ y 	ools/ fuera del rastreo.
+- **Sitemap** con las 5 URLs (landing, crops, fishing, animals, privacidad) y lastmod real (sin priority/changefreq, que Google ignora); **robots.txt** con .agents/, docs/ y tools/ fuera del rastreo.
 - **IndexNow**: archivo de clave 8095a1d04124210b7d48be167d44c6b.txt en la raíz del proyecto.
 - **Enlaces internos con anclas descriptivas** en los pies: calculadora de cultivos, mapa de pesca y calculadora de animales.
 
 ### Pendiente (requiere cuenta o decisión)
 
-1. **Search Console**: enviar sitemap.xml y pedir indexación de /fishing/ y /animals/ (la home ya está indexada). Bing Webmaster: importar desde Search Console.
+1. **Search Console**: enviar sitemap.xml y pedir indexación de `/crops/`, `/fishing/` y `/animals/` (la landing ya está indexada). Bing Webmaster: importar desde Search Console.
 2. **Idiomas**: los idiomas siguen en ?lang=, no en rutas propias. Para competir por separado en inglés, italiano, francés y alemán conviene generar /en/, /it/, /fr/, /de/ con canonical y hreflang propios. No se hizo para no romper enlaces ni el estado de la app.
 3. **Enlaces reales**: publicar la calculadora en r/StardewValley, r/StardewValleyExpanded, Discord de mods y foros en español, aportando la respuesta y no solo el enlace. Es lo que más mueve la aguja a corto plazo.
 4. **Medición**: GA4 (G-FBY9Z80VX9) para visitas; Search Console para consultas, clics y posición media. Objetivo: 100 visitas/mes.

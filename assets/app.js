@@ -1998,7 +1998,7 @@
     const list = $('#langList');
     if (!btn) return;
     const flag = $('#langCurrentFlag');
-    if (flag) flag.src = `assets/flags/${I18N.lang}.png`;
+    if (flag) flag.src = `../assets/flags/${I18N.lang}.png`;
     btn.setAttribute('aria-label', `${T('label.lang')}: ${I18N.langName(I18N.lang)}`);
     if (list) {
       list.querySelectorAll('.lang-option').forEach((li) => {

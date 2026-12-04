@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){try{var t=localStorage.getItem('sdv-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <title>Stardew Valley 1.6 Crop Calculator | Stardew Atlas</title>
+  <meta name="description" content="Stardew Valley 1.6 crop calculator: gold and XP per day, calendar, keg, preserves jar, fertilizer and target level. Data checked against the wiki.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="google-site-verification" content="OoJoF68Dxx1tNw_T__wQ4k2sQdzdjf186X5aV9S9iI0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FBF6EC">
+  <link rel="canonical" href="https://winkyrat.github.io/stardewatlas/crops/">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96-transparent.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192-transparent.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180-transparent.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Stardew Atlas">
+  <meta property="og:title" content="Stardew Valley 1.6 Crop Calculator | Stardew Atlas">
+  <meta property="og:description" content="Gold and XP per day, calendar by season, keg, preserves jar, fertilizer and target level. Wiki data.">
+  <meta property="og:url" content="https://winkyrat.github.io/stardewatlas/crops/">
+  <meta property="og:image" content="https://winkyrat.github.io/stardewatlas/assets/og.png?v=20261204a">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Stardew Atlas social card: pastel Stardew Valley notebook with crops and the title What do I plant today?">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stardew Valley 1.6 Crop Calculator | Stardew Atlas">
+  <meta name="twitter:description" content="Gold and XP per day, calendar by season, keg, preserves jar, fertilizer and target level.">
+  <meta name="twitter:image" content="https://winkyrat.github.io/stardewatlas/assets/og.png?v=20261204a">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://winkyrat.github.io/stardewatlas/crops/#app",
+        "name": "Stardew Atlas — Stardew Valley 1.6 crop calculator",
+        "url": "https://winkyrat.github.io/stardewatlas/crops/",
+        "description": "Stardew Valley 1.6 crop calculator: gold and XP per plot and per day, season calendar, keg and preserves jar prices, fertilizer, quality and an XP plan toward a target level.",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Calculator",
+        "softwareVersion": "1.6",
+        "dateModified": "2026-12-04",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["en", "es", "it", "fr", "de"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "featureList": [
+          "Gold and XP per crop, per plot and per day",
+          "Planting and harvest calendar by season",
+          "Keg and preserves jar prices",
+          "Fertilizer, quality and Farming level",
+          "My planting with a combined calendar",
+          "XP plan toward a target level"
+        ],
+        "creator": { "@type": "Person", "name": "winkyrat", "url": "https://github.com/winkyrat" },
+        "isBasedOn": "https://stardewvalleywiki.com/Crops"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://winkyrat.github.io/stardewatlas/#website",
+        "url": "https://winkyrat.github.io/stardewatlas/",
+        "name": "Stardew Atlas",
+        "description": "Stardew Atlas: free Stardew Valley 1.6 calculators for crops, fishing and animals, in English, Spanish, Italian, French and German.",
+        "inLanguage": ["en", "es", "it", "fr", "de"]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261204c">
+  <link rel="stylesheet" href="../assets/theme.css?v=20261203b">
+</head>
+<body>
+<nav class="project-rail" aria-label="Proyectos" data-i18n-aria="project.nav">
+  <a class="project-link is-active" href="./" aria-current="page">
+    <img src="../assets/crops/pumpkin.png" alt="">
+    <span data-i18n="project.crops">Crops</span>
+  </a>
+  <a class="project-link" href="../fishing/">
+    <img src="../assets/fishing/fish/128.png" alt="">
+    <span data-i18n="project.fishing">Fishing</span>
+  </a>
+  <a class="project-link" href="../animals/">
+    <img src="../assets/animals/animal-cow.png" alt="">
+    <span data-i18n="project.animals">Animals</span>
+  </a>
+</nav>
+<div class="paper">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <a class="brand-link" href="../" data-i18n="brand">field notebook · stardew valley 1.6</a>
+      <div class="masthead-right">
+        <span class="kicker-right" data-i18n="kicker">wiki data</span>
+        <div class="theme-toggle" role="group" aria-label="Tema" data-i18n-aria="theme.label">
+          <button type="button" class="theme-option" data-theme="light" aria-pressed="true" aria-label="Día" title="Día" data-i18n-aria="theme.light" data-i18n-title="theme.light">
+            <svg class="theme-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.9 2.9l1.4 1.4M11.7 11.7l1.4 1.4M13.1 2.9l-1.4 1.4M4.3 11.7l-1.4 1.4"/></g></svg>
+          </button>
+          <button type="button" class="theme-option" data-theme="dark" aria-pressed="false" aria-label="Noche" title="Noche" data-i18n-aria="theme.dark" data-i18n-title="theme.dark">
+            <svg class="theme-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <details class="project-menu">
+          <summary aria-label="Proyectos" data-i18n-aria="project.nav"><span class="project-menu-caret" aria-hidden="true"></span></summary>
+          <div class="project-pop">
+            <a class="project-link is-active" href="./" aria-current="page">
+              <img src="../assets/crops/pumpkin.png" alt="">
+              <span data-i18n="project.crops">Crops</span>
+            </a>
+            <a class="project-link" href="../fishing/">
+              <img src="../assets/fishing/fish/128.png" alt="">
+              <span data-i18n="project.fishing">Fishing</span>
+            </a>
+            <a class="project-link" href="../animals/">
+              <img src="../assets/animals/animal-cow.png" alt="">
+              <span data-i18n="project.animals">Animals</span>
+            </a>
+          </div>
+        </details>
+        <div class="lang-picker">
+          <span class="lang-picker-label" id="langLabel" data-i18n="label.lang">Language</span>
+          <div class="lang-menu">
+            <button type="button" class="lang-button" id="langButton" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma: Español">
+              <img class="lang-flag" id="langCurrentFlag" src="../assets/flags/es.png" alt="" width="22" height="15">
+              <span class="lang-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="lang-list" id="langList" role="listbox" aria-labelledby="langLabel" hidden>
+              <li class="lang-option" role="option" data-lang="es" aria-selected="true" tabindex="-1"><img class="lang-flag" src="../assets/flags/es.png" alt="" width="22" height="15"><span>Español</span></li>
+              <li class="lang-option" role="option" data-lang="en" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/en.png" alt="" width="22" height="15"><span>English</span></li>
+              <li class="lang-option" role="option" data-lang="it" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/it.png" alt="" width="22" height="15"><span>Italiano</span></li>
+              <li class="lang-option" role="option" data-lang="fr" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/fr.png" alt="" width="22" height="15"><span>Français</span></li>
+              <li class="lang-option" role="option" data-lang="de" aria-selected="false" tabindex="-1"><img class="lang-flag" src="../assets/flags/de.png" alt="" width="22" height="15"><span>Deutsch</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-row">
+      <div>
+        <h1 data-i18n-html="hero.title">What do I plant <em>today</em>?</h1>
+        <p class="dek" data-i18n-html="hero.dek">Stardew Valley 1.6 crop calculator. Compare gold and XP per plot, with calendar, keg and preserves jar. Pick the season, day and where the harvest goes.</p>
+      </div>
+      <div class="title-doodle" aria-hidden="true">
+        <img src="../assets/crops/pumpkin.png" alt="">
+        <span>1.6</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="season-tabs" role="tablist" aria-label="Estación" data-i18n-aria="aria.season">
+        <button class="season-tab is-active" data-season="spring" role="tab" style="--tab:#DCE8D2;--tab-ink:#4F6A47" data-i18n="season.spring">Spring</button>
+        <button class="season-tab" data-season="summer" role="tab" style="--tab:#F8E6B8;--tab-ink:#7A5B1E" data-i18n="season.summer">Summer</button>
+        <button class="season-tab" data-season="fall" role="tab" style="--tab:#F5D3C4;--tab-ink:#8A4A36" data-i18n="season.fall">Fall</button>
+        <button class="season-tab" data-season="winter" role="tab" style="--tab:#D8E6EC;--tab-ink:#3F6270" data-i18n="season.winter">Winter</button>
+      </div>
+
+      <div class="day-control">
+        <label for="day"><span data-i18n="label.day">Day</span> <output id="dayOut">1</output></label>
+        <input id="day" type="range" min="1" max="28" value="1" aria-label="Día del mes" data-i18n-aria="aria.day">
+        <div class="ruler" id="ruler" aria-hidden="true"></div>
+      </div>
+
+      <div class="switches">
+        <label class="switch"><input type="checkbox" id="year2" checked> <span data-i18n="switch.year2">Year 2+</span></label>
+        <label class="switch"><input type="checkbox" id="continueNext" checked> <span data-i18n="switch.cross">Cross seasons</span></label>
+        <label class="switch"><input type="checkbox" id="replant" checked> <span data-i18n="switch.replant">Replant</span></label>
+        <label class="switch"><input type="checkbox" id="limited"> <span data-i18n="switch.limited">Limited seeds</span></label>
+      </div>
+    </div>
+
+    <div class="process-bar">
+      <span class="process-label" data-i18n="sell.title">Sell the harvest</span>
+      <div class="process-tabs" id="processTabs" role="tablist" aria-label="Procesado" data-i18n-aria="aria.process">
+        <button class="process-tab is-active" data-process="none" role="tab" title="Vender el cultivo tal cual" data-i18n="proc.raw" data-i18n-title="proc.rawTitle">Raw</button>
+        <button class="process-tab" data-process="keg" role="tab" title="Vino, zumo, cerveza, café o té verde" data-i18n="proc.keg" data-i18n-title="proc.kegTitle">Keg</button>
+        <button class="process-tab" data-process="jar" role="tab" title="Gelatina o encurtidos" data-i18n="proc.jar" data-i18n-title="proc.jarTitle">Preserves Jar</button>
+      </div>
+      <span class="process-note" data-i18n="proc.note">Gold and LP change; XP does not.</span>
+    </div>
+
+    <div class="process-bar fert-bar">
+      <span class="process-label" data-i18n="fert.title">Fertilizer</span>
+      <div class="process-tabs" id="fertTabs" role="tablist" aria-label="Fertilizante" data-i18n-aria="aria.fert">
+        <button class="process-tab is-active" data-fert="none" role="tab" title="Precio base, como la wiki" data-i18n="fert.none" data-i18n-title="fert.noneTitle">None</button>
+        <button class="process-tab" data-fert="basic" role="tab" title="100g · más plata y oro" data-i18n="fert.basic" data-i18n-title="fert.basicTitle">Basic</button>
+        <button class="process-tab" data-fert="quality" role="tab" title="150g · más plata y oro" data-i18n="fert.quality" data-i18n-title="fert.qualityTitle">Quality</button>
+        <button class="process-tab" data-fert="deluxe" role="tab" title="250g · puede dar iridio" data-i18n="fert.deluxe" data-i18n-title="fert.deluxeTitle">Deluxe</button>
+      </div>
+      <label class="fert-level"><span data-i18n="fert.level">Farming level</span>
+        <select id="farmLevel">
+          <option value="0" selected>0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+      <span class="process-note" id="qualityNote" data-i18n="qualityNote.initial">Expected quality; processing uses the base price.</span>
+    </div>
+
+    <div class="process-bar perk-bar">
+      <span class="process-label" data-i18n="perk.title">Professions</span>
+      <label class="switch"><input type="checkbox" id="perkTiller"> <img class="perk-icon" src="../assets/professions/tiller.png" alt=""> <span data-i18n="perk.tiller">Tiller · +10% raw</span></label>
+      <label class="switch"><input type="checkbox" id="perkArtisan"> <img class="perk-icon" src="../assets/professions/artisan.png" alt=""> <span data-i18n="perk.artisan">Artisan · +40% processed</span></label>
+      <span class="process-note" data-i18n="perk.note">Check the ones you have. Artisan requires Tiller.</span>
+    </div>
+  </header>
+
+  <main>
+
+    <nav class="section-nav" id="sectionNav" aria-label="Secciones" data-i18n-aria="aria.sections">
+      <button class="section-tab is-active" type="button" data-tab="verdict" aria-current="page" title="El veredicto de hoy" data-i18n-title="nav.verdictTitle"><span class="tab-num">01</span> <span data-i18n="nav.verdict">Today</span></button>
+      <button class="section-tab" type="button" data-tab="charts" title="Las cuentas, en dibujo" data-i18n-title="nav.chartsTitle"><span class="tab-num">02</span> <span data-i18n="nav.charts">Maths</span></button>
+      <button class="section-tab" type="button" data-tab="optimizer" title="La parcela óptima" data-i18n-title="nav.optimizerTitle"><span class="tab-num">03</span> <span data-i18n="nav.optimizer">Plot</span></button>
+      <button class="section-tab" type="button" data-tab="planting" title="Mi plantación" data-i18n-title="nav.plantingTitle"><span class="tab-num">04</span> <span data-i18n="nav.planting">My planting</span></button>
+      <button class="section-tab" type="button" data-tab="xp" title="Rumbo a tu nivel objetivo" data-i18n-title="nav.xpTitle"><span class="tab-num">05</span> <span data-i18n="nav.xp">Level</span></button>
+      <button class="section-tab" type="button" data-tab="ledger" title="Todos los números" data-i18n-title="nav.ledgerTitle"><span class="tab-num">06</span> <span data-i18n="nav.ledger">Table</span></button>
+      <button class="section-tab" type="button" data-tab="notes" title="Cómo se calcula" data-i18n-title="nav.notesTitle"><span class="tab-num">07</span> <span data-i18n="nav.notes">Method</span></button>
+    </nav>
+
+    <div class="section-picker" id="sectionPicker">
+      <div class="section-menu">
+        <button type="button" class="section-picker-btn" id="sectionPickerBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Secciones">
+          <span class="section-picker-num" id="sectionPickerNum">01</span>
+          <span class="section-picker-name" id="sectionPickerName">Veredicto</span>
+          <span class="section-picker-caret" aria-hidden="true"></span>
+        </button>
+        <ul class="section-picker-list" id="sectionPickerList" role="listbox" aria-label="Secciones" data-i18n-aria="aria.sections" hidden>
+          <li role="option" tabindex="-1" data-section="verdict" aria-selected="true"><span class="section-picker-num">01</span><span data-i18n="nav.verdict">Today</span></li>
+          <li role="option" tabindex="-1" data-section="charts" aria-selected="false"><span class="section-picker-num">02</span><span data-i18n="nav.charts">Maths</span></li>
+          <li role="option" tabindex="-1" data-section="optimizer" aria-selected="false"><span class="section-picker-num">03</span><span data-i18n="nav.optimizer">Plot</span></li>
+          <li role="option" tabindex="-1" data-section="planting" aria-selected="false"><span class="section-picker-num">04</span><span data-i18n="nav.planting">My planting</span></li>
+          <li role="option" tabindex="-1" data-section="xp" aria-selected="false"><span class="section-picker-num">05</span><span data-i18n="nav.xp">Level</span></li>
+          <li role="option" tabindex="-1" data-section="ledger" aria-selected="false"><span class="section-picker-num">06</span><span data-i18n="nav.ledger">Table</span></li>
+          <li role="option" tabindex="-1" data-section="notes" aria-selected="false"><span class="section-picker-num">07</span><span data-i18n="nav.notes">Method</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section" id="verdict">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 data-i18n="sec.verdict.title">What to plant today</h2>
+        <span class="section-hint" data-i18n="sec.verdict.hint">click a card to see its calendar</span>
+      </div>
+      <div class="verdict-grid" id="verdictGrid"></div>
+      <div class="guide">
+        <h3 data-i18n="guide.title">How to use the calculator</h3>
+        <p data-i18n="guide.p1">Compare all 45 Stardew Valley 1.6 crops by gold and XP for any season and day. Data comes from the wiki and is checked crop by crop.</p>
+        <p data-i18n-html="guide.p2">To decide what to plant, read the verdict. For profit, <a href="#charts">gold per day</a>; to split land and budget, <a href="#optimizer">optimal plot</a>; to level Farming, <a href="#xp">XP plan</a>; and the full keg and preserves jar table is under <a href="#ledger">numbers</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="charts" hidden>
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 data-i18n="sec.charts.title">Gold and XP per day</h2>
+        <div class="metric-tabs" id="metricTabs" role="tablist" aria-label="Métrica" data-i18n-aria="aria.metric">
+          <button class="metric is-active" data-metric="seasonGold" role="tab" data-i18n="metric.seasonGold">Gold / season</button>
+          <button class="metric" data-metric="cycleGold" role="tab" data-i18n="metric.cycleGold">Gold / day</button>
+          <button class="metric" data-metric="seasonXp" role="tab" data-i18n="metric.seasonXp">XP / season</button>
+          <button class="metric" data-metric="cycleXp" role="tab" data-i18n="metric.cycleXp">XP / day</button>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <figure class="chart-figure">
+          <figcaption>
+            <h3 data-i18n="charts.rank.title">Season ranking</h3>
+            <p data-i18n="charts.rank.desc">Sorted by what you pick above. Each bar is one plot; the colour is the crop type.</p>
+          </figcaption>
+          <div id="bars" class="chart"></div>
+        </figure>
+
+        <figure class="chart-figure">
+          <figcaption>
+            <h3 data-i18n="charts.scatter.title">Gold vs XP</h3>
+            <p data-i18n="charts.scatter.desc">The full map: up is more gold; right is more XP. Dots are plots planted today.</p>
+          </figcaption>
+          <div id="scatter" class="chart"></div>
+        </figure>
+      </div>
+
+      <div class="calendar-block" id="calendarBlock"></div>
+    </section>
+
+    <section class="section" id="optimizer" hidden>
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 data-i18n="sec.optimizer.title">The optimal plot</h2>
+        <span class="section-hint" data-i18n="sec.optimizer.hint">land and budget</span>
+      </div>
+
+      <div class="lp-layout">
+        <aside class="lp-inputs">
+          <h3 data-i18n="opt.title">Your farm</h3>
+          <label><span data-i18n="opt.land">Plots</span>
+            <input id="land" type="number" min="1" max="500" value="60" inputmode="numeric">
+          </label>
+          <label><span data-i18n="opt.budget">Gold for seeds</span>
+            <input id="budget" type="number" min="0" max="200000" step="100" value="5000" inputmode="numeric">
+          </label>
+          <div class="presets">
+            <button data-preset="60,5000">60 / 5.000</button>
+            <button data-preset="100,20000">100 / 20.000</button>
+            <button data-preset="12,500">12 / 500</button>
+          </div>
+          <p data-i18n="opt.note">The LP splits plots among crops. Two constraints, two shadow prices: one more plot and one more gold. The integer plan rounds down and fills up.</p>
+        </aside>
+
+        <div class="lp-results" id="lpResults"></div>
+      </div>
+    </section>
+
+    <section class="section" id="planting" hidden>
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 data-i18n="sec.planting.title">My planting</h2>
+        <span class="section-hint" data-i18n="sec.planting.hint">plants, gold and destination</span>
+      </div>
+
+      <div class="planting-layout">
+        <aside class="lp-inputs planting-inputs">
+          <h3 data-i18n="plant.title">What did you plant?</h3>
+          <form id="plantForm">
+            <label><span data-i18n="plant.crop">Crop</span>
+              <select id="plantCrop" aria-label="Cultivo plantado" data-i18n-aria="plant.ariaCrop"></select>
+            </label>
+            <label><span data-i18n="plant.qty">Number of plants</span>
+              <input id="plantQty" type="number" min="1" max="99999" step="1" value="100" inputmode="numeric">
+            </label>
+            <label><span data-i18n="plant.day">Planting day</span>
+              <input id="plantDay" type="number" min="1" max="28" step="1" value="1" inputmode="numeric">
+            </label>
+            <button class="plant-add-btn" type="submit" data-i18n="plant.add">Add to my planting</button>
+          </form>
+          <div class="plant-quick">
+            <button type="button" id="plantDemo" data-i18n="plant.demo">100 of the chosen crop</button>
+            <button type="button" id="plantClear" data-i18n="plant.clear">Clear</button>
+          </div>
+          <div class="plant-mode">
+            <span class="process-label" data-i18n="plant.mode">Destination</span>
+            <div class="process-tabs" id="plantModes" role="tablist" aria-label="Destino de mi plantación" data-i18n-aria="aria.plantDest">
+              <button class="process-tab is-active" data-plant-mode="best" role="tab" title="Compara crudo, barril y encurtidora" data-i18n="plant.best" data-i18n-title="plant.bestTitle">Best</button>
+              <button class="process-tab" data-plant-mode="none" role="tab" data-i18n="proc.raw">Raw</button>
+              <button class="process-tab" data-plant-mode="keg" role="tab" data-i18n="proc.keg">Keg</button>
+              <button class="process-tab" data-plant-mode="jar" role="tab" data-i18n="proc.jar">Preserves Jar</button>
+            </div>
+          </div>
+          <p data-i18n="plant.note">Compares raw (with fertilizer quality), keg and preserves jar, and marks the most profitable option for each crop. Each crop uses its own planting day; you can change it in the table. Equipment cost and time are not counted. XP is earned on harvest, not on sale.</p>
+        </aside>
+
+        <div id="plantingResults"></div>
+      </div>
+    </section>
+
+    <section class="section" id="xp" hidden>
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 data-i18n="sec.xp.title">XP plan</h2>
+        <span class="section-hint" data-i18n="sec.xp.hint">with My planting</span>
+      </div>
+
+      <div class="xp-layout">
+        <figure class="chart-figure xp-figure">
+          <figcaption>
+            <h3 data-i18n="sec.xp.title">XP plan</h3>
+            <p id="xpCaption" data-i18n="xp.captionFallback">The curve uses the crop chosen above and your plots. Keg and preserves jar do not change XP; only gold.</p>
+          </figcaption>
+          <div class="xp-tools">
+            <label class="xp-input"><span data-i18n="xp.currentXp">Current Farming level</span>
+              <select id="currentLevel">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </label>
+            <label class="xp-input"><span data-i18n="xp.target">Target level</span>
+              <select id="targetLevel">
+                <option value="1">1 · 100 XP</option>
+                <option value="2">2 · 380 XP</option>
+                <option value="3">3 · 770 XP</option>
+                <option value="4">4 · 1.300 XP</option>
+                <option value="5">5 · 2.150 XP</option>
+                <option value="6">6 · 3.300 XP</option>
+                <option value="7">7 · 4.800 XP</option>
+                <option value="8">8 · 6.900 XP</option>
+                <option value="9">9 · 10.000 XP</option>
+                <option value="10" selected>10 · 15.000 XP</option>
+              </select>
+            </label>
+          </div>
+          <div id="xpChart" class="chart"></div>
+        </figure>
+        <aside class="xp-side" id="xpSummary"></aside>
+      </div>
+    </section>
+
+    <section class="section" id="ledger" hidden>
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h2 data-i18n="sec.ledger.title">Crop table</h2>
+        <span class="section-hint" data-i18n="sec.ledger.hint">45 crops, with processing</span>
+      </div>
+
+      <div class="table-tools">
+        <label class="search"><span data-i18n="ledger.search">Search crop</span>
+          <input id="search" type="search" placeholder="calabaza, tomato, fresa…" data-i18n-placeholder="ledger.placeholder" autocomplete="off">
+        </label>
+        <span id="tableCount"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="cropTable"></table>
+      </div>
+      <p class="table-note" id="tableNote"></p>
+    </section>
+
+    <section class="section" id="notes" hidden>
+      <div class="section-head">
+        <span class="section-num">07</span>
+        <h2 data-i18n="sec.notes.title">How it is calculated</h2>
+        <span class="section-hint" data-i18n="sec.notes.hint">formulas and assumptions</span>
+      </div>
+
+      <div class="notes-grid">
+        <div>
+          <h3 data-i18n="notes.crop.title">The crop maths</h3>
+          <p data-i18n-html="notes.crop.p1">If you plant on day <b>D</b>, the first harvest falls on <b>D + growth days</b>. If the crop regrows, it produces again every <b>R</b> days until the end of the season (or the last season if multi-season).</p>
+          <div class="formula" data-i18n-html="notes.crop.formula">first = D + growth<br>harvests = 1 + floor((28 − first) / R)<br>gold = harvests × yield × sale − seeds<br>gold/day = gold ÷ (growth + (harvests − 1) × R)<br>XP = harvests × crop XP</div>
+          <p data-i18n-html="notes.crop.p2">The seed is paid <b>once per planting</b>. For single-harvest crops, if you enable <b>replant</b>, the plot is sown again on the same harvest day and another seed is paid.</p>
+
+          <h3 data-i18n="notes.process.title">Keg and preserves jar</h3>
+          <p data-i18n-html="notes.process.p1">The <b>keg</b> turns fruit into <b>wine</b> at 3× the base price and vegetables into <b>juice</b> at 2.25×. Wheat, hops, coffee and tea have their own recipes. The <b>preserves jar</b> makes jelly or pickles at <b>2× base price + 50g</b>.</p>
+          <div class="formula" data-i18n-html="notes.process.formula">keg, fruit: price = 3 × sale<br>keg, vegetable: price = 2.25 × sale<br>preserves jar: price = 2 × sale + 50g<br>wheat → beer 200g · hops → pale ale 300g<br>5 coffee beans → coffee 150g · 1 tea leaf → green tea 100g<br>times: wine 10,000 min · juice 6,000 min · preserves jar 4,000 min</div>
+          <p data-i18n-html="notes.process.p2">The processed price uses the <b>base sale</b>: crop quality does not change jelly or wine. Flowers and <b>Sweet Gem Berry</b> cannot be processed. I do not count keg/preserves jar cost, waiting time or the <b>Artisan</b> profession: processed gold is an upper bound, like the rest of the page.</p>
+
+          <h3 data-i18n="notes.fert.title">Fertilizer and quality</h3>
+          <p data-i18n-html="notes.fert.p1">Quality is rolled on harvest. The <b>gold</b> chance comes from the game code (1.6):</p>
+          <div class="formula" data-i18n-html="notes.fert.formula">gold = 0.2·(Lv/10) + 0.2·fertLevel·((Lv+2)/12) + 0.01<br>silver = (1 − gold) × min(0.75, 2·gold)<br>deluxe: iridium = gold/2 · silver = rest · never normal<br>sale: normal ×1 · silver ×1.25 · gold ×1.5 · iridium ×2</div>
+          <p data-i18n-html="notes.fert.p2"><b>Basic</b> costs 100g, <b>quality</b> 150g and <b>deluxe</b> 250g. It is paid per planting; for regrowing crops it is applied once. Quality changes neither XP nor keg/preserves jar price: if you process, fertilizer only adds cost.</p>
+          <div id="qualityTable"></div>
+
+          <h3 data-i18n="notes.planting.title">My planting</h3>
+          <p data-i18n-html="notes.planting.p">For each crop I compare three revenues for the same quantity: <b>raw</b> (with expected quality), <b>keg</b> and <b>preserves jar</b>. Seed and fertilizer cost the same in all three destinations, so the column with the most gold is also the most profitable; the best is marked in green. I do not add equipment cost or time.</p>
+
+          <h3 data-i18n="notes.lp.title">The LP maths</h3>
+          <div class="formula" data-i18n-html="notes.lp.formula">max  Σ πᵢ · xᵢ<br>s.t. Σ xᵢ ≤ plots<br>&nbsp;&nbsp;&nbsp;&nbsp;Σ cᵢ · xᵢ ≤ gold<br>&nbsp;&nbsp;&nbsp;&nbsp;xᵢ ≥ 0</div>
+          <p data-i18n-html="notes.lp.p"><b>xᵢ</b> are plots of crop i, <b>πᵢ</b> its profit per plot and <b>cᵢ</b> what its seeds cost in the season. With two constraints, the basic optimum uses at most two crops; the rest stay at zero. The final simplex table is in each column.</p>
+
+          <h3 data-i18n="notes.assumptions.title">Assumptions for this run</h3>
+          <ul id="assumptions"></ul>
+        </div>
+
+        <div>
+          <h3 data-i18n="notes.outside.title">What is not included</h3>
+          <ul>
+            <li data-i18n-html="notes.outside.li1"><b>Tiller</b> profession (+10% base price). Fertilizer and quality are included, but only for raw sales: processing uses the base price.</li>
+            <li data-i18n-html="notes.outside.li2"><b>Artisan</b> (+40% to wine, juice, jelly and pickles), cask aging, dehydrator or honey.</li>
+            <li data-i18n-html="notes.outside.li3">Keg/preserves jar cost and processing time: processed gold assumes enough equipment.</li>
+            <li data-i18n-html="notes.outside.li4">Crows, luck, energy, watering or paths between trellises.</li>
+            <li data-i18n-html="notes.outside.li5">Rare harvest extras: I only count the <b>potato’s 1.25</b>, documented on the wiki. The rest are ignored, as in its gold/day tables.</li>
+            <li data-i18n-html="notes.outside.li6">Limited seeds: they enter at <b>cost 0</b> only if you tick the box. It is an upper bound, not a buying recommendation.</li>
+          </ul>
+
+          <h3 data-i18n="notes.prices.title">Prices and rarities</h3>
+          <p data-i18n-html="notes.prices.p1">I use the usual cheapest price: <b>Pierre</b>, <b>Oasis</b> or the <b>Egg Festival</b>. Joja can change the maths (sunflower, for example, costs 125g there). Garlic, artichoke and red cabbage require year 2. Strawberry is only sold on day 13 at the Egg Festival; seeds are assumed saved.</p>
+          <p data-i18n-html="notes.prices.p2"><b>Cactus fruit</b> only grows in the greenhouse, a pot or Ginger Island. <b>Tea leaves</b> only produce on days 22-28, give 0 XP and are excluded from the optimizer.</p>
+
+          <h3 data-i18n="notes.review.title">Review</h3>
+          <p data-i18n-html="notes.review.p1">Data checked against the <a href="https://stardewvalleywiki.com/Crops" target="_blank" rel="noopener">Crops</a> and <a href="https://stardewvalleywiki.com/Farming" target="_blank" rel="noopener">Farming</a> tables on 24/11/2026. The <b>41 gold/day values</b> and <b>44 crop XP</b> values match the wiki; the XP formula (<code>16·ln(0.018·price+1)</code>) was also checked crop by crop. <a href="https://stardewvalleywiki.com/Keg" target="_blank" rel="noopener">Keg</a> and <a href="https://stardewvalleywiki.com/Preserves_Jar" target="_blank" rel="noopener">preserves jar</a> prices were checked separately.</p>
+          <p class="source-links">
+            <a href="https://stardewvalleywiki.com/Crops" target="_blank" rel="noopener">Crops ↗</a>
+            <a href="https://stardewvalleywiki.com/Farming" target="_blank" rel="noopener">Farming ↗</a>
+            <a href="https://stardewvalleywiki.com/Crops#Gold_per_Day" target="_blank" rel="noopener">Gold per Day ↗</a>
+            <a href="https://stardewvalleywiki.com/Keg" target="_blank" rel="noopener">Keg ↗</a>
+            <a href="https://stardewvalleywiki.com/Preserves_Jar" target="_blank" rel="noopener">Preserves Jar ↗</a>
+            <a href="https://stardewvalleywiki.com/Fertilizer" target="_blank" rel="noopener">Fertilizer ↗</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-guide" id="cropGuide" aria-labelledby="cropGuideTitle">
+      <div class="seo-head">
+        <h2 id="cropGuideTitle" data-i18n="guideCrops.title">Stardew Valley 1.6 crop guide</h2>
+        <p class="seo-hint" data-i18n="guideCrops.hint">what to plant and why</p>
+      </div>
+      <p class="seo-answer" data-i18n="guideCrops.short">Short answer: there is no single best crop. Starfruit and Ancient Fruit are the long-term winners when turned into wine; potatoes, blueberries and cranberries are strong early. The calculator ranks all 45 crops by gold per day for your season and day.</p>
+      <div class="seo-faq">
+        <div class="seo-qa">
+          <h3 data-i18n="guideCrops.q1">What is the most profitable crop in Stardew Valley 1.6?</h3>
+          <p data-i18n="guideCrops.a1">It depends on the season and day. Starfruit and Ancient Fruit are the long-term winners with kegs; potatoes and strawberries pay quickly in spring, blueberries in summer and cranberries in fall. The calculator compares them all by gold per day.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideCrops.q2">Keg or preserves jar?</h3>
+          <p data-i18n="guideCrops.a2">Kegs for wine and juice (wine is worth 3× the base fruit); jars for cheap crops and sturgeon roe. Artisan adds +40% to both. The calculator shows all three options per crop.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideCrops.q3">How is gold per day calculated?</h3>
+          <p data-i18n="guideCrops.a3">Revenue minus seeds and fertilizer, divided by the days from planting to the last harvest. Quality and processing are included; the calculator shows each crop's formula.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideCrops.q4">What should I plant on day 1?</h3>
+          <p data-i18n="guideCrops.a4">Spring: potatoes and parsnips for quick cash, strawberries after the Egg Festival. Summer: blueberries. Fall: cranberries. The calendar and verdict change with the day.</p>
+        </div>
+        <div class="seo-qa">
+          <h3 data-i18n="guideCrops.q5">Does fertilizer pay off?</h3>
+          <p data-i18n="guideCrops.a5">Quality fertilizer raises silver/gold/iridium chances; deluxe fertilizer is best for high-value crops. The calculator includes the extra cost and the quality distribution.</p>
+        </div>
+      </div>
+      <p class="seo-updated" data-i18n="seo.updated">Updated December 2026 · Stardew Valley 1.6</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <nav class="footer-nav" aria-label="Secciones" data-i18n-aria="aria.sections">
+      <a href="#verdict" data-i18n="nav.verdict">Today</a>
+      <a href="#charts" data-i18n="nav.charts">Maths</a>
+      <a href="#optimizer" data-i18n="nav.optimizer">Plot</a>
+      <a href="#planting" data-i18n="nav.planting">My planting</a>
+      <a href="#xp" data-i18n="nav.xp">Level</a>
+      <a href="#ledger" data-i18n="nav.ledger">Table</a>
+      <a href="#notes" data-i18n="nav.notes">Method</a>
+      <a href="../fishing/" data-i18n="more.fishing">Fishing map by season and weather</a>
+      <a href="../animals/" data-i18n="more.animals">Animal profit and payback</a>
+      <a href="../privacidad.html" data-i18n="consent.more">Privacy</a>
+    </nav>
+    <div class="footer-langs">
+      <a href="?lang=es" hreflang="es" lang="es">Español</a>
+      <a href="?lang=en" hreflang="en" lang="en">English</a>
+      <a href="?lang=it" hreflang="it" lang="it">Italiano</a>
+      <a href="?lang=fr" hreflang="fr" lang="fr">Français</a>
+      <a href="?lang=de" hreflang="de" lang="de">Deutsch</a>
+    </div>
+    <span data-i18n="footer.1">Handmade with data from the Stardew Valley Wiki · version 1.6 · no chart frameworks.</span>
+    <span data-i18n="footer.2">Stardew Valley belongs to ConcernedApe. Fan page, non-commercial.</span>
+  </footer>
+</div>
+
+<aside class="consent" id="consentBanner" role="region" aria-label="Analítica" data-i18n-aria="consent.label" hidden>
+  <p data-i18n="consent.text">I count visits with Google Analytics to see which sections get used. No ads, no selling data. Accept?</p>
+  <div class="consent-actions">
+    <button type="button" class="consent-btn is-primary" id="consentAccept" data-i18n="consent.accept">Accept</button>
+    <button type="button" class="consent-btn" id="consentReject" data-i18n="consent.reject">Essential only</button>
+    <a class="consent-link" href="../privacidad.html" data-i18n="consent.more">Privacy</a>
+  </div>
+</aside>
+
+<noscript data-i18n-html="noscript">This page needs JavaScript to calculate harvests and draw the charts. You can still read the <a href="../privacidad.html">privacy policy</a>.</noscript>
+
+<script src="../assets/i18n.js?v=20261204b"></script>
+<script src="../assets/theme.js?v=20261202k"></script>
+<script src="../assets/data.js?v=20261204b"></script>
+<script src="../assets/calc.js?v=20261128m"></script>
+<script src="../assets/analytics.js?v=20261128m"></script>
+<script src="../assets/app.js?v=20261204b"></script>
+</body>
+</html>
