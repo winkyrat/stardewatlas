@@ -184,13 +184,15 @@ html[data-theme="dark"] .landing-paper {
 .landing-card {
   --accent: var(--sage);
   --accent-ink: var(--sage-ink);
+  --tint: transparent;
+  --tint-hover: var(--hover);
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 10px 12px 11px;
-  background: transparent;
+  padding: 13px 14px 14px;
+  background: var(--tint);
   border: 0;
-  border-radius: 9px;
+  border-radius: 12px;
   color: var(--ink);
   text-decoration: none;
   transition: transform .14s ease, background-color .14s ease;
@@ -198,15 +200,30 @@ html[data-theme="dark"] .landing-paper {
 .landing-card:hover,
 .landing-card:focus-visible {
   transform: translateY(-3px);
-  background: var(--hover);
+  background: var(--tint-hover);
 }
 .landing-card:focus-visible {
   outline: 2px solid var(--blush);
   outline-offset: 2px;
 }
-.landing-card.is-crops { --accent: var(--sage); --accent-ink: var(--sage-ink); }
-.landing-card.is-fishing { --accent: var(--sky); --accent-ink: #2F5361; }
-.landing-card.is-animals { --accent: var(--blush); --accent-ink: var(--blush-ink); }
+.landing-card.is-crops {
+  --accent: var(--sage);
+  --accent-ink: var(--sage-ink);
+  --tint: color-mix(in srgb, var(--sage) 16%, var(--paper-2));
+  --tint-hover: color-mix(in srgb, var(--sage) 28%, var(--paper-2));
+}
+.landing-card.is-fishing {
+  --accent: var(--sky);
+  --accent-ink: #2F5361;
+  --tint: color-mix(in srgb, var(--sky) 16%, var(--paper-2));
+  --tint-hover: color-mix(in srgb, var(--sky) 28%, var(--paper-2));
+}
+.landing-card.is-animals {
+  --accent: var(--blush);
+  --accent-ink: var(--blush-ink);
+  --tint: color-mix(in srgb, var(--blush) 16%, var(--paper-2));
+  --tint-hover: color-mix(in srgb, var(--blush) 28%, var(--paper-2));
+}
 
 .landing-sprites {
   display: flex;
