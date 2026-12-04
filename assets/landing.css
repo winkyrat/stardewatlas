@@ -68,17 +68,12 @@ html[data-theme="dark"] .landing-paper {
   color: var(--muted);
 }
 .brand-mark {
-  width: 40px;
-  height: 40px;
-  padding: 2.75px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
   object-fit: contain;
-  box-sizing: border-box;
-  background: var(--paper-2);
-  border: 1.5px solid var(--line);
-  border-radius: 50%;
-  box-shadow: 1px 2px 0 rgba(51, 48, 43, .10);
   image-rendering: pixelated;
+  filter: drop-shadow(1px 2px 0 rgba(51, 48, 43, .12));
 }
 .landing-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .landing-tools .kicker-right { margin: 0; }
