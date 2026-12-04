@@ -378,7 +378,7 @@
 }
 
 
-/* Cabecera: sin barra solida entre el titulo y los controles. */
-.fishing-paper .masthead { border-bottom: 0; }
-.fishing-paper .fish-controls { margin-top: 10px; border-top: 0; border-bottom: 0; }
+/* Cabecera: mismo aire que Cultivos entre el subtitulo y los controles. */
+.fishing-paper .masthead { border-bottom: 0; padding-bottom: 0; }
+.fishing-paper .fish-controls { margin-top: 0; padding-top: 4px; border-top: 0; border-bottom: 0; }
 
