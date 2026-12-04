@@ -103,16 +103,53 @@ html[data-theme="dark"] .landing-paper {
 }
 
 .landing-floats { position: absolute; inset: 0; pointer-events: none; }
-.landing-floats img {
+.landing-float {
+  --rot: 0deg;
   position: absolute;
+  height: var(--h, 52px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: rotate(var(--rot));
+  transform-origin: 50% 85%;
+  transition: transform .15s ease, filter .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.landing-float img {
+  display: block;
+  height: 100%;
   width: auto;
   image-rendering: pixelated;
   filter: drop-shadow(2px 3px 0 rgba(51, 48, 43, .16));
+  pointer-events: none;
 }
-.landing-floats .f1 { left: 4%; top: 18%; height: 50px; transform: rotate(-9deg); }
-.landing-floats .f2 { right: 4%; top: 12%; height: 54px; transform: rotate(7deg); }
-.landing-floats .f3 { left: 8%; bottom: -2%; height: 54px; transform: rotate(4deg); }
-.landing-floats .f4 { right: 7%; bottom: -4%; height: 52px; transform: rotate(-5deg); }
+.landing-float:hover { transform: rotate(var(--rot)) translateY(-3px) scale(1.07); }
+.landing-float:active { transform: rotate(var(--rot)) translateY(-1px) scale(1.02); }
+.landing-float:focus-visible { outline: 2px solid var(--blush); outline-offset: 4px; border-radius: 7px; }
+.landing-float.is-pop { animation: float-pop .68s cubic-bezier(.2, .8, .3, 1); }
+
+@keyframes float-pop {
+  0% { transform: rotate(var(--rot)) translateY(0) scale(1); }
+  16% { transform: rotate(calc(var(--rot) - 8deg)) translateY(-13px) scale(1.1); }
+  30% { transform: rotate(calc(var(--rot) + 7deg)) translateY(-11px) scale(1.08); }
+  44% { transform: rotate(calc(var(--rot) - 5deg)) translateY(-9px) scale(1.07); }
+  58% { transform: rotate(calc(var(--rot) + 4deg)) translateY(-6px) scale(1.04); }
+  72% { transform: rotate(calc(var(--rot) - 2deg)) translateY(-3px) scale(1.02); }
+  100% { transform: rotate(var(--rot)) translateY(0) scale(1); }
+}
+
+.landing-floats .f1 { left: 4%; top: 18%; --h: 50px; --rot: -9deg; }
+.landing-floats .f2 { right: 4%; top: 12%; --h: 56px; --rot: 7deg; }
+.landing-floats .f3 { left: 8%; bottom: -2%; --h: 54px; --rot: 4deg; }
+.landing-floats .f4 { right: 7%; bottom: -4%; --h: 52px; --rot: -5deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-float { transition: none; }
+  .landing-float.is-pop { animation: none; }
+  .landing-float:hover, .landing-float:active { transform: rotate(var(--rot)); }
+}
 
 .landing-cards {
   display: grid;

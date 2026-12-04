@@ -83,6 +83,35 @@
     updateFooterLinks();
   }
 
+  function initFloats() {
+    const buttons = [...document.querySelectorAll('.landing-float')];
+    const sounds = new Map();
+    buttons.forEach((button) => {
+      const name = button.dataset.sfx;
+      if (!name) return;
+      if (!sounds.has(name)) {
+        const audio = new Audio(`assets/sfx/${name}.mp3`);
+        audio.preload = 'auto';
+        audio.volume = 0.45;
+        sounds.set(name, audio);
+      }
+      button.addEventListener('click', () => {
+        button.classList.remove('is-pop');
+        void button.offsetWidth;
+        button.classList.add('is-pop');
+        clearTimeout(button._popTimer);
+        button._popTimer = setTimeout(() => button.classList.remove('is-pop'), 720);
+        const audio = sounds.get(name);
+        if (!audio) return;
+        try {
+          audio.currentTime = 0;
+          const playing = audio.play();
+          if (playing && playing.catch) playing.catch(() => {});
+        } catch (e) { /* audio no disponible */ }
+      });
+    });
+  }
+
   function initLangMenu() {
     const btn = $('#langButton');
     const list = $('#langList');
@@ -140,6 +169,7 @@
   I18N.setLang(q.get('lang') || saved || browser);
   I18N.apply(document);
   applyDocMeta();
+  initFloats();
   initLangMenu();
   syncLangPicker();
   updateFooterLinks();
