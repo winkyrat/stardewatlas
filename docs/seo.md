@@ -7,7 +7,7 @@ Aplicado con la skill [`AgriciDaniel/claude-seo`](https://github.com/AgriciDanie
 - **Title y description orientados a búsqueda**, traducidos a los 5 idiomas:
   - ES: `Calculadora de cultivos Stardew Valley 1.6 | Oro y XP`
   - EN: `Stardew Valley 1.6 Crop Calculator | Gold & XP`
-- **Canonical** a `https://winkyrat.github.io/stardew-crops/`.
+- **Canonical** a `https://winkyrat.github.io/stardewatlas/`.
 - **Open Graph y Twitter Card** con imagen 1200×630 (`assets/og.png`) para que el link se vea lindo en WhatsApp, Discord, X y Reddit.
 - **Datos estructurados JSON-LD**: `WebApplication` + `WebSite`, con `inLanguage`, `featureList` y `isBasedOn`.
 - **`robots.txt`** con el sitemap declarado.
@@ -23,7 +23,7 @@ Aplicado con la skill [`AgriciDaniel/claude-seo`](https://github.com/AgriciDanie
 ### 1. Search Console
 
 1. Entrá a <https://search.google.com/search-console>.
-2. **Agregar propiedad → Prefijo de URL**: `https://winkyrat.github.io/stardew-crops/`.
+2. **Agregar propiedad → Prefijo de URL**: `https://winkyrat.github.io/stardewatlas/`.
 3. Verificá con **etiqueta HTML**: te da un `<meta name="google-site-verification" content="...">`. Pegalo en el `<head>` de `index.html` y hacé push.
 4. Volvé a Search Console y tocá **Verificar**.
 5. En **Sitemaps**, enviá: `sitemap.xml`.
@@ -66,12 +66,12 @@ No se hizo ahora para no romper los enlaces compartidos ni el estado de la app.
 
 ## Cómo comprobar el SEO técnico
 
-- Rich Results: <https://search.google.com/test/rich-results?url=https://winkyrat.github.io/stardew-crops/>
-- Vista previa social: <https://www.opengraph.xyz/url/https%3A%2F%2Fwinkyrat.github.io%2Fstardew-crops%2F>
-- PageSpeed: <https://pagespeed.web.dev/analysis?url=https://winkyrat.github.io/stardew-crops/>
-- `robots.txt`: <https://winkyrat.github.io/stardew-crops/robots.txt>
-- `sitemap.xml`: <https://winkyrat.github.io/stardew-crops/sitemap.xml>
-- `llms.txt`: <https://winkyrat.github.io/stardew-crops/llms.txt>
+- Rich Results: <https://search.google.com/test/rich-results?url=https://winkyrat.github.io/stardewatlas/>
+- Vista previa social: <https://www.opengraph.xyz/url/https%3A%2F%2Fwinkyrat.github.io%2Fstardewatlas%2F>
+- PageSpeed: <https://pagespeed.web.dev/analysis?url=https://winkyrat.github.io/stardewatlas/>
+- `robots.txt`: <https://winkyrat.github.io/stardewatlas/robots.txt>
+- `sitemap.xml`: <https://winkyrat.github.io/stardewatlas/sitemap.xml>
+- `llms.txt`: <https://winkyrat.github.io/stardewatlas/llms.txt>
 
 ## Actualización 2026-12-03
 
@@ -95,7 +95,7 @@ No se hizo ahora para no romper los enlaces compartidos ni el estado de la app.
 
 ### Cómo comprobar
 
-- Rich Results: <https://search.google.com/test/rich-results?url=https://winkyrat.github.io/stardew-crops/animals/>
-- PageSpeed: <https://pagespeed.web.dev/analysis?url=https://winkyrat.github.io/stardew-crops/animals/>
-- Sitemap: <https://winkyrat.github.io/stardew-crops/sitemap.xml>
-- Robots: <https://winkyrat.github.io/stardew-crops/robots.txt>
+- Rich Results: <https://search.google.com/test/rich-results?url=https://winkyrat.github.io/stardewatlas/animals/>
+- PageSpeed: <https://pagespeed.web.dev/analysis?url=https://winkyrat.github.io/stardewatlas/animals/>
+- Sitemap: <https://winkyrat.github.io/stardewatlas/sitemap.xml>
+- Robots: <https://winkyrat.github.io/stardewatlas/robots.txt>

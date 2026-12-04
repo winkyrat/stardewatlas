@@ -351,7 +351,16 @@
     });
   }
 
+  function syncProfIcon() {
+    const el = $('#profIcon');
+    if (!el) return;
+    const v = state.profession;
+    el.hidden = v === 'none';
+    if (v !== 'none') el.src = `../assets/professions/${v}.png`;
+  }
+
   function render() {
+    syncProfIcon();
     updateTimeLabel();
     updateMapMood();
     const qf = new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });

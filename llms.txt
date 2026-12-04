@@ -1,22 +1,22 @@
-# Calculadoras de Stardew Valley 1.6 — cultivos, pesca y animales
+# StardewAtlas — calculadoras de Stardew Valley 1.6
 
-> Tres calculadoras de Stardew Valley 1.6 en español, inglés, italiano, francés y alemán: cultivos (oro, XP, calendario, barril y encurtidora), pesca (mapa por estación, clima y hora, oro esperado por lance) y animales (oro neto por día, crudo vs procesado, payback, “mi granero” y plan con presupuesto). Cada herramienta incluye una guía con respuestas rápidas y números reales.
+> StardewAtlas reúne tres calculadoras de Stardew Valley 1.6 en español, inglés, italiano, francés y alemán: cultivos (oro, XP, calendario, barril y encurtidora), pesca (mapa por estación, clima y hora, oro esperado por lance) y animales (oro neto por día, crudo vs procesado, payback, “mi granero” y plan con presupuesto). Cada herramienta incluye una guía con respuestas rápidas y números reales.
 
-URL: https://winkyrat.github.io/stardew-crops/
+URL: https://winkyrat.github.io/stardewatlas/
 Idiomas: es, en, it, fr, de (`?lang=en`, `?lang=it`, `?lang=fr`, `?lang=de`)
 Actualizado: 2026-12-03
 
 ## Cultivos
 
-- https://winkyrat.github.io/stardew-crops/ — oro y XP por cultivo, parcela y día; calendario de siembra y cosecha; precios de barril y encurtidora; fertilizante y calidad; mi plantación; plan de XP; parcela óptima.
+- https://winkyrat.github.io/stardewatlas/ — oro y XP por cultivo, parcela y día; calendario de siembra y cosecha; precios de barril y encurtidora; fertilizante y calidad; mi plantación; plan de XP; parcela óptima.
 
 ## Pesca
 
-- https://winkyrat.github.io/stardew-crops/fishing/ — mapa de pesca por estación, clima y hora, con oro esperado por lance, ruta del día y guía de zonas.
+- https://winkyrat.github.io/stardewatlas/fishing/ — mapa de pesca por estación, clima y hora, con oro esperado por lance, ruta del día y guía de zonas.
 
 ## Animales
 
-- https://winkyrat.github.io/stardew-crops/animals/ — calculadora de animales: oro neto por día, crudo vs procesado, heno, máquinas, payback, “mi granero” y plan con presupuesto para la mejor combinación de animales y edificios.
+- https://winkyrat.github.io/stardewatlas/animals/ — calculadora de animales: oro neto por día, crudo vs procesado, heno, máquinas, payback, “mi granero” y plan con presupuesto para la mejor combinación de animales y edificios.
 
 ## Datos
 

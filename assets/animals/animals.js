@@ -242,7 +242,16 @@
     </button>`;
   }
 
+  function syncProfIcon() {
+    const el = $('#profIcon');
+    if (!el) return;
+    const v = state.profession;
+    el.hidden = v === 'none';
+    if (v !== 'none') el.src = `../assets/professions/${v}.png`;
+  }
+
   function render() {
+    syncProfIcon();
     const bsel = $('#building');
     if (bsel) {
       [...bsel.options].forEach((opt, i) => {

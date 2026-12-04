@@ -1,6 +1,6 @@
-# Cuaderno de campo · Stardew Valley 1.6
+# StardewAtlas — calculadoras de Stardew Valley 1.6
 
-Calculadora de cultivos de Stardew Valley 1.6 con estética de cuaderno pastel.
+Tres calculadoras de Stardew Valley 1.6 con estética de cuaderno pastel: cultivos, pesca y animales.
 
 - Oro y XP por parcela, por día y por temporada, con tablas, barras y dispersión.
 - Programación lineal visible (oro y XP) con precios sombra y tabla simplex.
@@ -8,6 +8,7 @@ Calculadora de cultivos de Stardew Valley 1.6 con estética de cuaderno pastel.
 - Calidad y fertilizantes (básico, calidad, delujo), nivel de Farming y XP hacia un nivel objetivo.
 - Interfaz base en inglés, se adapta al idioma del navegador; también español, italiano, francés y alemán.
 - Página de pesca con mapa real del juego, peces por estación, clima y hora, y la zona más rentable marcada en dorado.
+- Página de animales: oro neto/día, crudo vs procesado, heno, máquinas, payback, “mi granero” y plan con presupuesto.
 
 Datos contrastados con la wiki de Stardew Valley. Los verificadores de `tools/` comprueban oro/día, XP, procesado y calidad.
 
@@ -22,7 +23,7 @@ npx serve .
 ## Analítica y SEO
 
 - **Google Analytics 4**: activo con `G-FBY9Z80VX9` en `assets/analytics.js`. Solo carga después de aceptar el consentimiento. Guía completa en [`docs/analytics.md`](docs/analytics.md).
-- **Ver tráfico**: GA4 → Tiempo real, o `https://github.com/winkyrat/stardew-crops/graphs/traffic` (14 días, sin configurar nada).
+- **Ver tráfico**: GA4 → Tiempo real, o `https://github.com/winkyrat/stardewatlas/graphs/traffic` (14 días, sin configurar nada).
 - **SEO**: title/description por idioma, canonical, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt` y navegación crawlable. Detalle y pasos pendientes en [`docs/seo.md`](docs/seo.md).
 - **Skill de SEO**: instalada desde [`AgriciDaniel/claude-seo`](https://github.com/AgriciDaniel/claude-seo) con `npx skills add AgriciDaniel/claude-seo`; queda registrada en `skills-lock.json`.
 - **Privacidad**: `privacidad.html`, con consentimiento previo y opción de revocarlo.
@@ -30,12 +31,15 @@ npx serve .
 ## Estructura
 
 ```
-index.html            app de una página con 7 secciones
+index.html            calculadora de cultivos (7 secciones)
+fishing/index.html    mapa de pesca por estación, clima y hora
+animals/index.html    calculadora de animales y plan con presupuesto
 privacidad.html       política de privacidad y consentimiento
 assets/               estilos, datos, cálculo, i18n, analítica y sprites
 tools/                verificadores de datos
+docs/                 guías de analítica, SEO y lanzamiento
 docs/                 guías de analítica y SEO
 robots.txt            rastreo + sitemap
-sitemap.xml           home y privacidad
+sitemap.xml           las 4 páginas públicas
 llms.txt              resumen para asistentes de IA
 ```

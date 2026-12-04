@@ -4,4 +4,4 @@ Disallow: /tools/
 Disallow: /.agents/
 Disallow: /docs/
 
-Sitemap: https://winkyrat.github.io/stardew-crops/sitemap.xml
+Sitemap: https://winkyrat.github.io/stardewatlas/sitemap.xml

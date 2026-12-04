@@ -5,9 +5,9 @@ La página ya trae el código y el ID está activo (`G-FBY9Z80VX9`). El banner d
 ## 1. Crear la propiedad (2 minutos, una sola vez)
 
 1. Entrá a <https://analytics.google.com> con tu cuenta de Google.
-2. **Administrar → Crear → Propiedad**. Nombre: `Stardew crops`. Zona horaria: la tuya. Moneda: EUR.
+2. **Administrar → Crear → Propiedad**. Nombre: `StardewAtlas`. Zona horaria: la tuya. Moneda: EUR.
 3. Elegí **Web** como plataforma.
-4. URL del sitio: `https://winkyrat.github.io/stardew-crops/`
+4. URL del sitio: `https://winkyrat.github.io/stardewatlas/`
    Nombre del flujo: `GitHub Pages`.
 5. Copiá el **ID de medición**, el que empieza con `G-` (ej. `G-ABC123DEF4`).
 
@@ -42,7 +42,7 @@ GitHub Pages tarda ~1 minuto. Abrí la web con `Ctrl+F5`.
 ### Atajo sin GA: tráfico del repo
 
 GitHub también cuenta visitas, sin configurar nada:
-<https://github.com/winkyrat/stardew-crops/graphs/traffic>
+<https://github.com/winkyrat/stardewatlas/graphs/traffic>
 Muestra vistas y clones de los últimos 14 días. Es tráfico de la página del repo, no de la web, pero sirve como termómetro.
 
 ## 4. Qué se mide
